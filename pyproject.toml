@@ -1,0 +1,131 @@
+# Packaging metadata for local-gpt.
+#
+# The project is normally run straight from a checkout (`python chatbot.py`,
+# `python webchat.py`). This file exists so the code can be installed as an
+# ordinary Python distribution, linted and formatted with standard tooling, and
+# exposed as two console commands.
+#
+# The distribution is deliberately flat: the project is a set of top-level
+# modules, not a package with a nested tree.
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-gpt"
+version = "0.9.0"
+description = "A GPT language model trained from scratch and run entirely offline, with a dependency-free browser chat interface."
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    # The model itself. model.py, train.py, train_lm.py, generate.py.
+    "torch>=2.1",
+    # The token-stream pipeline in train_lm.py (np.memmap over data/*.bin).
+    # Nothing in the chat path imports it.
+    "numpy>=1.24",
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+keywords = [
+    "gpt",
+    "transformer",
+    "pytorch",
+    "offline",
+    "language-model",
+    "from-scratch",
+]
+
+[project.optional-dependencies]
+# Tooling for working on the project. The test suite itself is plain scripts
+# (`python test_<area>.py`) and needs no test framework.
+dev = [
+    "ruff>=0.5",
+    "black>=24.0",
+    "build>=1.0",
+]
+
+[project.scripts]
+# Both entry points exist and are safe to call: chatbot.py and webchat.py each
+# define main() and guard it with `if __name__ == "__main__"`.
+local-gpt-chat = "chatbot:main"
+local-gpt-web = "webchat:main"
+
+[tool.setuptools]
+# The importable top-level modules. The test scripts (test_*.py), the small
+# developer utilities (diag.py, smoke_test.py, ckpt_info.py, debug_retrieval.py,
+# evaluate.py) and the download scripts are left out on purpose: they are run
+# from a checkout, not imported as a library.
+py-modules = [
+    "archive",
+    "bpe",
+    "brain",
+    "brain_tools_extra",
+    "chat_format",
+    "chatbot",
+    "codegen",
+    "generate",
+    "knowledge_files",
+    "merge_knowledge",
+    "model",
+    "plugins",
+    "prepare_data",
+    "skills",
+    "train",
+    "train_lm",
+    "train_report",
+    "web_search",
+    "webchat",
+]
+
+[tool.setuptools.packages.find]
+include = ["webui*"]
+
+[tool.setuptools.package-data]
+# The browser interface is served straight off disk by webchat.py, so the four
+# static files have to travel with the code.
+webui = ["*.html", "*.css", "*.js", "*.svg"]
+# Note: the knowledge bases (knowledge*.json, science.json), the skills folder
+# and the plugins folder are resolved relative to the directory the assistant's
+# own modules live in, so they are read from a checkout. setuptools can only
+# attach data files to a package directory, and this distribution is a flat set
+# of top-level modules, so those files are not carried in the wheel. Run the
+# project from a checkout, or point chatbot.py --knowledge at a file.
+
+[tool.pytest.ini_options]
+# The test suite is a set of plain scripts, each with its own pass/fail
+# counter, run with `python test_<area>.py`. There are no pytest-style tests,
+# so pytest is told to collect nothing by default rather than importing every
+# test_*.py file and reporting them as empty or broken suites.
+testpaths = []
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+# The project has no src layout and no vendored code; only the first-party
+# modules are checked.
+extend-exclude = ["data", "webui"]
+
+[tool.ruff.lint]
+# E: pycodestyle errors (including line length). F: pyflakes (unused imports,
+# undefined names). Both are the conservative, widely-agreed baseline.
+select = ["E", "F"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]

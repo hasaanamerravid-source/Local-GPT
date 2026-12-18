@@ -1,0 +1,203 @@
+THE FOX AND THE CROW
+
+A crow once found a piece of cheese and carried it to a high branch to eat it in peace. A fox passing below smelled the cheese and wished to have it for himself. He sat beneath the tree and began to praise the crow.
+
+"Good morning, noble bird," said the fox. "How bright your feathers shine in the sun. How strong your wings must be. I have heard that your voice is the sweetest in all the forest. Will you not sing for me?"
+
+The crow was pleased by these words. She opened her beak to sing, and the cheese fell to the ground. The fox caught it before it touched the grass and hurried away.
+
+The crow learned that day that flattery is a trap, and that those who praise you too freely often want what you hold.
+
+THE TORTOISE AND THE HARE
+
+A hare once mocked a tortoise for his slow walk. "You are the slowest creature in the meadow," said the hare. "I can run circles around you before you take a single step."
+
+The tortoise answered calmly. "Then let us race. We shall see who reaches the old oak first."
+
+The hare laughed, but he agreed. At the start of the race he sprinted far ahead, then stopped to nap beside the road, certain that he had time to spare. The tortoise never stopped. Step by step he moved along the path, slow but steady, past the sleeping hare, and across the line.
+
+When the hare woke, the race was already over. Slow and steady wins the race.
+
+THE LION AND THE MOUSE
+
+A mouse once ran across the paw of a sleeping lion. The lion woke and caught him.
+
+"Forgive me," begged the mouse. "Spare me, and one day I will repay you."
+
+The lion laughed at the idea that so small a creature could ever help him, but he let the mouse go.
+
+Not long after, the lion was caught in a hunter's net. He roared and struggled, but the ropes held fast. The mouse heard the roar, hurried to the net, and gnawed through the cords one by one until the lion was free.
+
+Even the smallest friend may be a great help in a time of need.
+
+THE NORTH WIND AND THE SUN
+
+The North Wind and the Sun argued about which of them was stronger. They saw a traveler walking along the road wrapped in a warm cloak, and they agreed that whoever could make the traveler remove his cloak would be declared the winner.
+
+The North Wind blew first. He blew with all his might, but the harder he blew, the more tightly the traveler wrapped his cloak around him. At last the Wind gave up.
+
+Then the Sun shone gently. The traveler felt the warmth, loosened his cloak, and soon took it off entirely.
+
+Gentleness and warmth achieve more than force.
+
+A WALK THROUGH THE VALLEY
+
+In the early morning the valley was quiet. Mist lay over the river like a soft blanket, and the hills rose on either side in shades of green and gray. Birds called from the trees, and somewhere far off a stream hurried over smooth stones.
+
+A path wound along the water, past a field of tall grass that swayed in the wind. Farmers were already at work in the distance, and smoke climbed slowly from the chimneys of the village.
+
+By noon the mist had lifted. The sky turned a clear blue, and the valley opened wide beneath the light. Travelers who came this way often said that no place on earth was more peaceful, and that a single morning here was worth a long journey.
+
+THE MILLER, HIS SON, AND THE DONKEY
+
+A miller and his son were walking to market with their donkey. They had not gone far when they passed a group of travelers.
+
+"Look at those two fools," said one. "They walk when they could ride."
+
+So the miller put his son on the donkey, and they continued. Soon they met another group.
+
+"Shameful," said a woman. "The boy rides while his old father walks."
+
+So the miller took his son down and climbed onto the donkey himself. A little farther along, they met a third group.
+
+"How cruel," they said. "The father rides while the poor boy runs beside him."
+
+So the miller lifted his son up behind him, and they rode together. At the next village, the people laughed.
+
+"Two men on one small donkey! The beast will collapse."
+
+Not knowing what else to do, the miller and his son tied the donkey's legs to a pole and carried it between them. When they reached the bridge, the donkey struggled, fell into the river, and was swept away.
+
+The miller went home with nothing. He had tried to please everyone, and pleased no one at all.
+
+THE OAK AND THE REED
+
+A mighty oak stood beside a river. When the wind blew, the reed bent low, but the oak stood stiff and proud.
+
+"You are so weak," said the oak. "A little breeze makes you bow."
+
+"Do not be so sure," said the reed. "I bend so that I do not break."
+
+That night a great storm came. The wind roared down the valley. The reed bent to the water and rose again, but the proud oak was torn up by its roots and fell across the river.
+
+THE ANT AND THE GRASSHOPPER
+
+All summer the ant worked, carrying grain to her nest while the sun was hot. The grasshopper sat in the shade and sang.
+
+"Why do you work so hard?" asked the grasshopper. "Come and enjoy the day."
+
+The ant kept working. "I am preparing for winter," she said. "You should do the same."
+
+But the grasshopper only laughed. When winter came, the fields were bare and the cold wind blew. The grasshopper had nothing stored, and he came to the ant to beg for food.
+
+The ant shared a little, but she reminded him that those who play all summer must work in the winter, and that it is wise to prepare while the sun still shines.
+
+THE CITY AND THE STARS
+
+Long ago, in a city of stone and glass, people forgot to look up. They built taller towers and brighter lamps, until the night sky was hidden behind a wall of light. Children grew up never having seen a star.
+
+One evening the lamps failed, one by one, across the whole city. At first there was fear, for no one remembered the dark. But then, slowly, people stepped outside and lifted their eyes.
+
+Above them lay thousands of stars, cold and clear and shining, more than anyone had imagined. The old ones wept, remembering. The young ones stood in silence, seeing for the first time what they had never known they had lost.
+
+When the lights returned, the people of the city made a new rule: each night, for one hour, the lamps would rest, so that everyone might remember the stars.
+
+THE TWO TRAVELERS AND THE BEAR
+
+Two friends were walking through the forest when a bear appeared on the path. One of them ran to a tree and climbed high into the branches. The other, knowing he could not outrun the bear, fell to the ground and lay perfectly still.
+
+The bear came close and sniffed at his ear, then, thinking him dead, walked slowly away.
+
+When the bear was gone, the first man climbed down. "What did the bear whisper to you?" he asked, laughing.
+
+The other answered, "He told me never to trust a friend who abandons you when danger comes."
+
+ON BUILDING A MACHINE THAT LEARNS
+
+Suppose you wish to teach a machine to write. You do not give it rules about grammar, and you do not hand it a dictionary of meanings. Instead you show it a great deal of text, one letter at a time, and you ask it to guess the next letter. At first it guesses at random and is almost always wrong. Each time it is wrong, it adjusts a little, nudging its inner numbers so that next time the guess is slightly better.
+
+Do this millions of times and something remarkable happens. The machine begins to catch the rhythm of the language. It learns that certain letters follow others, that words have endings, and that sentences have shapes. It learns the pattern without ever being told what a word is.
+
+This is the heart of learning machines: a great many small adjustments, each one tiny, made over and over until the whole system improves. The art lies in the design, in choosing what to adjust and how to measure the error. Everything else is patience and arithmetic.
+
+THE LAMP AND THE WIND
+
+A small lamp burned in a window, giving light to a dark room. The wind came through a crack and tried to blow it out.
+
+"You are weak," said the wind. "One breath and you are gone."
+
+The lamp flickered but did not go out. "You are strong," it answered. "But I was made to burn in the dark, and I will burn as long as I can."
+
+The wind blew harder, and still the lamp held its flame. At last the wind grew tired and passed on, and the room was warm and bright.
+
+Courage is not the absence of hardship, but the refusal to go out.
+
+THE STORY OF THE RIVER
+
+A river began as a single drop of rain on a high mountain. It joined with other drops, and they became a stream, hurrying down the slope between cold stones. Lower down it met other streams and grew wider. It crossed a green plain, where a girl filled her bucket, and it carried on through the shade of a forest, where deer came to drink.
+
+Farther still it reached the city, and there it turned the wheels of mills and carried boats upon its back. At last it came to the sea, and there it rested, having given to everything along the way something of what it carried.
+
+So it is with a life well lived. It grows by joining with others, gives freely as it moves, and at the end returns to something greater than itself.
+
+THE OLD CLOCK
+
+In a corner of the hall stood an old clock that had kept time for a hundred years. Its face was faded and its hands moved slowly, but it was never wrong.
+
+A new clock was brought in beside it, bright and quick and proud. "You are so slow and dim," said the new clock. "Watch how smoothly I tick."
+
+The old clock did not answer. It only went on counting the hours as it always had.
+
+Years passed. The new clock lost its spring and stopped, but the old clock, worn and patient, still measured the days. Usefulness outlasts appearance.
+
+THE GARDENER AND THE SEED
+
+A gardener planted a seed and watered it every day. For a long while nothing appeared above the soil. A neighbor looked at the empty ground and said, "You are wasting your time. Nothing is growing."
+
+The gardener kept watering. "The roots grow first," he said. "You cannot see them, but they are there."
+
+One morning the first green shoot broke through the earth. Then came leaves, then flowers, then fruit. The neighbor was amazed. But the gardener only smiled, for he knew that the work had been done all along, hidden, beneath the ground.
+
+Do not lose heart when progress is invisible. Much of what matters grows in the dark.
+
+THE FROG AND THE WELL
+
+A frog lived at the bottom of a deep well. He believed the well was the whole world, for he had never seen anything else.
+
+One day a frog from the sea fell into the well. "Where do you come from?" asked the frog of the well.
+
+"From the sea," said the other.
+
+"The sea? How big is it?"
+
+"Very big."
+
+"As big as my well when the water is high?"
+
+"Much bigger."
+
+"As big as ten of my wells? A hundred?"
+
+"Bigger than that. You could not measure it."
+
+The frog of the well sat in silence. He had thought he understood the world, but he had seen only a small part of it. There is always more beyond the edge of what we know.
+
+THE SOWER
+
+At dawn a sower walked into an empty field with a bag of grain. He scattered the seed across the ground, some on the path, some on the stones, and some in the good earth.
+
+"What a waste," said a passerby. "So much seed falls where it cannot grow."
+
+"That may be," said the sower. "But I cannot see which seeds will rise. I can only sow them all and trust the soil."
+
+In time the good earth gave its harvest, and there was bread for the winter. Those who sow generously, not knowing which will fruit, are often the ones who feed the many.
+
+THE MOUNTAIN AND THE CLOUD
+
+A cloud drifted over a tall mountain and asked, "Why do you stand so still and cold? Do you never wish to move and see the world?"
+
+The mountain answered, "I have seen a thousand winters and a thousand springs. The rivers that feed the valleys come from my snow, and the people below depend on me. I do not need to move to be part of the world."
+
+The cloud passed on, changing with every wind, and the mountain remained, quiet and steady, giving water to those who never looked up.
+
+THE END

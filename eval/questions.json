@@ -1,0 +1,4272 @@
+{
+  "questions": [
+    {
+      "id": "math-001",
+      "category": "math",
+      "message": "what is 15 percent of 250",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "37.5"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-002",
+      "category": "math",
+      "message": "what is 12 plus 30",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "42"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-003",
+      "category": "math",
+      "message": "what is 100 minus 37",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "63"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-004",
+      "category": "math",
+      "message": "what is 7 times 8",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "56"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-005",
+      "category": "math",
+      "message": "what is 144 divided by 12",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "12"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-006",
+      "category": "math",
+      "message": "what is the square root of 144",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "12"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-007",
+      "category": "math",
+      "message": "what is the square root of 2.25",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "1.5"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-008",
+      "category": "math",
+      "message": "what is 2 to the power of 10",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "1024"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-009",
+      "category": "math",
+      "message": "what is 3 to the power of 4",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "81"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-010",
+      "category": "math",
+      "message": "what is 1/2",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "0.5"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-011",
+      "category": "math",
+      "message": "what is 3/4",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "0.75"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-012",
+      "category": "math",
+      "message": "what is 10 percent of 45",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "4.5"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-013",
+      "category": "math",
+      "message": "what is 25 percent of 80",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "20"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-014",
+      "category": "math",
+      "message": "what is 40 percent of 250",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "100"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-015",
+      "category": "math",
+      "message": "what is 20% of 200",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "40"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-016",
+      "category": "math",
+      "message": "what is 3 plus 4 times 2",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "11"
+      ],
+      "expect_not_contains": [
+        "14"
+      ]
+    },
+    {
+      "id": "math-017",
+      "category": "math",
+      "message": "what is 100 minus 10 divided by 2",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "95"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-018",
+      "category": "math",
+      "message": "what is 500 divided by 4",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "125"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-019",
+      "category": "math",
+      "message": "what is 81 plus 19",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "100"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-020",
+      "category": "math",
+      "message": "what is 9 times 9",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "81"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-021",
+      "category": "math",
+      "message": "what is 0.5 plus 0.25",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "0.75"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-022",
+      "category": "math",
+      "message": "what is the square root of 1024",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "32"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-023",
+      "category": "math",
+      "message": "what is 5 to the power of 3",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "125"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-024",
+      "category": "math",
+      "message": "what is 30 percent of 90",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "27"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-025",
+      "category": "math",
+      "message": "what is 2 plus 2 times 3",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "8"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-026",
+      "category": "math",
+      "message": "what is 100 divided by 4",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "25"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-027",
+      "category": "math",
+      "message": "what is 45 times 4",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "180"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-028",
+      "category": "math",
+      "message": "what is 1000 minus 1",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "999"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-029",
+      "category": "math",
+      "message": "what is 6 times 7 plus 2",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "44"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-030",
+      "category": "math",
+      "message": "what is 360 divided by 12",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "30"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-031",
+      "category": "math",
+      "message": "what is 15 percent of 60",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "9"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-032",
+      "category": "math",
+      "message": "what is 27 plus 45",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "72"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-033",
+      "category": "math",
+      "message": "what is (60 plus 60 plus 60) divided by 3",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "60"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-034",
+      "category": "math",
+      "message": "i bought 3 times 12 pens for my class how many pens did i get",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "36"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-035",
+      "category": "math",
+      "message": "the equal share is 96 divided by 8 dollars",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "12"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-036",
+      "category": "math",
+      "message": "a class has 4 times 8 students how many students is that",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "32"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-037",
+      "category": "math",
+      "message": "the trip costs 15 times 6 dollars how much is that",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "90"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-038",
+      "category": "math",
+      "message": "what is 1000 plus 2500 divided by 5",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "1500"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-039",
+      "category": "math",
+      "message": "what is pi",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "3.141592653589793"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-040",
+      "category": "math",
+      "message": "what is the average of 12, 15 and 18",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "15"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-041",
+      "category": "math",
+      "message": "what is the square root of 2.25 plus 0.75",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "2.25"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-042",
+      "category": "math",
+      "message": "what is 15 percent of 20 percent of 400",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "12"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-043",
+      "category": "math",
+      "message": "a shop sells 35 pens divided by 7 boxes how much is each box",
+      "expect_source": "brain/calculate",
+      "expect_contains": [
+        "5"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-044",
+      "category": "math",
+      "message": "statistics for 3, 7, 11, 15",
+      "expect_source": "brain/stats",
+      "expect_contains": [
+        "Mean: 9",
+        "Count: 4"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-045",
+      "category": "math",
+      "message": "how many numbers are in 3, 7, 11",
+      "expect_source": "brain/stats",
+      "expect_contains": [
+        "Count: 3"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-046",
+      "category": "math",
+      "message": "sum of the first 10 natural numbers",
+      "expect_source": "brain/series",
+      "expect_contains": [
+        "55"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-047",
+      "category": "math",
+      "message": "the 10th term of the arithmetic series 2, 4, 6, ...",
+      "expect_source": "brain/series",
+      "expect_contains": [
+        "20"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-048",
+      "category": "math",
+      "message": "simplify 12:18",
+      "expect_source": "brain/ratio",
+      "expect_contains": [
+        "2:3"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-049",
+      "category": "math",
+      "message": "ratio of 3 to 4",
+      "expect_source": "brain/ratio",
+      "expect_contains": [
+        "0.75"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "math-050",
+      "category": "math",
+      "message": "percentage change from 80 to 100",
+      "expect_source": "brain/ratio",
+      "expect_contains": [
+        "25%"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-001",
+      "category": "unit",
+      "message": "convert 5 km to miles",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "3.10686"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-002",
+      "category": "unit",
+      "message": "convert 10 miles to km",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "16.0934"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-003",
+      "category": "unit",
+      "message": "convert 100 metres to feet",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "328.084"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-004",
+      "category": "unit",
+      "message": "convert 6 feet to metres",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "1.8288"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-005",
+      "category": "unit",
+      "message": "convert 30 cm to inches",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "11.811"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-006",
+      "category": "unit",
+      "message": "convert 12 inches to cm",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "30.48"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-007",
+      "category": "unit",
+      "message": "convert 1 kilometre to metres",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "1,000"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-008",
+      "category": "unit",
+      "message": "convert 50 kg to pounds",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "110.231"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-009",
+      "category": "unit",
+      "message": "convert 10 pounds to kg",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "4.53592"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-010",
+      "category": "unit",
+      "message": "convert 500 grams to ounces",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "17.637"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-011",
+      "category": "unit",
+      "message": "convert 2 kg to grams",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "2,000"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-012",
+      "category": "unit",
+      "message": "convert 1 tonne to kg",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "1,000"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-013",
+      "category": "unit",
+      "message": "convert 3 litres to ml",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "3,000"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-014",
+      "category": "unit",
+      "message": "convert 500 ml to litres",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "0.5"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-015",
+      "category": "unit",
+      "message": "convert 1 gallon to litres",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "3.78541"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-016",
+      "category": "unit",
+      "message": "convert 2 cups to ml",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "473.176"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-017",
+      "category": "unit",
+      "message": "convert 1 gb to kb",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "1,048,576"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-018",
+      "category": "unit",
+      "message": "convert 5 gb to mb",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "5,120"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-019",
+      "category": "unit",
+      "message": "convert 100 c to f",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "212"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-020",
+      "category": "unit",
+      "message": "convert 32 f to c",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "0"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-021",
+      "category": "unit",
+      "message": "convert 0 c to k",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "273.15"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-022",
+      "category": "unit",
+      "message": "convert 212 f to c",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "100"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-023",
+      "category": "unit",
+      "message": "convert 1 yard to metres",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "0.9144"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-024",
+      "category": "unit",
+      "message": "convert 1 mb to kb",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "1,024"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-025",
+      "category": "unit",
+      "message": "convert 8 miles to km",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "12.8748"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "unit-026",
+      "category": "unit",
+      "message": "convert 1 kg to ounces",
+      "expect_source": "brain/convert",
+      "expect_contains": [
+        "35.274"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-001",
+      "category": "datetime",
+      "message": "what time is it",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "It is"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-002",
+      "category": "datetime",
+      "message": "what is the date",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "Today is"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-003",
+      "category": "datetime",
+      "message": "what day is today",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "Today is"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-004",
+      "category": "datetime",
+      "message": "what day of the week was 2024-01-01",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "Monday"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-005",
+      "category": "datetime",
+      "message": "what day of the week is 2026-12-25",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "Friday"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-006",
+      "category": "datetime",
+      "message": "how many days between 2020-01-01 and 2021-01-01",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "366"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-007",
+      "category": "datetime",
+      "message": "how many days between 2024-02-01 and 2024-03-01",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "29"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-008",
+      "category": "datetime",
+      "message": "how many days between 2021-03-01 and 2021-04-01",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "31"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-009",
+      "category": "datetime",
+      "message": "how many days between 1999-12-31 and 2000-01-01",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "1"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-010",
+      "category": "datetime",
+      "message": "what day was 1970-01-01",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "Thursday"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-011",
+      "category": "datetime",
+      "message": "how many days between March 1 2020 and April 1 2020",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "31"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-012",
+      "category": "datetime",
+      "message": "what day was 15 October 2026",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "Thursday"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-013",
+      "category": "datetime",
+      "message": "how many days between 2022-06-15 and 2022-07-15",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "30"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-014",
+      "category": "datetime",
+      "message": "what day was 2015-10-31",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "Saturday"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-015",
+      "category": "datetime",
+      "message": "how many days between 2023-01-01 and 2023-12-31",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "364"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-016",
+      "category": "datetime",
+      "message": "what day of the week was 1789-07-04",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "Saturday"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-017",
+      "category": "datetime",
+      "message": "how many days are in january 2025",
+      "expect_source": "brain/dates",
+      "expect_contains": [
+        "31 days"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-018",
+      "category": "datetime",
+      "message": "how many days are in february 2024",
+      "expect_source": "brain/dates",
+      "expect_contains": [
+        "29"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-019",
+      "category": "datetime",
+      "message": "how many days are in february 2023",
+      "expect_source": "brain/dates",
+      "expect_contains": [
+        "28"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "datetime-020",
+      "category": "datetime",
+      "message": "how many days between 2024-01-15 and 2024-02-15",
+      "expect_source": "brain/datetime",
+      "expect_contains": [
+        "31"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-001",
+      "category": "text",
+      "message": "reverse the word stressed",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "desserts"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-002",
+      "category": "text",
+      "message": "reverse: hello world",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "dlrow olleh"
+      ],
+      "expect_not_contains": [
+        "hello world"
+      ]
+    },
+    {
+      "id": "text-003",
+      "category": "text",
+      "message": "how many words are in the quick brown fox",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "4"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-004",
+      "category": "text",
+      "message": "count the words in one two three four five",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "5"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-005",
+      "category": "text",
+      "message": "how many characters are in hello world",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "11"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-006",
+      "category": "text",
+      "message": "how many letters are in hello world",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "10"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-007",
+      "category": "text",
+      "message": "madam is a palindrome",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "is a palindrome"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-008",
+      "category": "text",
+      "message": "hello is a palindrome",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "is not a palindrome"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-009",
+      "category": "text",
+      "message": "uppercase hello world",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "HELLO WORLD"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-010",
+      "category": "text",
+      "message": "lowercase HELLO WORLD",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "hello world"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-011",
+      "category": "text",
+      "message": "title case hello world",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "Hello World"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-012",
+      "category": "text",
+      "message": "count the words in the quick brown fox jumps over the lazy dog",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "9"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-013",
+      "category": "text",
+      "message": "how many characters are in the quick brown fox",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "19"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-014",
+      "category": "text",
+      "message": "title case: the quick brown fox",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "The Quick Brown Fox"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-015",
+      "category": "text",
+      "message": "url decode a%20b%20c",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "a b c"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-016",
+      "category": "text",
+      "message": "md5 hash hello",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "5d41402abc4b2a76b9719d911017c592"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-017",
+      "category": "text",
+      "message": "sha256 hash hello",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-018",
+      "category": "text",
+      "message": "sha1 hash hello",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "aaf4c61ddcc5e8a2dabede0f3b482cd9aea9434d"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-019",
+      "category": "text",
+      "message": "replace \"cat\" with \"dog\" in \"the cat sat\"",
+      "expect_source": "brain/text",
+      "expect_contains": [
+        "the dog sat"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-020",
+      "category": "text",
+      "message": "count the sentences in \"Hello there. How are you?\"",
+      "expect_source": "brain/textstats",
+      "expect_contains": [
+        "2 sentences"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-021",
+      "category": "text",
+      "message": "how many 5 letter words are in \"the quick brown fox jumps\"",
+      "expect_source": "brain/textstats",
+      "expect_contains": [
+        "3 words of length 5"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-022",
+      "category": "text",
+      "message": "slugify \"Hello World\"",
+      "expect_source": "brain/strings",
+      "expect_contains": [
+        "hello-world"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-023",
+      "category": "text",
+      "message": "camel case of hello world",
+      "expect_source": "brain/strings",
+      "expect_contains": [
+        "helloWorld"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-024",
+      "category": "text",
+      "message": "snake case of hello world",
+      "expect_source": "brain/strings",
+      "expect_contains": [
+        "hello_world"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-025",
+      "category": "text",
+      "message": "kebab case of hello world",
+      "expect_source": "brain/strings",
+      "expect_contains": [
+        "hello-world"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "text-026",
+      "category": "text",
+      "message": "count the vowels in \"hello world\"",
+      "expect_source": "brain/strings",
+      "expect_contains": [
+        "3 vowels"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-001",
+      "category": "number",
+      "message": "is 7 a prime",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "prime number"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-002",
+      "category": "number",
+      "message": "is 91 a prime",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "not a prime number"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-003",
+      "category": "number",
+      "message": "is 1 a prime",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "not a prime number"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-004",
+      "category": "number",
+      "message": "what is the 10th prime number",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "29"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-005",
+      "category": "number",
+      "message": "what is the 25th prime number",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "97"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-006",
+      "category": "number",
+      "message": "what is factorial of 6",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "720"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-007",
+      "category": "number",
+      "message": "what is 7 factorial",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "5,040"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-008",
+      "category": "number",
+      "message": "what is the 10th fibonacci number",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "55"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-009",
+      "category": "number",
+      "message": "what is fibonacci number 7",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "13"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-010",
+      "category": "number",
+      "message": "what is the gcd of 12 and 18",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "6"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-011",
+      "category": "number",
+      "message": "what is the lcm of 4 and 6",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "12"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-012",
+      "category": "number",
+      "message": "how many combinations of 5 choose 2",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "10"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-013",
+      "category": "number",
+      "message": "how many permutations of 5 and 3",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "60"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-014",
+      "category": "number",
+      "message": "is 97 a prime",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "prime number"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-015",
+      "category": "number",
+      "message": "what is the 50th prime number",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "229"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-016",
+      "category": "number",
+      "message": "what is 12 factorial",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "479,001,600"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-017",
+      "category": "number",
+      "message": "255 in binary",
+      "expect_source": "brain/base",
+      "expect_contains": [
+        "11111111"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-018",
+      "category": "number",
+      "message": "what is 42 in octal",
+      "expect_source": "brain/base",
+      "expect_contains": [
+        "52"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-019",
+      "category": "number",
+      "message": "14 in roman numerals",
+      "expect_source": "brain/base",
+      "expect_contains": [
+        "XIV"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "number-020",
+      "category": "number",
+      "message": "what is the 12th fibonacci number",
+      "expect_source": "brain/number",
+      "expect_contains": [
+        "144"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-001",
+      "category": "list",
+      "message": "what is the sum of 1, 2 and 3",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "6"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-002",
+      "category": "list",
+      "message": "what is the average of 4, 6 and 8",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "6"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-003",
+      "category": "list",
+      "message": "what is the median of 1, 3, 5, 7 and 9",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "5"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-004",
+      "category": "list",
+      "message": "what is the minimum of 4, 9 and 2",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "2"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-005",
+      "category": "list",
+      "message": "what is the maximum of 4, 9 and 2",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "9"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-006",
+      "category": "list",
+      "message": "sort 5 2 9",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "2, 5, 9"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-007",
+      "category": "list",
+      "message": "what is the product of 2, 3 and 4",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "24"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-008",
+      "category": "list",
+      "message": "what is the range of 3, 8 and 15",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "12"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-009",
+      "category": "list",
+      "message": "what is the variance of 2, 4 and 6",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "2.66667"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-010",
+      "category": "list",
+      "message": "what is the standard deviation of 2, 4 and 6",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "1.63299"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-011",
+      "category": "list",
+      "message": "what is the mode of 1, 2, 2 and 3",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "2"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-012",
+      "category": "list",
+      "message": "what is the total of 10, 20 and 30",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "60"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-013",
+      "category": "list",
+      "message": "order 8 3 5",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "3, 5, 8"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-014",
+      "category": "list",
+      "message": "what is the mean of 10, 20, 30 and 40",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "25"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-015",
+      "category": "list",
+      "message": "what is the median of 4, 8, 15, 16 and 23",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "15"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "list-016",
+      "category": "list",
+      "message": "what is the range of 4, 9, 16 and 25",
+      "expect_source": "brain/list",
+      "expect_contains": [
+        "21"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-001",
+      "category": "grammar",
+      "message": "correct this: he go to school",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "he goes to school"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-002",
+      "category": "grammar",
+      "message": "correct this: she have a cat",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "she has a cat"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-003",
+      "category": "grammar",
+      "message": "correct this: they is happy",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "they are happy"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-004",
+      "category": "grammar",
+      "message": "correct this: he are tired",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "he is tired"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-005",
+      "category": "grammar",
+      "message": "correct this: i has a dog",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "i have a dog"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-006",
+      "category": "grammar",
+      "message": "correct this: i is happy",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "i am happy"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-007",
+      "category": "grammar",
+      "message": "correct this: a apple",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "an apple"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-008",
+      "category": "grammar",
+      "message": "correct this: a hour",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "an hour"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-009",
+      "category": "grammar",
+      "message": "correct this: i have ate lunch",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "have eaten"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-010",
+      "category": "grammar",
+      "message": "correct this: he have went home",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "he has gone home"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-011",
+      "category": "grammar",
+      "message": "correct this: you is late",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "you are late"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-012",
+      "category": "grammar",
+      "message": "correct this: it are fine",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "it is fine"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-013",
+      "category": "grammar",
+      "message": "correct this: she read a book",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "she reads a book"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-014",
+      "category": "grammar",
+      "message": "correct this: it have a engine",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "it has an engine"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-015",
+      "category": "grammar",
+      "message": "correct this: i don't want nothing",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "negatives cancel out"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-016",
+      "category": "grammar",
+      "message": "correct this: the child play outside",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "looks grammatically correct"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-017",
+      "category": "grammar",
+      "message": "what tense is: she is reading a book",
+      "expect_source": "brain/grammar_tense",
+      "expect_contains": [
+        "present continuous"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-018",
+      "category": "grammar",
+      "message": "what tense is: they have finished the work",
+      "expect_source": "brain/grammar_tense",
+      "expect_contains": [
+        "present perfect"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-019",
+      "category": "grammar",
+      "message": "what tense is: we were walking home",
+      "expect_source": "brain/grammar_tense",
+      "expect_contains": [
+        "past continuous"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-020",
+      "category": "grammar",
+      "message": "what tense is: he will go to school",
+      "expect_source": "brain/grammar_tense",
+      "expect_contains": [
+        "future simple"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-021",
+      "category": "grammar",
+      "message": "what tense is: she had left the party",
+      "expect_source": "brain/grammar_tense",
+      "expect_contains": [
+        "past perfect"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-022",
+      "category": "grammar",
+      "message": "what tense is: they are going home",
+      "expect_source": "brain/grammar_tense",
+      "expect_contains": [
+        "present continuous"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-023",
+      "category": "grammar",
+      "message": "what tense is: i will have been waiting for an hour",
+      "expect_source": "brain/grammar_tense",
+      "expect_contains": [
+        "future perfect continuous"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-024",
+      "category": "grammar",
+      "message": "correct this: i am go to school",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "i am going to school"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-025",
+      "category": "grammar",
+      "message": "correct this: she is go to market",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "she is going to market"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-026",
+      "category": "grammar",
+      "message": "correct this: we is tired",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "we are tired"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-027",
+      "category": "grammar",
+      "message": "correct this: he have finished",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "he has finished"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-028",
+      "category": "grammar",
+      "message": "correct this: they have went home",
+      "expect_source": "brain/grammar_correct",
+      "expect_contains": [
+        "they have gone home"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-029",
+      "category": "grammar",
+      "message": "what is the difference between since and for",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "since"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-030",
+      "category": "grammar",
+      "message": "difference between present simple and present continuous",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "habits"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-031",
+      "category": "grammar",
+      "message": "what are irregular verbs",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "went"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-032",
+      "category": "grammar",
+      "message": "what are comparatives",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "taller"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-033",
+      "category": "grammar",
+      "message": "what are superlatives",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "-est"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-034",
+      "category": "grammar",
+      "message": "what are modals",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "can/could"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-035",
+      "category": "grammar",
+      "message": "what are personal pronouns",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "Object"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-036",
+      "category": "grammar",
+      "message": "what are possessive adjectives",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "my, your"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "grammar-037",
+      "category": "grammar",
+      "message": "in on at time",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "months/years/seasons"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-001",
+      "category": "memory",
+      "message": "remember that my name is sam",
+      "expect_source": "brain/remember",
+      "expect_contains": [
+        "remember"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-002",
+      "category": "memory",
+      "message": "remember that i like tea",
+      "expect_source": "brain/remember",
+      "expect_contains": [
+        "remember"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-003",
+      "category": "memory",
+      "message": "remember that my favorite color is blue",
+      "expect_source": "brain/remember",
+      "expect_contains": [
+        "blue"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-004",
+      "category": "memory",
+      "message": "remember that the meeting is at 3pm",
+      "expect_source": "brain/remember",
+      "expect_contains": [
+        "3pm"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-005",
+      "category": "memory",
+      "message": "remember that i am learning python",
+      "expect_source": "brain/remember",
+      "expect_contains": [
+        "remember"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-006",
+      "category": "memory",
+      "message": "what is my name",
+      "expect_source": "brain/recall",
+      "expect_contains": [
+        "sam"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-007",
+      "category": "memory",
+      "message": "what do i like",
+      "expect_source": "brain/recall",
+      "expect_contains": [
+        "tea"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-008",
+      "category": "memory",
+      "message": "remember that my birthday is in march",
+      "expect_source": "brain/remember",
+      "expect_contains": [
+        "remember"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-009",
+      "category": "memory",
+      "message": "do you remember my birthday",
+      "expect_source": "brain/recall",
+      "expect_contains": [
+        "march"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-010",
+      "category": "memory",
+      "message": "what is my favorite color",
+      "expect_source": "brain/recall",
+      "expect_contains": [
+        "blue"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-011",
+      "category": "memory",
+      "message": "what do you know about me",
+      "expect_source": "brain/recall",
+      "expect_contains": [
+        "name is sam"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-012",
+      "category": "memory",
+      "message": "remember that i live in berlin",
+      "expect_source": "brain/remember",
+      "expect_contains": [
+        "remember"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "memory-013",
+      "category": "memory",
+      "message": "what is my birthday",
+      "expect_source": "brain/recall",
+      "expect_contains": [
+        "march"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-001",
+      "category": "knowledge",
+      "message": "what is photosynthesis",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "photosynthesis"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-002",
+      "category": "knowledge",
+      "message": "what is the capital of france",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "paris"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-003",
+      "category": "knowledge",
+      "message": "who wrote hamlet",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "shakespeare"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-004",
+      "category": "knowledge",
+      "message": "how many continents are there",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "seven"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-005",
+      "category": "knowledge",
+      "message": "what is the largest planet",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "jupiter"
+      ],
+      "expect_not_contains": [
+        "saturn"
+      ]
+    },
+    {
+      "id": "knowledge-006",
+      "category": "knowledge",
+      "message": "how many bones in the human body",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "206"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-007",
+      "category": "knowledge",
+      "message": "what is the biggest animal",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "blue whale"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-008",
+      "category": "knowledge",
+      "message": "when did world war 2 end",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "1945"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-009",
+      "category": "knowledge",
+      "message": "why did the dinosaurs die",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "asteroid"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-010",
+      "category": "knowledge",
+      "message": "how old is the earth",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "4.54"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-011",
+      "category": "knowledge",
+      "message": "what is artificial intelligence",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "artificial intelligence"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-012",
+      "category": "knowledge",
+      "message": "what is the internet",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "network"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-013",
+      "category": "knowledge",
+      "message": "what is a neural network",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "neural network"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-014",
+      "category": "knowledge",
+      "message": "what is a transformer",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "attention"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-015",
+      "category": "knowledge",
+      "message": "what is machine learning",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "patterns"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-016",
+      "category": "knowledge",
+      "message": "why is the sky blue",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "scatter"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-017",
+      "category": "knowledge",
+      "message": "who built the pyramids",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "egyptian"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-018",
+      "category": "knowledge",
+      "message": "what is the speed of light",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "299,792,458"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-019",
+      "category": "knowledge",
+      "message": "how far is the moon",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "384,400"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-020",
+      "category": "knowledge",
+      "message": "who wrote the declaration of independence",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "jefferson"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-021",
+      "category": "knowledge",
+      "message": "what color is the sky",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "blue"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-022",
+      "category": "knowledge",
+      "message": "what is a computer",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "instructions"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-023",
+      "category": "knowledge",
+      "message": "what is software",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "instructions"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-024",
+      "category": "knowledge",
+      "message": "what is hardware",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "physical"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-025",
+      "category": "knowledge",
+      "message": "what is python",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "programming language"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-026",
+      "category": "knowledge",
+      "message": "what is math",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "numbers"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-027",
+      "category": "knowledge",
+      "message": "what is a triangle",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "three straight sides"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-028",
+      "category": "knowledge",
+      "message": "what is a square",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "four equal sides"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-029",
+      "category": "knowledge",
+      "message": "what is a circle",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "same distance"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-030",
+      "category": "knowledge",
+      "message": "what is zero",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "nothing"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-031",
+      "category": "knowledge",
+      "message": "what is the largest ocean",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "pacific"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-032",
+      "category": "knowledge",
+      "message": "when did world war 1 end",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "1918"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-033",
+      "category": "knowledge",
+      "message": "what is the equation for photosynthesis",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "6CO2"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-034",
+      "category": "knowledge",
+      "message": "what is dna",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "double helix"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-035",
+      "category": "knowledge",
+      "message": "what is rna",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "single-stranded"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-036",
+      "category": "knowledge",
+      "message": "what is a gene",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "inheritance"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-037",
+      "category": "knowledge",
+      "message": "what is a chromosome",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "46"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-038",
+      "category": "knowledge",
+      "message": "what is mitochondria",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "powerhouse"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-039",
+      "category": "knowledge",
+      "message": "what is a chloroplast",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "photosynthesis"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-040",
+      "category": "knowledge",
+      "message": "what is a molecule",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "atoms"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-041",
+      "category": "knowledge",
+      "message": "what is a cell",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "basic structural and functional unit"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-042",
+      "category": "knowledge",
+      "message": "what is a catalyst",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "activation energy"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-043",
+      "category": "knowledge",
+      "message": "what is an acid",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "hydrogen ions"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-044",
+      "category": "knowledge",
+      "message": "what is a base",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "hydroxide"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-045",
+      "category": "knowledge",
+      "message": "what is ph",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "0 to 14"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-046",
+      "category": "knowledge",
+      "message": "what is the periodic table",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "atomic number"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-047",
+      "category": "knowledge",
+      "message": "how many elements are in the periodic table",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "118"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-048",
+      "category": "knowledge",
+      "message": "what is binary search",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "log n"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-049",
+      "category": "knowledge",
+      "message": "what is recursion",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "base case"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-050",
+      "category": "knowledge",
+      "message": "what is a compiler",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "machine code"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-051",
+      "category": "knowledge",
+      "message": "what is an operating system",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "manages hardware"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-052",
+      "category": "knowledge",
+      "message": "what is ram",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "volatile"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-053",
+      "category": "knowledge",
+      "message": "what is dns",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "ip addresses"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-054",
+      "category": "knowledge",
+      "message": "what is the osi model",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "seven layers"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-055",
+      "category": "knowledge",
+      "message": "what is a primary key",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "uniquely identifies"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-056",
+      "category": "knowledge",
+      "message": "what is a class and an object",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "blueprint"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-057",
+      "category": "knowledge",
+      "message": "what is encryption",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "key"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-058",
+      "category": "knowledge",
+      "message": "what is an api",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "rules"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-059",
+      "category": "knowledge",
+      "message": "what is a prime number",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "two factors"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-060",
+      "category": "knowledge",
+      "message": "what is a percentage",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "out of 100"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-061",
+      "category": "knowledge",
+      "message": "what is an average",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "sum of the values"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-062",
+      "category": "knowledge",
+      "message": "what is probability",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "likely"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-063",
+      "category": "knowledge",
+      "message": "what is the pythagorean theorem",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "squared"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-064",
+      "category": "knowledge",
+      "message": "what is the water cycle",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "evaporation"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-065",
+      "category": "knowledge",
+      "message": "what is a black hole",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "light, can escape"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-066",
+      "category": "knowledge",
+      "message": "what is a solar eclipse",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "moon"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-067",
+      "category": "knowledge",
+      "message": "what is natural selection",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "survive and reproduce"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-068",
+      "category": "knowledge",
+      "message": "who proposed the theory of evolution by natural selection",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "darwin"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-069",
+      "category": "knowledge",
+      "message": "what is a vaccine",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "immunity"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-070",
+      "category": "knowledge",
+      "message": "how many chambers does the human heart have",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "four"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-071",
+      "category": "knowledge",
+      "message": "what are enzymes",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "catalysts"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-072",
+      "category": "knowledge",
+      "message": "what is the big bang theory",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "big bang"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-073",
+      "category": "knowledge",
+      "message": "what is a light year",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "distance"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-074",
+      "category": "knowledge",
+      "message": "what is the greenhouse effect",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "carbon dioxide"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-075",
+      "category": "knowledge",
+      "message": "what is the speed of sound in air",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "343"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-076",
+      "category": "knowledge",
+      "message": "what are the planets in order",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "mercury"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-077",
+      "category": "knowledge",
+      "message": "what is the solar system",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "eight planets"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-078",
+      "category": "knowledge",
+      "message": "what causes the seasons",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "tilt"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-079",
+      "category": "knowledge",
+      "message": "what is a virus",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "host cell"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-080",
+      "category": "knowledge",
+      "message": "what is blood made of",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "plasma"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-081",
+      "category": "knowledge",
+      "message": "what is the nervous system",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "spinal cord"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-082",
+      "category": "knowledge",
+      "message": "what is an ecosystem",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "community"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-083",
+      "category": "knowledge",
+      "message": "what is a food chain",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "producers"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-084",
+      "category": "knowledge",
+      "message": "what is atp",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "energy currency"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-085",
+      "category": "knowledge",
+      "message": "what is a codon",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "three rna bases"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-086",
+      "category": "knowledge",
+      "message": "what is the krebs cycle",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "mitochond"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-087",
+      "category": "knowledge",
+      "message": "what is plate tectonics",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "moving plates"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-088",
+      "category": "knowledge",
+      "message": "what causes tides",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "Moon"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-089",
+      "category": "knowledge",
+      "message": "how old is the universe",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "13.8"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-090",
+      "category": "knowledge",
+      "message": "what are the three types of rock",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "igneous"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-091",
+      "category": "knowledge",
+      "message": "what is a galaxy",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "Milky Way"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-092",
+      "category": "knowledge",
+      "message": "what are the layers of the atmosphere",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "troposphere"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-093",
+      "category": "knowledge",
+      "message": "what is tcp ip",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "protocols"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-094",
+      "category": "knowledge",
+      "message": "what is moore's law",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "transistors"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-095",
+      "category": "knowledge",
+      "message": "what is big o notation",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "time or memory"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-096",
+      "category": "knowledge",
+      "message": "what is a hash table",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "hash function"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-097",
+      "category": "knowledge",
+      "message": "what is the von neumann architecture",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "instructions"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "knowledge-098",
+      "category": "knowledge",
+      "message": "what causes earthquakes",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "stress"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-001",
+      "category": "code",
+      "message": "write python code for fizzbuzz",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def fizzbuzz"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-002",
+      "category": "code",
+      "message": "write a python function to reverse a string",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def reverse"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-003",
+      "category": "code",
+      "message": "write python code to check if a number is prime",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def is_prime"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-004",
+      "category": "code",
+      "message": "write a python function for fibonacci",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def fibonacci"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-005",
+      "category": "code",
+      "message": "write a python function for factorial",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def factorial"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-006",
+      "category": "code",
+      "message": "write a python quicksort implementation",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def quicksort"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-007",
+      "category": "code",
+      "message": "write a python binary search",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def binary_search"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-008",
+      "category": "code",
+      "message": "write python code to read a file",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def read_file"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-009",
+      "category": "code",
+      "message": "write python code to write a file",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def write_file"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-010",
+      "category": "code",
+      "message": "write python code to read json",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "import json"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-011",
+      "category": "code",
+      "message": "write python code to write json",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "json.dump"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-012",
+      "category": "code",
+      "message": "write python code to read a csv file",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "import csv"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-013",
+      "category": "code",
+      "message": "write python code to make an http get request",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "urlopen"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-014",
+      "category": "code",
+      "message": "write a python regex to match email addresses",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "import re"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-015",
+      "category": "code",
+      "message": "write a python regex to match phone numbers",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "import re"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-016",
+      "category": "code",
+      "message": "write python code to format a date",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "strftime"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-017",
+      "category": "code",
+      "message": "write python code with try except error handling",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "except"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-018",
+      "category": "code",
+      "message": "write a python argparse cli",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "import argparse"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-019",
+      "category": "code",
+      "message": "write a python class example",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "class Dog"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-020",
+      "category": "code",
+      "message": "write a python decorator",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def timed"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-021",
+      "category": "code",
+      "message": "write a python generator function",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "yield"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-022",
+      "category": "code",
+      "message": "write python code to sort a list of dicts",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "sorted("
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-023",
+      "category": "code",
+      "message": "write python code to shuffle a list",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "random.shuffle"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-024",
+      "category": "code",
+      "message": "write a python list comprehension example",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "for n in range"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-025",
+      "category": "code",
+      "message": "write python code to sum a list",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "sum("
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-026",
+      "category": "code",
+      "message": "write python code to count word frequency",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "Counter"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-027",
+      "category": "code",
+      "message": "write python code to flatten a nested list",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def flatten"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-028",
+      "category": "code",
+      "message": "write python code to remove duplicates from a list",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "def remove_duplicates"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-029",
+      "category": "code",
+      "message": "write python code for a unit test",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "import unittest"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-030",
+      "category": "code",
+      "message": "write python code with logging",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "import logging"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-031",
+      "category": "code",
+      "message": "write python code for an lru cache",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "lru_cache"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-032",
+      "category": "code",
+      "message": "write python code to use pathlib",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "from pathlib import Path"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-033",
+      "category": "code",
+      "message": "write python code to use asyncio",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "import asyncio"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-034",
+      "category": "code",
+      "message": "write python code to use type hints",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "from typing import"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-035",
+      "category": "code",
+      "message": "write javascript code for fizzbuzz",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "function fizzbuzz"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-036",
+      "category": "code",
+      "message": "write javascript code to reverse a string",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "function reverseString"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-037",
+      "category": "code",
+      "message": "write javascript code for fibonacci",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "function fibonacci"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-038",
+      "category": "code",
+      "message": "write javascript code to fetch json",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "async function fetchJson"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-039",
+      "category": "code",
+      "message": "write javascript code to manipulate the dom",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "document.querySelector"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-040",
+      "category": "code",
+      "message": "write javascript async await code",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "await"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-041",
+      "category": "code",
+      "message": "write javascript code to sort an array",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "sort("
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-042",
+      "category": "code",
+      "message": "write a javascript debounce function",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "function debounce"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-043",
+      "category": "code",
+      "message": "write html boilerplate",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "<!DOCTYPE html>"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-044",
+      "category": "code",
+      "message": "write an html login form",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "<form"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-045",
+      "category": "code",
+      "message": "write an html table",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "<table>"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-046",
+      "category": "code",
+      "message": "write css to center a div",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "display: flex"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-047",
+      "category": "code",
+      "message": "write css flexbox layout",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "flex-wrap: wrap"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-048",
+      "category": "code",
+      "message": "write css grid layout",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "display: grid"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-049",
+      "category": "code",
+      "message": "write css to style a button",
+      "expect_source": "codegen",
+      "expect_contains": [
+        ".button"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-050",
+      "category": "code",
+      "message": "write a bash for loop",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "for file in"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-051",
+      "category": "code",
+      "message": "write a bash script to check if a file exists",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "File exists"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-052",
+      "category": "code",
+      "message": "write a bash script to parse arguments",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "${1:-World}"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-053",
+      "category": "code",
+      "message": "write a bash script to backup files",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "cp -r"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-054",
+      "category": "code",
+      "message": "write a sql query to select from a table",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "SELECT"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-055",
+      "category": "code",
+      "message": "write sql to join two tables",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "JOIN"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-056",
+      "category": "code",
+      "message": "write sql group by query",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "GROUP BY"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-057",
+      "category": "code",
+      "message": "write sql to insert a row",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "INSERT INTO"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-058",
+      "category": "code",
+      "message": "write sql to update a row",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "UPDATE"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-059",
+      "category": "code",
+      "message": "write sql to create a table",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "CREATE TABLE"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-060",
+      "category": "code",
+      "message": "write sql to delete rows",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "DELETE FROM"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-061",
+      "category": "code",
+      "message": "write java hello world",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "public class Main"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-062",
+      "category": "code",
+      "message": "write a java for loop",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "for (int i"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-063",
+      "category": "code",
+      "message": "write a java class example",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "class Dog"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-064",
+      "category": "code",
+      "message": "write typescript interface example",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "interface User"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-065",
+      "category": "code",
+      "message": "write typescript with an enum",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "enum Direction"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-066",
+      "category": "code",
+      "message": "write typescript to use generics",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "function first<T>"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-067",
+      "category": "code",
+      "message": "write c++ for loop",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "#include <iostream>"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-068",
+      "category": "code",
+      "message": "write c++ to read a file",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "#include <fstream>"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-069",
+      "category": "code",
+      "message": "write c++ to sort a vector",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "#include <algorithm>"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-070",
+      "category": "code",
+      "message": "write python code to hash a string with sha256",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "import hashlib"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-071",
+      "category": "code",
+      "message": "write python code to create a dataclass",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "from dataclasses import dataclass"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-072",
+      "category": "code",
+      "message": "write sql query to count rows in a table",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "COUNT(*)"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-073",
+      "category": "code",
+      "message": "write typescript type guard function",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "isString"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-074",
+      "category": "code",
+      "message": "write html form with input validation",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "<form"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-075",
+      "category": "code",
+      "message": "write python code to base64 encode a string",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "import base64",
+        "b64encode"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "code-076",
+      "category": "code",
+      "message": "write python code to url encode a string",
+      "expect_source": "codegen",
+      "expect_contains": [
+        "from urllib.parse import quote"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-001",
+      "category": "chat",
+      "message": "hello",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "hello"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-002",
+      "category": "chat",
+      "message": "hi there",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "hello"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-003",
+      "category": "chat",
+      "message": "good morning",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "good morning"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-004",
+      "category": "chat",
+      "message": "good afternoon",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "good afternoon"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-005",
+      "category": "chat",
+      "message": "good evening",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "good evening"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-006",
+      "category": "chat",
+      "message": "good night",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "good night"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-007",
+      "category": "chat",
+      "message": "how are you",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "doing well"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-008",
+      "category": "chat",
+      "message": "what is up",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "not much"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-009",
+      "category": "chat",
+      "message": "who are you",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "small local assistant"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-010",
+      "category": "chat",
+      "message": "thank you",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "welcome"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-011",
+      "category": "chat",
+      "message": "bye",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "goodbye"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-012",
+      "category": "chat",
+      "message": "nice to meet you",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "nice to meet you"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-013",
+      "category": "chat",
+      "message": "how old are you",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "very young"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-014",
+      "category": "chat",
+      "message": "are you human",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "not a living thing"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-015",
+      "category": "chat",
+      "message": "tell me a joke",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "virus"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-016",
+      "category": "chat",
+      "message": "i am sad",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "sorry"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-017",
+      "category": "chat",
+      "message": "i am tired",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "rest"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-018",
+      "category": "chat",
+      "message": "do you sleep",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "do not sleep"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-019",
+      "category": "chat",
+      "message": "what can you do",
+      "expect_source": "brain/capabilities",
+      "expect_contains": [
+        "arithmetic"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-020",
+      "category": "chat",
+      "message": "what can you help with",
+      "expect_source": "brain/capabilities",
+      "expect_contains": [
+        "arithmetic"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-021",
+      "category": "chat",
+      "message": "tell me a riddle",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "echo"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-022",
+      "category": "chat",
+      "message": "what is your name",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "small local assistant"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-023",
+      "category": "chat",
+      "message": "what is your purpose",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "answer simple questions"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-024",
+      "category": "chat",
+      "message": "do you use the internet",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "offline"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "chat-025",
+      "category": "chat",
+      "message": "where are you from",
+      "expect_source": "retrieval",
+      "expect_contains": [
+        "small folder"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-001",
+      "category": "web",
+      "message": "what is the weather in singapore right now",
+      "expect_source": "web",
+      "expect_contains": [
+        "singapore"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-002",
+      "category": "web",
+      "message": "search the web for the latest news about the artemis moon missions",
+      "expect_source": "web",
+      "expect_contains": [
+        "artemis"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-003",
+      "category": "web",
+      "message": "who won the last formula 1 world championship",
+      "expect_source": "web",
+      "expect_contains": [
+        "formula 1"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-004",
+      "category": "web",
+      "message": "how much is one bitcoin worth today",
+      "expect_source": "web",
+      "expect_contains": [
+        "bitcoin"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-005",
+      "category": "web",
+      "message": "search the web for the current population of reykjavik",
+      "expect_source": "web",
+      "expect_contains": [
+        "reykjavik"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-006",
+      "category": "web",
+      "message": "what is the release date of the next elder scroll game",
+      "expect_source": "web",
+      "expect_contains": [
+        "elder scroll"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-007",
+      "category": "web",
+      "message": "how much is one share of tesla worth today",
+      "expect_source": "web",
+      "expect_contains": [
+        "tesla"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-008",
+      "category": "web",
+      "message": "search the web for the latest stable release of the rust compiler",
+      "expect_source": "web",
+      "expect_contains": [
+        "rust"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-009",
+      "category": "web",
+      "message": "search the web for how to bake sourdough bread at home",
+      "expect_source": "web",
+      "expect_contains": [
+        "sourdough"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-010",
+      "category": "web",
+      "message": "search the web for the best hiking routes in patagonia",
+      "expect_source": "web",
+      "expect_contains": [
+        "patagonia"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-011",
+      "category": "web",
+      "message": "who is the ceo of openai right now",
+      "expect_source": "web",
+      "expect_contains": [
+        "openai"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-012",
+      "category": "web",
+      "message": "what are the best places to visit in kyoto",
+      "expect_source": "web",
+      "expect_contains": [
+        "kyoto"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-013",
+      "category": "web",
+      "message": "search the web for the latest news about the european union ai act",
+      "expect_source": "web",
+      "expect_contains": [
+        "ai act"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-014",
+      "category": "web",
+      "message": "what is the exchange rate of the japanese yen to the euro today",
+      "expect_source": "web",
+      "expect_contains": [
+        "yen"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-015",
+      "category": "web",
+      "message": "who won the latest fifa world cup final",
+      "expect_source": "web",
+      "expect_contains": [
+        "world cup"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-016",
+      "category": "web",
+      "message": "what time zone is in reykjavik",
+      "expect_source": "web",
+      "expect_contains": [
+        "reykjavik"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-017",
+      "category": "web",
+      "message": "how do i apply for a spanish visa",
+      "expect_source": "web",
+      "expect_contains": [
+        "visa"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-018",
+      "category": "web",
+      "message": "what is the population of nairobi right now",
+      "expect_source": "web",
+      "expect_contains": [
+        "nairobi"
+      ],
+      "expect_not_contains": []
+    },
+    {
+      "id": "web-019",
+      "category": "web",
+      "message": "what is the tallest building in the world right now",
+      "expect_source": "web",
+      "expect_contains": [
+        "building"
+      ],
+      "expect_not_contains": []
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+{
+ "entries": [
+  {
+   "q": [
+    "what is the immune system",
+    "how does the immune system work",
+    "what is the body's defence system",
+    "how does the immune system protect us",
+    "what organs make up the immune system"
+   ],
+   "a": "The immune system is the body's defence network against germs and other invaders. It is made of white blood cells such as lymphocytes and macrophages, together with organs like the spleen, thymus and lymph nodes, which detect and destroy pathogens and make antibodies."
+  },
+  {
+   "q": [
+    "what is entropy",
+    "what does entropy mean",
+    "why does entropy increase",
+    "how is entropy measured",
+    "what is the second law of thermodynamics"
+   ],
+   "a": "Entropy is a measure of the number of microstates consistent with a system's macroscopic state. For an isolated system it increases over time, so spontaneous processes move towards greater entropy and keeping order requires work."
+  },
+  {
+   "q": [
+    "what is osmosis",
+    "how does osmosis work",
+    "what is osmotic pressure",
+    "osmosis definition",
+    "why do plants need water through their roots"
+   ],
+   "a": "Osmosis is the movement of a solvent, usually water, across a partially permeable membrane from a region of higher water potential to one of lower water potential. It is how water enters root cells and how a plant copes with salty soil."
+  },
+  {
+   "q": [
+    "how does a vaccine work",
+    "how do vaccines protect you",
+    "what is vaccination",
+    "why do vaccines create immunity",
+    "how do vaccines build immunity"
+   ],
+   "a": "A vaccine is a preparation that teaches the immune system to recognise a pathogen, or the instructions for making it, so the body can respond without getting the disease. It works by presenting an antigen from the pathogen, which makes the immune system produce antibodies and long-lived memory cells, so a later exposure is met quickly."
+  },
+  {
+   "q": [
+    "what is the carbon cycle",
+    "how does carbon move through the environment",
+    "where does carbon go after it is released",
+    "how is carbon recycled in nature",
+    "what is the carbon cycle diagram"
+   ],
+   "a": "The carbon cycle is the continuous movement of carbon between the atmosphere, living organisms, oceans, soil and rocks. Photosynthesis takes carbon dioxide out of the air, respiration and decomposition release it, and combustion and burial move it into longer-term stores."
+  },
+  {
+   "q": [
+    "what causes rainbows",
+    "how is a rainbow formed",
+    "why do rainbows appear",
+    "why is a rainbow a circle",
+    "what makes the colours of a rainbow"
+   ],
+   "a": "Rainbows appear when sunlight is refracted and split into its colours as it passes through water droplets, then reflected inside the droplet and split again on the way out. Red light is bent least, so red sits on the outside of the arc and violet on the inside."
+  },
+  {
+   "q": [
+    "what is ultraviolet light",
+    "what is uv light",
+    "what is uv radiation",
+    "what does ultraviolet light do to skin",
+    "what is the difference between uva and uvb"
+   ],
+   "a": "Ultraviolet light is electromagnetic radiation with a shorter wavelength than the violet light we can see, roughly 10 to 400 nanometres. It divides into UVA, which ages skin, UVB, which causes sunburn and helps vitamin D production, and UVC, which kills microbes but is absorbed by the ozone layer."
+  },
+  {
+   "q": [
+    "what is static electricity",
+    "how does static electricity work",
+    "why do i get a static shock",
+    "what causes static cling",
+    "how do i stop static cling"
+   ],
+   "a": "Static electricity is a charge that accumulates on an insulator, such as a rubbed balloon or a dry jumper, and discharges in a spark. Rubbing transfers electrons between materials that then hold onto them until the charge can flow away."
+  },
+  {
+   "q": [
+    "what is an ion",
+    "what are ions",
+    "how do ions form",
+    "what is a cation and an anion",
+    "what is an ion in the body"
+   ],
+   "a": "An ion is an atom or molecule that has gained or lost electrons, so it carries a positive or negative electric charge. Sodium and chloride ions make table salt, and sodium and potassium ions carry signals along nerve cells."
+  },
+  {
+   "q": [
+    "what is radioactive decay",
+    "what is radioactivity in physics",
+    "how do radioactive nuclei decay",
+    "what is a half life",
+    "what happens when a radioactive atom decays"
+   ],
+   "a": "Radioactive decay is the spontaneous breakdown of an unstable atomic nucleus, which releases alpha particles, beta particles or gamma rays and turns the nucleus into a more stable element. Unstable nuclei do this at a predictable rate, measured by a half-life."
+  },
+  {
+   "q": [
+    "what is the human skeleton",
+    "what does the skeleton do",
+    "how many bones are in the human skeleton",
+    "what are the functions of the skeleton",
+    "what is the skeleton made of"
+   ],
+   "a": "The human skeleton is the body's framework of 206 bones in an adult. It supports posture, protects organs such as the brain and heart, works with muscles to produce movement, stores calcium and phosphate, and produces blood cells in the bone marrow."
+  },
+  {
+   "q": [
+    "what is homeostasis",
+    "how does the body keep a stable temperature",
+    "what is negative feedback",
+    "how does the body regulate itself",
+    "what is self regulation in the body"
+   ],
+   "a": "Homeostasis is the process by which the body keeps its internal conditions within narrow limits, for example temperature, blood glucose, pH and water balance. Sensors detect a change and negative feedback restores the normal value, as sweating does when you get too hot."
+  },
+  {
+   "q": [
+    "what is diffusion",
+    "how does diffusion work",
+    "what is the difference between diffusion and osmosis",
+    "why do smells spread through a room",
+    "what is facilitated diffusion"
+   ],
+   "a": "Diffusion is the passive movement of particles from an area of higher concentration to an area of lower concentration until they are evenly spread, with no energy input needed. Oxygen spreading from the alveoli into the blood and a smell filling a room are both examples."
+  },
+  {
+   "q": [
+    "what is inertia",
+    "what is the law of inertia",
+    "why do objects keep moving",
+    "what does inertia mean in physics",
+    "what is newtons first law"
+   ],
+   "a": "Inertia is the tendency of an object at rest to stay at rest, and of a moving object to keep moving at the same speed in a straight line, unless a net external force acts on it. This is Newton's first law, and a heavier object resists change more than a lighter one."
+  },
+  {
+   "q": [
+    "what is a lever",
+    "how does a lever work",
+    "what is a fulcrum",
+    "what are the three types of lever",
+    "what are the parts of a lever"
+   ],
+   "a": "A lever is a simple machine that multiplies force around a pivot, called the fulcrum. Depending on where the load and the effort sit in relation to the pivot it is a first, second or third class lever, and examples include a seesaw, a wheelbarrow and a pair of tweezers."
+  },
+  {
+   "q": [
+    "what is the electromagnetic spectrum",
+    "what is emf",
+    "what are the types of electromagnetic radiation",
+    "where does visible light sit on the spectrum",
+    "what is the range of electromagnetic waves"
+   ],
+   "a": "The electromagnetic spectrum is the range of frequencies of electromagnetic radiation, running from radio waves through microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays. All of it travels at the speed of light and differs only in wavelength and frequency."
+  },
+  {
+   "q": [
+    "what is biodiversity",
+    "why is biodiversity important",
+    "what is species diversity",
+    "what threatens biodiversity",
+    "how is biodiversity measured"
+   ],
+   "a": "Biodiversity is the variety of life in an ecosystem: the number of species, the genetic variation within each species and the range of habitats. High biodiversity usually marks a resilient, healthy ecosystem that can cope with change."
+  },
+  {
+   "q": [
+    "what is REST",
+    "what does rest mean in web apis",
+    "what is a rest api",
+    "representational state transfer",
+    "how do i call a rest api"
+   ],
+   "a": "REST is an architectural style for web APIs: the client sends requests to resources identified by URLs, using HTTP methods such as GET, POST, PUT and DELETE, and the server answers with data, usually JSON. The server keeps no session state between requests."
+  },
+  {
+   "q": [
+    "what is JSON",
+    "what is json format",
+    "what is a json file",
+    "json object array syntax",
+    "what is json used for"
+   ],
+   "a": "JSON (JavaScript Object Notation) is a lightweight text format for exchanging data, where objects sit in curly braces, arrays in square brackets and values are strings, numbers, booleans or null. It is human readable, allows no comments or trailing commas, and is widely used for APIs and configuration files."
+  },
+  {
+   "q": [
+    "what is CSS",
+    "what is cascading style sheets",
+    "what does css do",
+    "how do you style a web page",
+    "what is a css selector"
+   ],
+   "a": "CSS (Cascading Style Sheets) is the language that controls how web pages look: colour, fonts, spacing, size and layout. A rule pairs a selector with declarations, and when several rules apply the cascade decides by specificity and then by source order."
+  },
+  {
+   "q": [
+    "what is JavaScript",
+    "what is javascript used for",
+    "is javascript the same as java",
+    "what can javascript do",
+    "javascript in the browser"
+   ],
+   "a": "JavaScript is the high-level scripting language of the web: it runs in browsers to make pages interactive and on servers through runtimes such as Node.js. It is dynamically typed, prototype-based and event-driven, and shares very little with the unrelated language Java."
+  },
+  {
+   "q": [
+    "what is a container",
+    "what is containerisation",
+    "how are containers different from virtual machines",
+    "what is a docker container",
+    "why use containers"
+   ],
+   "a": "A container is an isolated process packaged with its own code and dependencies so it runs the same way on any machine. Unlike a virtual machine it shares the host operating system's kernel, so it starts faster and is much lighter."
+  },
+  {
+   "q": [
+    "what is Docker",
+    "what is docker used for",
+    "what is a docker image",
+    "how do you run a docker container",
+    "what is docker hub"
+   ],
+   "a": "Docker is a platform for building, running and shipping containers. It packages an application and its dependencies into an image that can be stored in a registry such as Docker Hub and started anywhere with a single command, which makes deployment repeatable."
+  },
+  {
+   "q": [
+    "what is a virtual machine",
+    "what is a vm",
+    "what is a virtual server",
+    "how do virtual machines work",
+    "virtual machine versus container"
+   ],
+   "a": "A virtual machine is software that emulates a whole computer, so its own operating system and programs can run isolated from the host machine. The term is also used for a managed virtual server in the cloud, where physical hardware is shared between several virtual machines."
+  },
+  {
+   "q": [
+    "what is an embedding",
+    "what are embeddings in machine learning",
+    "what is a vector embedding",
+    "how are words represented as vectors",
+    "what are embeddings used for"
+   ],
+   "a": "An embedding is a vector representation of an item, such as a word, a sentence, an image or a user, that captures its meaning so that similar items lie close together in the vector space. Models use embeddings for search, clustering and recommendation."
+  },
+  {
+   "q": [
+    "what is a token",
+    "what is a token in nlp",
+    "how are tokens different from words",
+    "what is tokenization",
+    "how many tokens are in a sentence"
+   ],
+   "a": "A token is a unit of text a model works with, usually a word, a word piece or a character. Text is split into tokens before it reaches the model and each token is turned into a number the model can process, so token counts drive both cost and context limits."
+  },
+  {
+   "q": [
+    "what is regular expression",
+    "what is regex",
+    "what are regular expressions used for",
+    "what is a regex pattern",
+    "how do regular expressions work"
+   ],
+   "a": "A regular expression is a compact pattern language for matching text, built from literal characters and metacharacters such as dot, star, plus, question mark, character classes and anchors. It is used to search, validate and extract strings, for example matching email addresses or lines in a log file."
+  },
+  {
+   "q": [
+    "what is a VPN",
+    "what does vpn stand for",
+    "what is a virtual private network",
+    "what does a vpn hide",
+    "vpn meaning"
+   ],
+   "a": "A VPN (Virtual Private Network) creates an encrypted tunnel between your device and a VPN server, so your traffic is routed through the server and the network sees only the server's address. It hides your activity from the local network, though the VPN provider itself can still see it."
+  },
+  {
+   "q": [
+    "what is multithreading",
+    "what is a thread",
+    "what is the difference between multithreading and multiprocessing",
+    "why use threads",
+    "what is thread safety"
+   ],
+   "a": "Multithreading means running several threads of execution inside one process so they share its memory and work on different tasks at the same time. It is especially useful for work that spends time waiting on input or output, such as serving many network requests."
+  },
+  {
+   "q": [
+    "what is async programming",
+    "what is asynchronous javascript",
+    "what are promises and await",
+    "what is non blocking code",
+    "what is the event loop"
+   ],
+   "a": "Async programming is a style where a program does not block while waiting for slow work such as network or disk input and output, letting other tasks run meanwhile. In JavaScript it is built around callbacks, promises and async functions using await."
+  },
+  {
+   "q": [
+    "what is the difference between RAM and ROM",
+    "ram versus rom explained",
+    "what is read only memory",
+    "is ram volatile",
+    "difference between volatile and non volatile memory"
+   ],
+   "a": "RAM is volatile memory that is overwritten as the machine runs and is emptied when the power goes off. ROM keeps its contents and is only written deliberately, so it holds firmware such as the startup instructions."
+  },
+  {
+   "q": [
+    "what is a SSD",
+    "what is an ssd",
+    "how is an ssd different from a hard drive",
+    "are ssds faster than hard drives",
+    "what is ssd storage"
+   ],
+   "a": "An SSD (solid-state drive) stores data in flash memory with no moving parts, so it is much faster, quieter, cooler and more shock-resistant than a spinning hard disk of the same size. It also has no mechanical parts to wear out."
+  },
+  {
+   "q": [
+    "what is a kernel",
+    "what does the operating system kernel do",
+    "what is the linux kernel",
+    "kernel versus shell",
+    "why is the kernel important"
+   ],
+   "a": "The kernel is the core of an operating system. It runs in privileged mode and manages memory, processes, files, devices and scheduling, sitting between the hardware and every other program."
+  },
+  {
+   "q": [
+    "what is a shell",
+    "what is a command line shell",
+    "what is bash",
+    "what does the shell do",
+    "shell versus terminal"
+   ],
+   "a": "A shell is the command interpreter that reads what you type, runs it as a program and prints the result. Common shells include bash and zsh on Linux and macOS, and Command Prompt and PowerShell on Windows."
+  },
+  {
+   "q": [
+    "what is a package manager",
+    "what is npm",
+    "what is pip",
+    "how do package managers work",
+    "what are software dependencies"
+   ],
+   "a": "A package manager installs, updates and removes software libraries from a central registry, resolving versions and the libraries they depend on. Examples include apt and pip for Linux and Python, npm for JavaScript, cargo for Rust and Homebrew on macOS."
+  },
+  {
+   "q": [
+    "what is a fraction",
+    "what is a numerator and denominator",
+    "how are fractions simplified",
+    "what is a proper and improper fraction",
+    "fraction definition"
+   ],
+   "a": "A fraction is a number written as one quantity divided by another, such as 3/4, where the number on top is the numerator and the number below is the denominator. Fractions are reduced by dividing the top and bottom by their common factor."
+  },
+  {
+   "q": [
+    "what is a decimal",
+    "what is a decimal number",
+    "how do decimals and fractions relate",
+    "what is a decimal point",
+    "what are tenths and hundredths"
+   ],
+   "a": "A decimal is a number written using a decimal point, such as 2.5 or 0.125. Each digit to the right of the point counts tenths, hundredths, thousandths and so on, so 2.5 is two and a half and has the same value as 5/2."
+  },
+  {
+   "q": [
+    "what is the value of pi",
+    "how many digits does pi have",
+    "is pi irrational",
+    "what is pi to ten decimal places",
+    "what is pi used for"
+   ],
+   "a": "Pi is the constant equal to the ratio of a circle's circumference to its diameter, 3.141592653589793 and so on. It is irrational, so its digits continue forever without repeating, and it is rounded to 3.14159 for most calculations."
+  },
+  {
+   "q": [
+    "what is a hypotenuse",
+    "which side is the hypotenuse",
+    "hypotenuse in a right triangle",
+    "how do you find the hypotenuse",
+    "pythagoras and the hypotenuse"
+   ],
+   "a": "The hypotenuse is the side opposite the right angle in a right-angled triangle, and it is always the longest side. Its length is the square root of the sum of the squares of the other two sides, by Pythagoras' theorem."
+  },
+  {
+   "q": [
+    "what is an angle",
+    "how are angles measured",
+    "what is a right angle",
+    "what is the vertex of an angle",
+    "types of angle"
+   ],
+   "a": "An angle is the amount of rotation between two lines that meet at a point, called the vertex, measured in degrees or radians. A full turn is 360 degrees, a right angle is 90 degrees and a straight angle is 180 degrees."
+  },
+  {
+   "q": [
+    "what is a polygon",
+    "what are the types of polygon",
+    "how many sides does a polygon have",
+    "what is the interior angle sum of a polygon",
+    "what is a regular polygon"
+   ],
+   "a": "A polygon is a closed flat shape made of straight line segments called sides, so a triangle has three sides and a quadrilateral four. The interior angles of an n-sided polygon add up to (n minus 2) times 180 degrees, and a regular polygon has all sides and all angles equal."
+  },
+  {
+   "q": [
+    "what is a parallelogram",
+    "what are the properties of a parallelogram",
+    "is a rhombus a parallelogram",
+    "what is the area of a parallelogram",
+    "parallelogram shape"
+   ],
+   "a": "A parallelogram is a quadrilateral with two pairs of opposite sides that are parallel and equal in length. Its opposite angles are equal, its diagonals bisect each other, and its area is base times perpendicular height."
+  },
+  {
+   "q": [
+    "what is a trapezium",
+    "what is a trapezoid",
+    "trapezium in british and american maths",
+    "what are the properties of a trapezium",
+    "trapezium shape"
+   ],
+   "a": "A trapezium is a quadrilateral with one pair of parallel sides, called a trapezoid in US usage, while in UK usage the word can instead mean a quadrilateral with no parallel sides at all. The two non-parallel sides are the legs and the parallel pair are the bases."
+  },
+  {
+   "q": [
+    "how many degrees are in a circle",
+    "how many degrees is a full turn",
+    "what is 180 degrees",
+    "how many radians in a circle",
+    "degrees around a point"
+   ],
+   "a": "A full circle measures 360 degrees. Each degree is one 360th of a turn, so a right angle is 90 degrees and a straight angle is 180 degrees."
+  },
+  {
+   "q": [
+    "what is a median in statistics",
+    "how do you find the median",
+    "median versus mean",
+    "what is the median of a set of numbers",
+    "why does the median resist outliers"
+   ],
+   "a": "The median in statistics is the middle value of a data set once the values are put in order, and with an even number of values it is the average of the two middle ones. Unlike the mean it is not pulled around by extreme values."
+  },
+  {
+   "q": [
+    "what is a normal distribution",
+    "what is a bell curve",
+    "what is a gaussian distribution",
+    "what does the spread in a bell curve mean",
+    "what is the 68 95 99.7 rule"
+   ],
+   "a": "A normal distribution is a symmetric bell-shaped probability distribution defined by its mean and standard deviation. Most values cluster near the mean, and roughly 68 percent of them fall within one standard deviation of it."
+  },
+  {
+   "q": [
+    "what is a graph",
+    "what is a graph in maths",
+    "what are the axes on a graph",
+    "how do you plot a graph",
+    "what does the x axis show"
+   ],
+   "a": "In maths a graph is a picture of data drawn on two axes, with the horizontal axis usually x and the vertical one y, so each point shows a pair of values. The shape of the line or curve then shows how one quantity relates to another."
+  },
+  {
+   "q": [
+    "what is a function in maths",
+    "what is the domain and range of a function",
+    "what does f of x mean",
+    "what is a one to one function",
+    "functions in mathematics"
+   ],
+   "a": "A function in maths is a rule that gives exactly one output for every allowed input, written as f of x, so x is the input and f of x is the output. The set of allowed inputs is the domain and the outputs form the range."
+  },
+  {
+   "q": [
+    "what is the boiling point of water",
+    "at what temperature does water boil",
+    "does water always boil at 100 degrees",
+    "why does water boil at a lower temperature at altitude",
+    "what is 100 degrees celsius"
+   ],
+   "a": "Water boils at 100 degrees Celsius (212 degrees Fahrenheit) at sea level, and slightly lower at higher altitudes because the air pressure is lower. Boiling begins when the vapour pressure of the water equals the pressure of the surrounding air."
+  },
+  {
+   "q": [
+    "what is the freezing point of water",
+    "at what temperature does water freeze",
+    "does pure water always freeze at 0",
+    "why does salt lower the freezing point of ice",
+    "what is 0 degrees celsius"
+   ],
+   "a": "Pure water freezes at 0 degrees Celsius (32 degrees Fahrenheit) at standard atmospheric pressure. Dissolved substances lower that point, which is why salt is spread on icy roads and why seawater freezes only at about minus 2 degrees."
+  },
+  {
+   "q": [
+    "how do I cook rice",
+    "how to cook rice perfectly",
+    "what is the ratio of rice to water",
+    "how long do you boil rice for",
+    "how to cook rice on the stove"
+   ],
+   "a": "Rinse the rice until the water runs clear, then use roughly one part rice to one and a half to two parts water, bring it to the boil, cover it and simmer on the lowest heat for 10 to 12 minutes. Let it stand off the heat for another 5 to 10 minutes, then fluff it with a fork; brown rice needs more water and about twice the cooking time."
+  },
+  {
+   "q": [
+    "how do I change a flat tyre",
+    "how to fit a spare wheel",
+    "what tools do i need to change a wheel",
+    "can i drive on a flat tyre",
+    "what to do with a puncture"
+   ],
+   "a": "Pull up on firm, level ground away from traffic and switch on the hazard lights, loosen the wheel nuts half a turn before jacking the car, then jack it up at the manufacturer's jacking point. Take off the wheel, fit the spare or repair wheel, tighten the nuts in a star pattern, lower the car and re-tighten fully; a temporary spare is for short distances only, so if you cannot change it safely call roadside assistance."
+  },
+  {
+   "q": [
+    "what is the recommended daily step count",
+    "how many steps should i take a day",
+    "is 10000 steps a day enough",
+    "how much walking is good for me",
+    "what is a daily step goal"
+   ],
+   "a": "Most public health guidance suggests around 10,000 steps a day for adults, roughly 8 kilometres, with much of the benefit appearing by about 7,000 to 8,000 steps. Any amount of movement helps, and the right target depends on your health and starting point."
+  },
+  {
+   "q": [
+    "what is the emergency number in the UK",
+    "what number do i call for an ambulance in the uk",
+    "is 112 the same as 999",
+    "what is 111 for",
+    "what is the uk emergency services number"
+   ],
+   "a": "In the UK, 999 is the number for all emergencies and 112 works as an equivalent, so either reaches the fire, ambulance and police services. Use 111 for urgent but non-life-threatening medical advice and 101 for the police, and note that mobile networks also route emergency calls."
+  },
+  {
+   "q": [
+    "what should I do in an earthquake",
+    "what to do when an earthquake hits",
+    "earthquake safety advice",
+    "how to stay safe in an earthquake",
+    "drop cover hold on"
+   ],
+   "a": "During an earthquake, drop, take cover and hold on: get down, shelter under a sturdy table or cover your head and neck, and hold on until the shaking stops. If you are indoors stay inside, away from windows and heavy furniture, and do not use lifts; if you are outdoors move to open ground away from buildings. Expect aftershocks, and follow the official emergency service guidance."
+  },
+  {
+   "q": [
+    "how do I put out a kitchen fire",
+    "what to do if a pan catches fire",
+    "should i use water on a grease fire",
+    "kitchen fire safety",
+    "how to use a fire extinguisher"
+   ],
+   "a": "If a pan catches fire, turn off the heat and cover it with a metal lid or a fire blanket, and never use water on a grease or electrical fire. If the fire is small, use the correct extinguisher; if it spreads, get everyone out, close the door behind you, call 999 and do not re-enter. If a person is on fire, get them to the ground and roll them to smother the flames, and cool any burn under cool running water for 20 minutes and get medical help for anything worse than a small scald."
+  },
+  {
+   "q": [
+    "how do I remove limescale",
+    "how to descale a kettle",
+    "how to descale a shower head",
+    "does vinegar remove limescale",
+    "what is limescale"
+   ],
+   "a": "Limescale is the chalky crust of calcium carbonate left behind by hard water; soak the affected part in white vinegar or citric acid solution for an hour or two, then scrub gently and rinse thoroughly. For a kettle, fill it with water and a splash of vinegar, boil the water, let it cool and rinse twice, and for a shower head soak the head and flush it. Never mix vinegar or other acids with bleach."
+  },
+  {
+   "q": [
+    "how do I get rid of ants",
+    "how to control ants in the kitchen",
+    "why do ants keep coming back",
+    "what is ant bait",
+    "how to stop ants entering the house"
+   ],
+   "a": "To get rid of ants, find and block their entry points, wipe away their trails with soapy water, and keep food sealed and surfaces clean so they have no reason to stay. Use ant bait rather than spray, because spray kills the scouts and the colony simply moves elsewhere; if the infestation persists, call a pest control professional."
+  },
+  {
+   "q": [
+    "how do I care for a snake plant",
+    "what light does a snake plant need",
+    "how often to water a snake plant",
+    "is a snake plant toxic to cats",
+    "how to repot a snake plant"
+   ],
+   "a": "A snake plant (Sansevieria) likes bright indirect light but tolerates low light, and it is best kept on the dry side: let the soil dry out completely between waterings and use a gritty, free-draining compost in a pot with drainage holes. Feed it lightly in spring and summer, repot only when it fills its pot, and keep in mind that it is mildly toxic to dogs and cats."
+  },
+  {
+   "q": [
+    "how often should I water a succulent",
+    "how to water succulents",
+    "succulent watering frequency",
+    "why is my succulent dying",
+    "are succulents easy to overwater"
+   ],
+   "a": "Water a succulent only when the soil has dried out completely, then water thoroughly and let the excess drain away. That usually means every two to three weeks in spring and summer and every four to six weeks or less in winter, and overwatering and damp soil are what kill most succulents."
+  },
+  {
+   "q": [
+    "how do I train for a 5k",
+    "5k training plan for beginners",
+    "should i run and walk",
+    "how many times a week should i run",
+    "how long does it take to run a 5k"
+   ],
+   "a": "A common beginner plan is eight to ten weeks of three sessions a week, starting with run-walk intervals such as one minute running and one minute walking and adding a minute of running each week. Build up gradually, keep an easy or rest day between runs, and taper in the final week so you arrive fresh; if you have a health condition, check with a doctor before starting."
+  },
+  {
+   "q": [
+    "how do I improve my posture",
+    "how to fix rounded shoulders",
+    "posture exercises for desk workers",
+    "why do i slouch at my desk",
+    "how to sit with better posture"
+   ],
+   "a": "Better posture comes from a neutral spine: head over shoulders, shoulders relaxed and level, and a slight curve in the lower back. Strengthen what holds you up with regular core and upper-back work such as planks and rows, and set your screen and keyboard so you are not leaning or craning; take a short break every half hour or so."
+  },
+  {
+   "q": [
+    "how do I start running",
+    "running for beginners advice",
+    "how often should a beginner run",
+    "do i need special shoes to run",
+    "running and walking intervals for beginners"
+   ],
+   "a": "Start by alternating gentle running with walking, for example one minute running and two minutes walking, and do that three days a week on a soft surface. Increase the running time gradually rather than the distance all at once, wear supportive shoes, warm up and cool down, and build up to running 20 to 30 minutes at a time over a few months."
+  },
+  {
+   "q": [
+    "how do I do a plank",
+    "plank exercise form",
+    "how long should i hold a plank",
+    "is a plank good for the abs",
+    "plank on elbows or hands"
+   ],
+   "a": "A plank is held on the forearms and toes with the body in one straight line from head to heels, the elbows under the shoulders and the core braced, while breathing normally. Beginners can start with three sets of 20 to 40 seconds, resting between them, and stop when the hips start to sag or the form breaks. Stop if you feel pain in the shoulders, wrists or back."
+  },
+  {
+   "q": [
+    "what is a good beginner workout",
+    "beginner exercise routine",
+    "how do i start working out",
+    "what exercises should a beginner do",
+    "how many workouts a week for a beginner"
+   ],
+   "a": "A good beginner workout is two or three full-body sessions a week of 30 to 45 minutes, mixing simple compound movements such as squats, lunges, push-ups, rows and a plank with 20 to 30 minutes of brisk walking or cycling. Start with two sets of 8 to 12 repetitions, add weight or extra reps only when the last set feels comfortable, and leave a rest day between sessions."
+  },
+  {
+   "q": [
+    "how do I stretch after running",
+    "post run stretching routine",
+    "which stretches after a run",
+    "how long to hold a stretch",
+    "should i stretch before running"
+   ],
+   "a": "Cool down with a slow jog or walk first, then hold static stretches for the calves, hamstrings, quads, glutes and hip flexors for 20 to 30 seconds each, breathing calmly and without bouncing. Gentle stretching after a run helps the muscles relax; if you have an injury, speak to a physiotherapist rather than pushing through pain."
+  },
+  {
+   "q": [
+    "how do I save money on groceries",
+    "how to reduce my grocery bill",
+    "grocer shopping tips to save money",
+    "how to cut food waste",
+    "are supermarket own brands cheaper"
+   ],
+   "a": "Plan your meals and shop with a list so you buy what you will actually use, and compare unit prices rather than shelf prices, since own-brand versions are often much cheaper. Buying seasonal produce, frozen vegetables and larger packs of staples you use often, plus using store loyalty prices and vouchers, all help. Store food properly and use leftovers, because waste throws money straight away."
+  },
+  {
+   "q": [
+    "what is a credit score",
+    "how does a credit score work",
+    "what affects your credit score",
+    "how do i check my credit score",
+    "why do lenders look at credit scores"
+   ],
+   "a": "A credit score is a single number summarising your credit history, including how you have paid past accounts, how much you currently owe and how long your accounts have been open, and lenders use it to judge how risky lending to you would be. In the UK the scores come from the three credit reference agencies, Experian, Equifax and Callcredit, and you can check yours free of charge. Paying on time, keeping outstanding balances low and avoiding applying for lots of credit at once all help it improve, and if something on your file is wrong, report the mistake to the agency and ask for it to be corrected."
+  }
+ ]
+}

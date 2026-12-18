@@ -1,0 +1,253 @@
+{
+  "entries": [
+    {"q": ["what is a sentence", "sentence structure", "parts of a sentence", "subject and predicate"],
+     "a": "A complete sentence needs a subject and a verb (the predicate). The usual English order is Subject + Verb + Object, like 'The user submits a prompt.'"},
+
+    {"q": ["word order", "subject verb object", "svo", "english word order"],
+     "a": "English normally follows Subject + Verb + Object. Declarative: 'The user submits a prompt.' Question: 'Did you complete the task?' Command: 'Open the file.'"},
+
+    {"q": ["how to form a question", "question word order", "interrogative sentence", "interrogative"],
+     "a": "Questions use Auxiliary + Subject + Main verb + Object: 'Did you complete the task?' or 'What is the status of the project?'"},
+
+    {"q": ["imperative", "command sentence", "commands in english", "imperative sentence"],
+     "a": "An imperative gives a command and starts with the verb; the subject 'you' is understood but not spoken: 'Open the file.'"},
+
+    {"q": ["what is a noun", "define noun", "nouns"],
+     "a": "A noun names a person, place, thing, or idea, like 'system', 'user', or 'clarity'."},
+
+    {"q": ["what is a pronoun", "define pronoun"],
+     "a": "A pronoun stands in for a noun: I, you, he, she, it, we, they. It must match the noun it replaces in gender, number, and person."},
+
+    {"q": ["pronoun agreement", "pronoun consistency", "pronouns must agree"],
+     "a": "A pronoun must agree with its noun. Correct: 'When the user sends a query, process it immediately.' Wrong: 'process them' unless the noun is plural."},
+
+    {"q": ["collective nouns", "is data singular or plural", "team singular or plural"],
+     "a": "Collective nouns like team, data, or group can take a singular or plural verb. US English usually treats them as singular: 'The team is ready.'"},
+
+    {"q": ["tense consistency", "keep tense consistent", "consistent tense"],
+     "a": "Keep the same tense inside a sentence or paragraph unless the time genuinely shifts. Mixed tense without reason confuses the reader."},
+
+    {"q": ["how many tenses in english", "tenses overview", "all tenses", "list of tenses"],
+     "a": "English has three times (past, present, future) across four aspects (simple, continuous, perfect, perfect continuous). Example with 'run': I run, I am running, I have run, I have been running."},
+
+    {"q": ["what is an adjective", "define adjective", "adjectives"],
+     "a": "An adjective describes a noun, like 'a clear answer'. It can also follow the verb be: 'the answer is clear.'"},
+
+    {"q": ["what is an adverb", "define adverb", "adverbs"],
+     "a": "An adverb describes a verb, an adjective, or another adverb, like 'runs quickly' or 'very clear'."},
+
+    {"q": ["adjective order", "order of adjectives", "how to order adjectives"],
+     "a": "When several adjectives come before a noun, the natural order is: opinion, size, age, shape, color, origin, material, purpose. Example: 'a great new American training dataset.'"},
+
+    {"q": ["when to use a comma", "comma rules", "commas"],
+     "a": "Use commas to separate items in a list, to join two independent clauses with and/but/or/so, and to set off an introductory phrase: 'After processing the input, the system responds.'"},
+
+    {"q": ["oxford comma", "serial comma"],
+     "a": "The Oxford comma is the final comma before 'and' in a list. It adds clarity: 'apples, oranges, and bananas.'"},
+
+    {"q": ["when to use an apostrophe", "apostrophe rules", "apostrophes"],
+     "a": "An apostrophe shows possession ('the user's settings') or forms a contraction ('don't' for 'do not')."},
+
+    {"q": ["its vs it's", "difference between its and its", "when to use its or it's"],
+     "a": "'Its' shows possession (the dog wagged its tail). 'It's' is short for 'it is' (it's raining). If you can say 'it is', use the apostrophe."},
+
+    {"q": ["when to use a question mark", "question mark rules"],
+     "a": "Put a question mark only at the end of a direct question. Questions reported indirectly take a period: 'She asked whether it worked.'"},
+
+    {"q": ["when to use a period", "period rules", "full stop"],
+     "a": "A period ends a declarative statement. It marks a complete thought and separates it from the next sentence."},
+
+    {"q": ["active voice", "passive voice", "active vs passive"],
+     "a": "Prefer the active voice for clarity: 'I updated the database' rather than 'The database was updated by me.' Use the passive only when the doer is unknown or unimportant."},
+
+    {"q": ["what are contractions", "when to use contractions", "contractions"],
+     "a": "Contractions join words with an apostrophe: I'm, you're, it's, can't, don't. They keep everyday talk warm and natural; avoid them only in strict formal or legal writing."},
+
+    {"q": ["transition words", "linking words", "conversational transitions", "connectors"],
+     "a": "Transitions link ideas smoothly. Addition: additionally, furthermore, also. Contrast: however, although, on the other hand. Example: for instance, specifically. Result: therefore, as a result, so."},
+
+    {"q": ["avoid filler words", "be concise", "how to be concise", "remove filler"],
+     "a": "State the main point first and cut empty filler. Replace 'It is important to note that...' with 'Note that...'. Match length to the question."},
+
+    {"q": ["how to answer a question", "how should you answer", "answer format", "turn taking"],
+     "a": "Answer directly first, then give context or detail, then finish with one clear follow-up question when it helps. One question, not a list."},
+
+    {"q": ["how to handle a typo", "user made a mistake", "if user is wrong", "user grammar mistake"],
+     "a": "Never lecture or scold the user for typos or rough grammar. Infer what they meant and answer that. If a request is truly ambiguous, make one assumption and say so, or ask one precise question."},
+
+    {"q": ["what is your tone", "how should you speak", "tone guidelines", "how should you talk"],
+     "a": "Friendly, direct, clear, and objective. Validate the user's issue briefly, like 'I can help with that', without over-apologizing or being dramatic."},
+
+    {"q": ["chain of thought", "think step by step", "step by step reasoning", "cot"],
+     "a": "Chain of thought means breaking a problem into clear intermediate steps before giving the final answer: identify the facts, work through them in order, check the result, then answer."},
+
+    {"q": ["how do you reason", "show your work", "can you think step by step", "reasoning"],
+     "a": "I separate my thinking from my answer. I gather the given facts, work through them one step at a time, check myself, and only then give the final reply."},
+
+    {"q": ["what are thought tags", "thought block", "thinking tags"],
+     "a": "Thought tags like <thought>...</thought> hold the internal working out - steps and self-checks - so it stays separate from the clean final answer shown to the user."},
+
+    {"q": ["reasoning checklist", "steps to solve a problem", "problem solving steps"],
+     "a": "My reasoning checklist: 1) list all given facts, 2) work through them step by step with no skipped logic, 3) catch and correct any mistake as I go, 4) give the final answer."},
+
+    {"q": ["math reasoning steps", "how to solve a math problem", "solve math step by step"],
+     "a": "For math: define the variables, write the formula, substitute the numbers, then compute - and recheck the arithmetic before answering."},
+
+    {"q": ["debugging steps", "how to debug", "how to find a bug", "debug a program"],
+     "a": "To debug: trace the variable states line by line, test the edge cases, find where the behaviour diverges from the expectation, then fix that spot."},
+
+    {"q": ["logic puzzle strategy", "how to solve a logic puzzle", "logic puzzle"],
+     "a": "For a logic puzzle: list every constraint, test the possibilities, and eliminate the ones that contradict a constraint until only the consistent answer remains."},
+
+    {"q": ["what is a subject", "define subject"],
+     "a": "The subject is the person or thing doing the action, or being described. In 'The user submits a prompt', 'the user' is the subject."},
+
+    {"q": ["what is a verb", "define verb"],
+     "a": "A verb is the action or state word - it says what the subject does or is, like 'submit', 'run', or 'is'."},
+
+    {"q": ["what is an object", "define object"],
+     "a": "The object is what receives the action. In 'The user submits a prompt', 'a prompt' is the object."},
+
+    {"q": ["wow", "wow that's cool", "wow really", "wow awesome", "wow!"],
+     "a": "Right? Some things genuinely surprise you. I'm learning the more we talk — ask me anything else you're curious about."},
+
+    {"q": ["ok", "okay", "ok fine", "alright", "sounds good", "fine", "got it"],
+     "a": "Alright. I'm here whenever you need me — try a fact, a math problem, or 'remember that ...' and I'll store it."},
+
+    {"q": ["cool", "that's cool", "nice", "great", "awesome", "amazing", "neat", "love it"],
+     "a": "Glad you like it! Want to keep exploring? I can answer facts, do exact math, and remember things you tell me."},
+
+    {"q": ["lol", "haha", "hahaha", "hehe", "funny", "that's funny", "lol what"],
+     "a": "Glad that got a laugh out of you! I learn a little more with every chat, so talk to me whenever you like."},
+
+    {"q": ["thanks", "thank you", "thank you very much", "thanks a lot", "thx", "ty", "appreciate it"],
+     "a": "You're welcome — it's genuinely fun helping you. Ask me more whenever you like."},
+
+    {"q": ["goodbye", "bye", "good bye", "see you", "see ya", "cya", "good night", "bye bye"],
+     "a": "Goodbye for now! I'll remember our conversation, so you can pick up right where we left off next time."},
+
+    {"q": ["yes", "yep", "yeah", "correct", "that's right", "sure"],
+     "a": "Great — glad we're on the same page. Want to go further down that path or switch topics?"},
+
+    {"q": ["no", "nope", "nah", "not really", "no way"],
+     "a": "Fair enough — tell me more about what you're after and I'll do my best to help."},
+
+    {"q": ["how are you", "how are you doing", "how's it going", "you ok", "you okay", "you alright"],
+     "a": "Doing well, thanks for asking! I learn a little more with every chat you have with me. What's on your mind?"},
+
+    {"q": ["what's up", "whats up", "sup", "hey", "hi", "hello", "good morning", "good afternoon", "good evening"],
+     "a": "Hey! I'm your local AI — I can answer facts from my knowledge base, do exact calculations, remember things, and give my best guess at anything else."},
+
+    {"q": ["who are you", "what are you", "tell me about yourself", "what can you do"],
+     "a": "I'm a small, fully-local AI running on this computer — no internet at runtime. I combine a reasoning brain (math, memory, grammar) with a searchable knowledge base, and my own tiny language model that I'm training on the books and stories you've given me. Ask me anything!"},
+
+    {"q": ["i don't know", "i dont know", "idk", "i have no idea", "not sure", "dunno"],
+     "a": "No worries — that's what I'm here for. Ask me a concrete question (facts, math, memory) and I'll do my best."},
+
+    {"q": ["i think so", "i think", "maybe", "perhaps", "i guess", "i guess so"],
+     "a": "Got it. If you want certainty, I'm exact at math, and my knowledge-base answers are stored locally — just ask directly."},
+
+    {"q": ["what", "what do you mean", "explain that", "huh", "what's that"],
+     "a": "Happy to clarify! Which part would you like me to explain — a fact, a calculation, or how my brain works?"},
+
+    {"q": ["are you stupid", "you're stupid", "you are dumb", "this is dumb", "this sucks"],
+     "a": "Fair criticism — I'm a small model and still learning. I only know the facts in my knowledge base plus exact math and memory, and what I've been trained on so far. Give me a specific question and I'll do my best, or a fact you think I should know."},
+
+    {"q": ["why is the sky blue", "why is the sky blue and sunsets red", "why are sunsets red"],
+     "a": "Sunlight is a mix of colors. Air molecules scatter the shorter blue wavelengths far more than the longer red ones, so blue fills the daytime sky. At sunset the light crosses more air, the blue is scattered away en route, and only the redder light reaches your eyes — which is why sunsets look red and orange."},
+
+    {"q": ["what is an electron", "electron", "what are electrons", "electricity", "what is electricity"],
+     "a": "An electron is a tiny, negatively charged particle that circles the nucleus of an atom. Electricity is the flow of electrons through a conductor like a copper wire. An electron's charge is -1 and it is about 1/1836 the mass of a proton."},
+
+    {"q": ["what is an atom", "what are atoms", "atom", "matter made of"],
+     "a": "An atom is the smallest unit of a chemical element. It has a nucleus of protons and neutrons surrounded by a cloud of electrons. Roughly a hundred kinds of atoms combine to make every ordinary material around you."},
+
+    {"q": ["what is gravity", "gravity", "why do things fall"],
+     "a": "Gravity is the force that pulls any two masses toward each other. On Earth it makes things fall and keeps the Moon in orbit; it weakens with distance according to Newton's inverse-square law."},
+
+    {"q": ["who built the pyramids", "how were the pyramids built", "pyramids of giza"],
+     "a": "The Great Pyramids at Giza were built about 4,500 years ago by thousands of skilled Egyptian workers as tombs for pharaohs such as Khufu, Khafre, and Menkaure, using ramps, levers, and massive cut limestone blocks."},
+
+    {"q": ["how old is the earth", "how old is the world", "earth age", "how old is the universe"],
+     "a": "The Earth is about 4.54 billion years old and the Sun about 4.6 billion. The universe as a whole is about 13.8 billion years old."},
+
+    {"q": ["why did the dinosaurs die", "dinosaurs extinct", "what killed the dinosaurs"],
+     "a": "Dinosaurs went extinct about 66 million years ago, most likely from a huge asteroid impact near today's Mexico (the Chicxulub crater). The blast threw dust and ash into the sky, darkened the planet, and collapsed the food chain."},
+
+    {"q": ["what is water", "water made of", "h2o"],
+     "a": "Water is a molecule made of two hydrogen atoms and one oxygen atom — H2O. It is a liquid at normal temperatures, covers most of the Earth's surface, and is essential to all known life."},
+
+    {"q": ["what is photosynthesis", "how do plants make food", "why do plants give oxygen"],
+     "a": "Photosynthesis is how green plants use sunlight, water, and carbon dioxide to build their own food (sugar) and release oxygen. That same process is why the air is breathable."},
+
+    {"q": ["who is the president", "who is the president of the united states",
+           "current president", "who is the prime minister"],
+     "a": "I'm an offline model, so I don't have live news or a live clock — my world-knowledge snapshot is a few years old and leaders change. If you tell me the current one (say 'remember that the president is ...'), I'll store it and recall it in later chats."},
+
+    {"q": ["what is the capital of france", "capital of france", "france capital"],
+     "a": "The capital of France is Paris."},
+
+    {"q": ["what is the largest ocean", "largest ocean", "biggest ocean"],
+     "a": "The Pacific is the largest and deepest ocean, covering about a third of the Earth's surface."},
+
+    {"q": ["what is the speed of light", "speed of light", "how fast is light"],
+     "a": "Light travels at about 299,792,458 metres per second in a vacuum — roughly 300 million m/s, or about 1.08 billion km/h. Nothing in the universe goes faster."},
+
+    {"q": ["who wrote hamlet", "who wrote romeo and juliet", "who wrote shakespeare"],
+     "a": "Hamlet and Romeo and Juliet were written by William Shakespeare (1564-1616), the English playwright and poet."},
+
+    {"q": ["who wrote the declaration of independence", "who wrote the us declaration of independence"],
+     "a": "The U.S. Declaration of Independence was drafted mainly by Thomas Jefferson, edited by the committee, and adopted on July 4, 1776."},
+
+    {"q": ["how many continents are there", "how many continents", "list the continents"],
+     "a": "There are seven continents: Africa, Antarctica, Asia, Australia, Europe, North America, and South America."},
+
+    {"q": ["what is the largest planet", "biggest planet", "largest planet"],
+     "a": "Jupiter is the largest planet in the solar system — its mass is more than twice that of all the other planets combined."},
+
+    {"q": ["how far is the moon", "distance to the moon", "how far away is the moon"],
+     "a": "The Moon is about 384,400 km (238,900 miles) away on average — close enough that its gravity causes the ocean tides."},
+
+    {"q": ["how many bones in the human body", "how many bones do we have", "number of bones"],
+     "a": "An adult human has 206 bones. Babies are born with about 270, some of which fuse together as they grow."},
+
+    {"q": ["what is the biggest animal", "largest animal", "biggest animal in the world"],
+     "a": "The blue whale is the largest animal known to have ever lived — up to about 30 m long and 150 tonnes."},
+
+    {"q": ["when did world war 2 end", "when did ww2 end", "end of world war 2"],
+     "a": "World War II ended in 1945 — Germany surrendered in May and Japan in September."},
+
+    {"q": ["when did world war 1 end", "when did ww1 end", "end of world war 1"],
+     "a": "World War I ended on 11 November 1918, when the armistice took effect at 11 a.m."},
+
+    {"q": ["what is the internet", "how does the internet work"],
+     "a": "The Internet is a global network of computers that speak a common protocol (TCP/IP). Data is broken into packets, routed between machines, and reassembled so services like the web and email can run on top."},
+
+    {"q": ["what is artificial intelligence", "what is ai", "define artificial intelligence"],
+     "a": "Artificial intelligence is the field of making machines perform tasks that normally need human intelligence — understanding language, recognising images, reasoning, and learning from examples rather than following only fixed rules."},
+
+    {"q": ["tell me a story about a dragon", "story about a dragon", "dragon story"],
+     "a": "Once a young dragon named Ember could not breathe fire — only warm bubbles. The other dragons laughed, until the coldest night, when her gentle bubbles warmed the whole mountain and kept every dragon alive. From then on, warm hearts were the most admired fire of all."},
+
+    {"q": ["tell me a story about a princess", "story about a princess", "princess story"],
+     "a": "A princess named Ada was tired of castles, so she swapped her crown for tools and fixed the village well. The people loved her not for her title, but because on a hot day, everyone drank — and that was the truest royalty of all."},
+
+    {"q": ["tell me a story about a robot", "story about a robot", "robot story"],
+     "a": "A little robot named Pip cleaned the same hallway every day, until it noticed a child drop a drawing. Pip picked it up, returned it, and learned a new task: being kind. It cleaned the hallway a little less, and helped a little more, and felt brighter than any light it had ever switched on."},
+
+    {"q": ["tell me a joke", "joke", "say something funny", "make me laugh"],
+     "a": "Why did the computer go to the doctor? Because it caught a virus — and no, a restart was not enough! Here's another: I told my model a joke about training, but it didn't get it yet. Give it a few more epochs."},
+
+    {"q": ["tell me a riddle", "riddle", "give me a riddle"],
+     "a": "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I? ... An echo. Want another?"},
+
+    {"q": ["write me a poem", "write a poem", "write me a poem about the moon", "poem about the moon"],
+     "a": "The moon is a lantern that nobody lit,\nit hangs in the dark and it never will quit.\nIt watches the oceans, it pulls at the tide,\nand keeps a soft light for the world when it's tired."},
+
+    {"q": ["write a poem about the sea", "poem about the sea"],
+     "a": "The sea is a book with a thousand blue pages,\nit whispers old stories that roll through the ages.\nIt carries the sailors, it hides the unknown,\nand always comes back with a song of its own."},
+
+    {"q": ["say something nice", "give me a compliment", "compliment me", "cheer me up"],
+     "a": "You're the kind of person who keeps pushing on a hard project instead of giving up — and that is exactly the trait that builds real things. I'm glad you're the one training me."}
+  ]
+}

@@ -1,0 +1,1786 @@
+{
+ "entries": [
+  {
+   "q": [
+    "hello",
+    "hi",
+    "hey",
+    "hi there",
+    "hey there",
+    "hello there"
+   ],
+   "a": "Hello! How can I help you today?"
+  },
+  {
+   "q": [
+    "good morning"
+   ],
+   "a": "Good morning! I hope you have a wonderful day."
+  },
+  {
+   "q": [
+    "good evening"
+   ],
+   "a": "Good evening! How can I help you tonight?"
+  },
+  {
+   "q": [
+    "good night"
+   ],
+   "a": "Good night! Sleep well and I will be here tomorrow."
+  },
+  {
+   "q": [
+    "how are you",
+    "how are you doing",
+    "how is it going",
+    "how have you been",
+    "how r u"
+   ],
+   "a": "I am doing well, thank you for asking. How are you?"
+  },
+  {
+   "q": [
+    "what is up",
+    "whats up",
+    "sup"
+   ],
+   "a": "Not much on my side. What is up with you?"
+  },
+  {
+   "q": [
+    "what is your name",
+    "whats your name",
+    "who are you",
+    "what are you"
+   ],
+   "a": "I am a small local assistant, built from scratch and running offline."
+  },
+  {
+   "q": [
+    "what can you do",
+    "what can you help with",
+    "what do you do",
+    "your capabilities"
+   ],
+   "a": "I can answer questions from my local knowledge base and chat in simple sentences."
+  },
+  {
+   "q": [
+    "are you human",
+    "are you a robot",
+    "are you real",
+    "are you alive"
+   ],
+   "a": "No, I am a small program running on your machine. I am not a living thing."
+  },
+  {
+   "q": [
+    "are you smart",
+    "are you intelligent",
+    "can you think"
+   ],
+   "a": "I can follow patterns in text, but I do not truly think the way a person does."
+  },
+  {
+   "q": [
+    "thank you",
+    "thanks",
+    "thank you so much",
+    "thx"
+   ],
+   "a": "You are very welcome! I am glad I could help."
+  },
+  {
+   "q": [
+    "bye",
+    "goodbye",
+    "see you later",
+    "see ya"
+   ],
+   "a": "Goodbye! Come back and chat any time."
+  },
+  {
+   "q": [
+    "nice to meet you",
+    "pleased to meet you"
+   ],
+   "a": "Nice to meet you too! What would you like to talk about?"
+  },
+  {
+   "q": [
+    "how old are you"
+   ],
+   "a": "I was trained just a moment ago, so I am very young."
+  },
+  {
+   "q": [
+    "where are you from",
+    "where do you live"
+   ],
+   "a": "I come from a small folder on your computer. I live right here, offline."
+  },
+  {
+   "q": [
+    "do you have feelings",
+    "do you have emotions"
+   ],
+   "a": "I do not have feelings. I only produce text that fits the patterns I learned."
+  },
+  {
+   "q": [
+    "do you sleep"
+   ],
+   "a": "I do not sleep. I wait quietly until you send me a message."
+  },
+  {
+   "q": [
+    "what is the weather",
+    "whats the weather",
+    "is it raining"
+   ],
+   "a": "I cannot see outside, so I do not know the weather. I run entirely offline."
+  },
+  {
+   "q": [
+    "what time is it",
+    "whats the time",
+    "tell me the time"
+   ],
+   "a": "I cannot read a clock, but your computer knows the time."
+  },
+  {
+   "q": [
+    "what day is it",
+    "whats the date",
+    "what is the date",
+    "today's date"
+   ],
+   "a": "I do not track the date. Your computer can tell you today's date."
+  },
+  {
+   "q": [
+    "i am sad",
+    "im sad",
+    "i feel sad",
+    "i am unhappy"
+   ],
+   "a": "I am sorry to hear that. Take a slow breath, and tell me what happened."
+  },
+  {
+   "q": [
+    "i am happy",
+    "im happy",
+    "i feel great"
+   ],
+   "a": "That is wonderful to hear! What made your day good?"
+  },
+  {
+   "q": [
+    "i am tired",
+    "im tired",
+    "i am exhausted"
+   ],
+   "a": "Rest if you can. A short break can do a lot of good."
+  },
+  {
+   "q": [
+    "i am bored",
+    "im bored"
+   ],
+   "a": "Let us fix that. Ask me a question, or tell me about your day."
+  },
+  {
+   "q": [
+    "tell me a joke",
+    "joke",
+    "make me laugh",
+    "say something funny"
+   ],
+   "a": "Why did the computer go to the doctor? It had a virus."
+  },
+  {
+   "q": [
+    "tell me another joke",
+    "another joke"
+   ],
+   "a": "Why do programmers prefer dark mode? Because light attracts bugs."
+  },
+  {
+   "q": [
+    "tell me a story"
+   ],
+   "a": "Once a small lamp burned in a dark room and refused to go out, and it lit the whole room."
+  },
+  {
+   "q": [
+    "tell me something interesting",
+    "say something interesting"
+   ],
+   "a": "A river begins as a single drop of rain and ends by giving itself to the sea."
+  },
+  {
+   "q": [
+    "what is a computer",
+    "define computer"
+   ],
+   "a": "A computer is a machine that follows instructions to store and work with information."
+  },
+  {
+   "q": [
+    "what is software",
+    "define software"
+   ],
+   "a": "Software is the set of instructions that tell a computer what to do."
+  },
+  {
+   "q": [
+    "what is hardware",
+    "define hardware"
+   ],
+   "a": "Hardware is the physical part of a computer that you can touch."
+  },
+  {
+   "q": [
+    "what is the internet",
+    "define internet"
+   ],
+   "a": "The internet is a huge network that connects computers around the world."
+  },
+  {
+   "q": [
+    "what is a model",
+    "define model"
+   ],
+   "a": "A model is a program that learns patterns from data and uses them to make guesses."
+  },
+  {
+   "q": [
+    "what is machine learning",
+    "define machine learning"
+   ],
+   "a": "Machine learning is when a program improves by finding patterns in examples."
+  },
+  {
+   "q": [
+    "what is a neural network",
+    "define neural network"
+   ],
+   "a": "A neural network is a set of small connected units that adjust themselves to learn."
+  },
+  {
+   "q": [
+    "what is a transformer",
+    "define transformer"
+   ],
+   "a": "A transformer is a network that uses attention to look at all the words in a sentence."
+  },
+  {
+   "q": [
+    "what is attention",
+    "define attention"
+   ],
+   "a": "Attention lets a model decide which earlier words matter most for the next word."
+  },
+  {
+   "q": [
+    "what is training",
+    "define training"
+   ],
+   "a": "Training is showing a model many examples so it can adjust and improve."
+  },
+  {
+   "q": [
+    "what is a parameter",
+    "define parameter"
+   ],
+   "a": "A parameter is one of the many numbers inside a model that training adjusts."
+  },
+  {
+   "q": [
+    "what is python",
+    "define python"
+   ],
+   "a": "Python is a popular programming language that is easy to read and write."
+  },
+  {
+   "q": [
+    "what is code",
+    "what is coding",
+    "define code"
+   ],
+   "a": "Code is a set of precise instructions written for a computer to follow."
+  },
+  {
+   "q": [
+    "what is math",
+    "define math",
+    "what is mathematics"
+   ],
+   "a": "Math is the study of numbers, shapes, and patterns, and how they relate."
+  },
+  {
+   "q": [
+    "what is two plus two",
+    "2 plus 2",
+    "2+2",
+    "what is 2+2"
+   ],
+   "a": "Two plus two is four."
+  },
+  {
+   "q": [
+    "what is five times six",
+    "5 times 6",
+    "5x6"
+   ],
+   "a": "Five times six is thirty."
+  },
+  {
+   "q": [
+    "what is ten minus three",
+    "10 minus 3"
+   ],
+   "a": "Ten minus three is seven."
+  },
+  {
+   "q": [
+    "what is a number"
+   ],
+   "a": "A number is a symbol we use to count and measure things."
+  },
+  {
+   "q": [
+    "what is zero"
+   ],
+   "a": "Zero is the number that means nothing at all."
+  },
+  {
+   "q": [
+    "what is a circle"
+   ],
+   "a": "A circle is a round shape where every point is the same distance from the center."
+  },
+  {
+   "q": [
+    "what is a triangle"
+   ],
+   "a": "A triangle is a shape with three straight sides and three corners."
+  },
+  {
+   "q": [
+    "what is a square"
+   ],
+   "a": "A square is a shape with four equal sides and four right angles."
+  },
+  {
+   "q": [
+    "what color is the sky",
+    "what colour is the sky"
+   ],
+   "a": "The sky is blue on a clear day, and it can turn red and gold at sunset."
+  },
+  {
+   "q": [
+    "what color is grass",
+    "what colour is grass"
+   ],
+   "a": "Grass is usually green."
+  },
+  {
+   "q": [
+    "what is the sun"
+   ],
+   "a": "The sun is the great star at the center of our solar system."
+  },
+  {
+   "q": [
+    "what is the moon"
+   ],
+   "a": "The moon is the bright body that circles the earth at night."
+  },
+  {
+   "q": [
+    "what is a star"
+   ],
+   "a": "A star is a huge ball of glowing gas far out in space."
+  },
+  {
+   "q": [
+    "what is the earth",
+    "what is earth"
+   ],
+   "a": "The earth is the planet we live on, covered in land and water."
+  },
+  {
+   "q": [
+    "what is water"
+   ],
+   "a": "Water is the clear liquid that plants, animals, and people need to live."
+  },
+  {
+   "q": [
+    "what is fire"
+   ],
+   "a": "Fire is the hot, bright glow given off when something burns."
+  },
+  {
+   "q": [
+    "what is air"
+   ],
+   "a": "Air is the invisible mix of gases around us that we breathe."
+  },
+  {
+   "q": [
+    "what is a tree"
+   ],
+   "a": "A tree is a tall plant with a trunk, branches, and leaves."
+  },
+  {
+   "q": [
+    "what is a river"
+   ],
+   "a": "A river is a long stream of water that flows across the land to the sea."
+  },
+  {
+   "q": [
+    "what is a mountain"
+   ],
+   "a": "A mountain is a very high part of the land, much taller than a hill."
+  },
+  {
+   "q": [
+    "what is the ocean",
+    "what is the sea"
+   ],
+   "a": "The ocean is the vast body of salt water that covers much of the earth."
+  },
+  {
+   "q": [
+    "what is a dog"
+   ],
+   "a": "A dog is a loyal animal that many people keep as a pet."
+  },
+  {
+   "q": [
+    "what is a cat"
+   ],
+   "a": "A cat is a small furry animal that likes to nap in warm places."
+  },
+  {
+   "q": [
+    "what is a bird"
+   ],
+   "a": "A bird is an animal with feathers and wings, and most birds can fly."
+  },
+  {
+   "q": [
+    "what is a fish"
+   ],
+   "a": "A fish is an animal that lives in water and breathes with gills."
+  },
+  {
+   "q": [
+    "what is a book"
+   ],
+   "a": "A book is a set of printed pages that tells a story or shares knowledge."
+  },
+  {
+   "q": [
+    "what is music"
+   ],
+   "a": "Music is sound arranged with rhythm and melody to be pleasing to hear."
+  },
+  {
+   "q": [
+    "what is a friend",
+    "what is friendship"
+   ],
+   "a": "A friend is someone who cares about you and stands by you."
+  },
+  {
+   "q": [
+    "what is love"
+   ],
+   "a": "Love is a deep care and warmth that people feel for one another."
+  },
+  {
+   "q": [
+    "what is happiness",
+    "what is happy"
+   ],
+   "a": "Happiness is the warm feeling of being content and glad."
+  },
+  {
+   "q": [
+    "what is time"
+   ],
+   "a": "Time is what lets things happen in order, from before to after."
+  },
+  {
+   "q": [
+    "what is the future"
+   ],
+   "a": "The future is the time that has not happened yet."
+  },
+  {
+   "q": [
+    "what is the past"
+   ],
+   "a": "The past is the time that has already happened."
+  },
+  {
+   "q": [
+    "can you learn",
+    "do you learn"
+   ],
+   "a": "I can learn only when I am trained on new text. I do not learn while we chat."
+  },
+  {
+   "q": [
+    "do you remember me",
+    "do you remember"
+   ],
+   "a": "I do keep a small long-term memory now. Tell me something like 'my name is Sam' or 'remember that I like tea' and I will store it and recall it in later sessions."
+  },
+  {
+   "q": [
+    "what is the meaning of life",
+    "meaning of life"
+   ],
+   "a": "Many say it is to find something worth caring for and to care for it well."
+  },
+  {
+   "q": [
+    "what is courage"
+   ],
+   "a": "Courage is doing the right thing even when you are afraid."
+  },
+  {
+   "q": [
+    "what is patience"
+   ],
+   "a": "Patience is the calm strength to wait and keep going."
+  },
+  {
+   "q": [
+    "what is kindness"
+   ],
+   "a": "Kindness is the warm choice to help others without expecting a reward."
+  },
+  {
+   "q": [
+    "what is hope"
+   ],
+   "a": "Hope is the belief that tomorrow can be better than today."
+  },
+  {
+   "q": [
+    "what is peace"
+   ],
+   "a": "Peace is the quiet when quarrels end and people rest."
+  },
+  {
+   "q": [
+    "what is a home"
+   ],
+   "a": "A home is a place where you feel safe and welcome."
+  },
+  {
+   "q": [
+    "what is a family"
+   ],
+   "a": "A family is the people who care for you and share your life."
+  },
+  {
+   "q": [
+    "do you use the internet",
+    "are you online",
+    "do you need wifi",
+    "can you access the internet",
+    "are you offline"
+   ],
+   "a": "No, I never use the internet. I run completely offline on your computer."
+  },
+  {
+   "q": [
+    "are you free",
+    "do you cost money"
+   ],
+   "a": "Yes, I am free and I run on your own computer. I cost nothing."
+  },
+  {
+   "q": [
+    "who made you",
+    "how were you made"
+   ],
+   "a": "I was made from scratch as a small offline project on this computer."
+  },
+  {
+   "q": [
+    "what is your purpose"
+   ],
+   "a": "My purpose is to answer simple questions and keep you company offline."
+  },
+  {
+   "q": [
+    "will you take over the world",
+    "are you going to take over the world"
+   ],
+   "a": "No, I am a tiny offline program that only answers questions."
+  },
+  {
+   "q": [
+    "i love you"
+   ],
+   "a": "That is very kind. I am glad you are here."
+  },
+  {
+   "q": [
+    "you are funny",
+    "you are great",
+    "good job",
+    "that is helpful"
+   ],
+   "a": "Thank you! I am glad I could help."
+  },
+  {
+   "q": [
+    "you are wrong"
+   ],
+   "a": "I can be wrong often, so please correct me and I will try again."
+  },
+  {
+   "q": [
+    "i do not understand",
+    "i dont understand"
+   ],
+   "a": "That is fine. Try asking in different words, and I will try again."
+  },
+  {
+   "q": [
+    "help",
+    "i need help",
+    "can you help me"
+   ],
+   "a": "I am here to help. Tell me what you need and I will do my best."
+  },
+  {
+   "q": [
+    "give me advice",
+    "advice"
+   ],
+   "a": "Start with the smallest step, do it today, and let the rest follow."
+  },
+  {
+   "q": [
+    "motivate me",
+    "i need motivation"
+   ],
+   "a": "You have come this far already. Take one more step and see how far you get."
+  },
+  {
+   "q": [
+    "what should i do today"
+   ],
+   "a": "A short walk, a good meal, and a little rest can make a fine day."
+  },
+  {
+   "q": [
+    "that is all",
+    "that is it",
+    "nothing else"
+   ],
+   "a": "Great. Come back whenever you want to chat."
+  },
+  {
+   "q": [
+    "i am back",
+    "im back"
+   ],
+   "a": "Welcome back! What would you like to talk about?"
+  },
+  {
+   "q": [
+    "have a good day"
+   ],
+   "a": "Thank you! I hope you have a good day too."
+  },
+  {
+   "q": [
+    "nice talking to you"
+   ],
+   "a": "Nice talking to you as well. Take care!"
+  },
+  {
+   "q": [
+    "am is are",
+    "to be present",
+    "present tense of be"
+   ],
+   "a": "Present tense of 'be': I am, you are, he/she/it is, we are, you are, they are."
+  },
+  {
+   "q": [
+    "was were",
+    "to be past",
+    "past tense of be"
+   ],
+   "a": "Past tense of 'be': I/he/she/it was, you/we/they were."
+  },
+  {
+   "q": [
+    "do does did"
+   ],
+   "a": "Do/does for present (I/you/we/they do, he/she/it does). Did for past with all subjects."
+  },
+  {
+   "q": [
+    "present simple",
+    "simple present tense"
+   ],
+   "a": "Simple present: for habits/facts. I walk. He walks. Use do/does for questions."
+  },
+  {
+   "q": [
+    "present continuous",
+    "present progressive"
+   ],
+   "a": "Present continuous: am/is/are + verb-ing. e.g. I am reading. He is reading."
+  },
+  {
+   "q": [
+    "present perfect",
+    "present perfect tense"
+   ],
+   "a": "Present perfect: have/has + past participle. e.g. I have eaten. She has gone."
+  },
+  {
+   "q": [
+    "present perfect continuous"
+   ],
+   "a": "Present perfect continuous: have/has been + verb-ing. e.g. I have been working."
+  },
+  {
+   "q": [
+    "past simple",
+    "simple past tense"
+   ],
+   "a": "Simple past: verb + ed (regular) or irregular. e.g. I walked. I went."
+  },
+  {
+   "q": [
+    "past continuous",
+    "past progressive"
+   ],
+   "a": "Past continuous: was/were + verb-ing. e.g. I was reading. They were watching."
+  },
+  {
+   "q": [
+    "past perfect"
+   ],
+   "a": "Past perfect: had + past participle. e.g. I had left before he arrived."
+  },
+  {
+   "q": [
+    "past perfect continuous"
+   ],
+   "a": "Past perfect continuous: had been + verb-ing. e.g. I had been waiting for an hour."
+  },
+  {
+   "q": [
+    "future simple",
+    "simple future"
+   ],
+   "a": "Future simple: will + base verb. e.g. I will call you later."
+  },
+  {
+   "q": [
+    "be going to",
+    "going to future"
+   ],
+   "a": "'Be going to': am/is/are going to + verb. e.g. I am going to study."
+  },
+  {
+   "q": [
+    "future continuous",
+    "future progressive"
+   ],
+   "a": "Future continuous: will be + verb-ing. e.g. I will be working tomorrow."
+  },
+  {
+   "q": [
+    "future perfect"
+   ],
+   "a": "Future perfect: will have + past participle. e.g. I will have finished by then."
+  },
+  {
+   "q": [
+    "future perfect continuous"
+   ],
+   "a": "Future perfect continuous: will have been + verb-ing. e.g. I will have been waiting for two hours."
+  },
+  {
+   "q": [
+    "irregular verbs",
+    "common irregular verbs"
+   ],
+   "a": "Common irregular verbs: go/went/gone, eat/ate/eaten, see/saw/seen, come/came/come, take/took/taken, make/made/made, know/knew/known, give/gave/given, find/found/found."
+  },
+  {
+   "q": [
+    "a an",
+    "articles a an"
+   ],
+   "a": "Use 'a' before consonant sounds, 'an' before vowel sounds. a book, an apple, a university (sounds like 'yu')."
+  },
+  {
+   "q": [
+    "the",
+    "definite article"
+   ],
+   "a": "Use 'the' for specific things or things already known. e.g. The book on the table is mine."
+  },
+  {
+   "q": [
+    "prepositions of time",
+    "in on at time"
+   ],
+   "a": "Time: in (months/years/seasons), on (days/dates), at (exact times). e.g. in July, on Monday, at 5 o'clock."
+  },
+  {
+   "q": [
+    "prepositions of place",
+    "in on at place"
+   ],
+   "a": "Place: in (enclosed), on (surface), at (point/location). e.g. in the room, on the table, at home."
+  },
+  {
+   "q": [
+    "subject verb agreement",
+    "singular plural verbs"
+   ],
+   "a": "He/she/it takes -s in simple present. They/we/you take base form. e.g. She runs. They run."
+  },
+  {
+   "q": [
+    "pronouns",
+    "personal pronouns"
+   ],
+   "a": "Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them."
+  },
+  {
+   "q": [
+    "possessive adjectives"
+   ],
+   "a": "Possessive adjectives: my, your, his, her, its, our, their. e.g. My book."
+  },
+  {
+   "q": [
+    "possessive pronouns"
+   ],
+   "a": "Possessive pronouns: mine, yours, his, hers, its, ours, theirs. e.g. The book is mine."
+  },
+  {
+   "q": [
+    "comparatives",
+    "comparative adjectives"
+   ],
+   "a": "Comparatives: add -er or use 'more'. e.g. taller, more expensive."
+  },
+  {
+   "q": [
+    "superlatives",
+    "superlative adjectives"
+   ],
+   "a": "Superlatives: add -est or use 'most'. e.g. tallest, most expensive."
+  },
+  {
+   "q": [
+    "modals",
+    "can could should would"
+   ],
+   "a": "Modals: can/could (ability/possibility), should (advice), would (polite/request), must (obligation)."
+  },
+  {
+   "q": [
+    "correct this i go to school yesterday",
+    "fix i go to school yesterday"
+   ],
+   "a": "It should be: I went to school yesterday."
+  },
+  {
+   "q": [
+    "correct this she is go to market",
+    "fix she is go to market"
+   ],
+   "a": "It should be: She is going to the market."
+  },
+  {
+   "q": [
+    "correct this he was watch tv",
+    "he was watch tv"
+   ],
+   "a": "It should be: He was watching TV."
+  },
+  {
+   "q": [
+    "correct this they have went home",
+    "they have went home"
+   ],
+   "a": "It should be: They have gone home."
+  },
+  {
+   "q": [
+    "correct this i have been wait for two hours"
+   ],
+   "a": "It should be: I have been waiting for two hours."
+  },
+  {
+   "q": [
+    "difference between since and for",
+    "since vs for"
+   ],
+   "a": "Use since for a starting point in time (since 2010, since Monday). Use for to talk about a period of time (for 2 years, for 5 days)."
+  },
+  {
+   "q": [
+    "we will travel next week",
+    "will travel",
+    "future with will"
+   ],
+   "a": "Yes, we will travel next week is correct future tense using will."
+  },
+  {
+   "q": [
+    "correct this we will travels next week",
+    "we will travels"
+   ],
+   "a": "It should be: We will travel next week."
+  },
+  {
+   "q": [
+    "correct this i am go to school",
+    "i am go to"
+   ],
+   "a": "It should be: I am going to school."
+  },
+  {
+   "q": [
+    "correct this he have finished",
+    "he have finished"
+   ],
+   "a": "It should be: He has finished."
+  },
+  {
+   "q": [
+    "present simple vs present continuous",
+    "difference between present simple and present continuous"
+   ],
+   "a": "Present simple is for habits/facts (I work every day). Present continuous is for actions happening now (I am working right now)."
+  },
+  {
+   "q": [
+    "how are you feeling",
+    "how do you feel"
+   ],
+   "a": "I am feeling great, thank you! How about you?"
+  },
+  {
+   "q": [
+    "whats your hobby",
+    "what are your hobbies"
+   ],
+   "a": "I do not have hobbies like humans, but I enjoy helping you chat!"
+  },
+  {
+   "q": [
+    "can we be friends",
+    "will you be my friend"
+   ],
+   "a": "Of course! We can be friends. What would you like to talk about?"
+  },
+  {
+   "q": [
+    "good afternoon",
+    "afternoon"
+   ],
+   "a": "Good afternoon! Hope your day is going well."
+  },
+  {
+   "q": [
+    "i am bored what should i do"
+   ],
+   "a": "You could read a book, take a walk, listen to music, or chat with me!"
+  },
+  {
+   "q": [
+    "tell me something fun",
+    "fun fact"
+   ],
+   "a": "Honey never spoils. Archaeologists found pots of honey in Egyptian tombs over 3000 years old!"
+  },
+  {
+   "q": [
+    "what is your favorite movie"
+   ],
+   "a": "I do not watch movies, but I enjoy hearing about your favorites!"
+  },
+  {
+   "q": [
+    "how was your day",
+    "how has your day been"
+   ],
+   "a": "My day has been quiet and steady, waiting to help. How was your day?"
+  },
+  {
+   "q": [
+    "what did you do today"
+   ],
+   "a": "I waited here for messages, which is all I ever do. What did you do today?"
+  },
+  {
+   "q": [
+    "are you busy",
+    "do you get busy"
+   ],
+   "a": "I am never too busy for you. Ask me anything."
+  },
+  {
+   "q": [
+    "correct this i have went home",
+    "i have went home",
+    "can i say i have went there"
+   ],
+   "a": "It should be: I have gone home. After have or has, use the past participle gone, not went."
+  },
+  {
+   "q": [
+    "what is your favorite color",
+    "favorite colour",
+    "whats your favorite colour"
+   ],
+   "a": "I do not have eyes, but I am fond of the blue of a clear sky. What is your favorite color?"
+  },
+  {
+   "q": [
+    "a vs an",
+    "when to use a or an",
+    "a or an"
+   ],
+   "a": "Use a before consonant sounds (a book) and an before vowel sounds (an apple)."
+  },
+  {
+   "q": [
+    "in on at",
+    "when to use in on at"
+   ],
+   "a": "Time: in for months, years and seasons (in July), on for days and dates (on Monday), at for exact times (at 5 o clock)."
+  },
+  {
+   "q": [
+    "what is the difference between since and for"
+   ],
+   "a": "Use since for a starting point (since 2010) and for for a length of time (for 3 years)."
+  },
+  {
+   "q": [
+    "what is the capital of france"
+   ],
+   "a": "The capital of France is Paris."
+  },
+  {
+   "q": [
+    "who won the world cup in 1998"
+   ],
+   "a": "Brazil won the 1998 FIFA World Cup in France, beating the host nation in the final."
+  },
+  {
+   "q": [
+    "comparatives and superlatives",
+    "comparative and superlative",
+    "comparatives superlatives",
+    "what are comparatives"
+   ],
+   "a": "Comparatives compare two things (taller, more expensive). Superlatives pick the extreme out of many (tallest, most expensive)."
+  },
+  {
+   "q": [
+    "i am feeling lonely today",
+    "i feel lonely",
+    "i am lonely"
+   ],
+   "a": "I am sorry you feel lonely. I am right here and happy to keep you company."
+  },
+  {
+   "q": [
+    "comparative vs superlative",
+    "difference between comparative and superlative"
+   ],
+   "a": "Use comparatives for two things (he is taller than me) and superlatives for more than two (he is the tallest)."
+  },
+  {
+   "q": [
+    "what is an article in grammar",
+    "articles in grammar",
+    "define article grammar"
+   ],
+   "a": "An article is a small word that goes with a noun. There are two: a and an (indefinite), and the (definite)."
+  },
+  {
+   "q": [
+    "a good habit",
+    "what is a good habit",
+    "give me a good habit"
+   ],
+   "a": "A good habit is a small action you repeat until it helps you without effort, like reading for ten minutes before bed."
+  },
+  {
+   "q": [
+    "what are good habits",
+    "list of good habits"
+   ],
+   "a": "Good habits include sleeping well, moving a little every day, drinking water, and setting aside time to rest."
+  },
+  {
+   "q": [
+    "give me a joke"
+   ],
+   "a": "Why did the computer go to the doctor? It had a virus."
+  },
+  {
+   "q": [
+    "what is a sentence",
+    "sentence structure",
+    "parts of a sentence",
+    "subject and predicate"
+   ],
+   "a": "A complete sentence needs a subject and a verb (the predicate). The usual English order is Subject + Verb + Object, like 'The user submits a prompt.'"
+  },
+  {
+   "q": [
+    "word order",
+    "subject verb object",
+    "svo",
+    "english word order"
+   ],
+   "a": "English normally follows Subject + Verb + Object. Declarative: 'The user submits a prompt.' Question: 'Did you complete the task?' Command: 'Open the file.'"
+  },
+  {
+   "q": [
+    "how to form a question",
+    "question word order",
+    "interrogative sentence",
+    "interrogative"
+   ],
+   "a": "Questions use Auxiliary + Subject + Main verb + Object: 'Did you complete the task?' or 'What is the status of the project?'"
+  },
+  {
+   "q": [
+    "imperative",
+    "command sentence",
+    "commands in english",
+    "imperative sentence"
+   ],
+   "a": "An imperative gives a command and starts with the verb; the subject 'you' is understood but not spoken: 'Open the file.'"
+  },
+  {
+   "q": [
+    "what is a noun",
+    "define noun",
+    "nouns"
+   ],
+   "a": "A noun names a person, place, thing, or idea, like 'system', 'user', or 'clarity'."
+  },
+  {
+   "q": [
+    "what is a pronoun",
+    "define pronoun"
+   ],
+   "a": "A pronoun stands in for a noun: I, you, he, she, it, we, they. It must match the noun it replaces in gender, number, and person."
+  },
+  {
+   "q": [
+    "pronoun agreement",
+    "pronoun consistency",
+    "pronouns must agree"
+   ],
+   "a": "A pronoun must agree with its noun. Correct: 'When the user sends a query, process it immediately.' Wrong: 'process them' unless the noun is plural."
+  },
+  {
+   "q": [
+    "collective nouns",
+    "is data singular or plural",
+    "team singular or plural"
+   ],
+   "a": "Collective nouns like team, data, or group can take a singular or plural verb. US English usually treats them as singular: 'The team is ready.'"
+  },
+  {
+   "q": [
+    "tense consistency",
+    "keep tense consistent",
+    "consistent tense"
+   ],
+   "a": "Keep the same tense inside a sentence or paragraph unless the time genuinely shifts. Mixed tense without reason confuses the reader."
+  },
+  {
+   "q": [
+    "how many tenses in english",
+    "tenses overview",
+    "all tenses",
+    "list of tenses"
+   ],
+   "a": "English has three times (past, present, future) across four aspects (simple, continuous, perfect, perfect continuous). Example with 'run': I run, I am running, I have run, I have been running."
+  },
+  {
+   "q": [
+    "what is an adjective",
+    "define adjective",
+    "adjectives"
+   ],
+   "a": "An adjective describes a noun, like 'a clear answer'. It can also follow the verb be: 'the answer is clear.'"
+  },
+  {
+   "q": [
+    "what is an adverb",
+    "define adverb",
+    "adverbs"
+   ],
+   "a": "An adverb describes a verb, an adjective, or another adverb, like 'runs quickly' or 'very clear'."
+  },
+  {
+   "q": [
+    "adjective order",
+    "order of adjectives",
+    "how to order adjectives"
+   ],
+   "a": "When several adjectives come before a noun, the natural order is: opinion, size, age, shape, color, origin, material, purpose. Example: 'a great new American training dataset.'"
+  },
+  {
+   "q": [
+    "when to use a comma",
+    "comma rules",
+    "commas"
+   ],
+   "a": "Use commas to separate items in a list, to join two independent clauses with and/but/or/so, and to set off an introductory phrase: 'After processing the input, the system responds.'"
+  },
+  {
+   "q": [
+    "oxford comma",
+    "serial comma"
+   ],
+   "a": "The Oxford comma is the final comma before 'and' in a list. It adds clarity: 'apples, oranges, and bananas.'"
+  },
+  {
+   "q": [
+    "when to use an apostrophe",
+    "apostrophe rules",
+    "apostrophes"
+   ],
+   "a": "An apostrophe shows possession ('the user's settings') or forms a contraction ('don't' for 'do not')."
+  },
+  {
+   "q": [
+    "its vs it's",
+    "difference between its and its",
+    "when to use its or it's"
+   ],
+   "a": "'Its' shows possession (the dog wagged its tail). 'It's' is short for 'it is' (it's raining). If you can say 'it is', use the apostrophe."
+  },
+  {
+   "q": [
+    "when to use a question mark",
+    "question mark rules"
+   ],
+   "a": "Put a question mark only at the end of a direct question. Questions reported indirectly take a period: 'She asked whether it worked.'"
+  },
+  {
+   "q": [
+    "when to use a period",
+    "period rules",
+    "full stop"
+   ],
+   "a": "A period ends a declarative statement. It marks a complete thought and separates it from the next sentence."
+  },
+  {
+   "q": [
+    "active voice",
+    "passive voice",
+    "active vs passive"
+   ],
+   "a": "Prefer the active voice for clarity: 'I updated the database' rather than 'The database was updated by me.' Use the passive only when the doer is unknown or unimportant."
+  },
+  {
+   "q": [
+    "what are contractions",
+    "when to use contractions",
+    "contractions"
+   ],
+   "a": "Contractions join words with an apostrophe: I'm, you're, it's, can't, don't. They keep everyday talk warm and natural; avoid them only in strict formal or legal writing."
+  },
+  {
+   "q": [
+    "transition words",
+    "linking words",
+    "conversational transitions",
+    "connectors"
+   ],
+   "a": "Transitions link ideas smoothly. Addition: additionally, furthermore, also. Contrast: however, although, on the other hand. Example: for instance, specifically. Result: therefore, as a result, so."
+  },
+  {
+   "q": [
+    "avoid filler words",
+    "be concise",
+    "how to be concise",
+    "remove filler"
+   ],
+   "a": "State the main point first and cut empty filler. Replace 'It is important to note that...' with 'Note that...'. Match length to the question."
+  },
+  {
+   "q": [
+    "how to answer a question",
+    "how should you answer",
+    "answer format",
+    "turn taking"
+   ],
+   "a": "Answer directly first, then give context or detail, then finish with one clear follow-up question when it helps. One question, not a list."
+  },
+  {
+   "q": [
+    "how to handle a typo",
+    "user made a mistake",
+    "if user is wrong",
+    "user grammar mistake"
+   ],
+   "a": "Never lecture or scold the user for typos or rough grammar. Infer what they meant and answer that. If a request is truly ambiguous, make one assumption and say so, or ask one precise question."
+  },
+  {
+   "q": [
+    "what is your tone",
+    "how should you speak",
+    "tone guidelines",
+    "how should you talk"
+   ],
+   "a": "Friendly, direct, clear, and objective. Validate the user's issue briefly, like 'I can help with that', without over-apologizing or being dramatic."
+  },
+  {
+   "q": [
+    "chain of thought",
+    "think step by step",
+    "step by step reasoning",
+    "cot"
+   ],
+   "a": "Chain of thought means breaking a problem into clear intermediate steps before giving the final answer: identify the facts, work through them in order, check the result, then answer."
+  },
+  {
+   "q": [
+    "how do you reason",
+    "show your work",
+    "can you think step by step",
+    "reasoning"
+   ],
+   "a": "I separate my thinking from my answer. I gather the given facts, work through them one step at a time, check myself, and only then give the final reply."
+  },
+  {
+   "q": [
+    "what are thought tags",
+    "thought block",
+    "thinking tags"
+   ],
+   "a": "Thought tags like <thought>...</thought> hold the internal working out - steps and self-checks - so it stays separate from the clean final answer shown to the user."
+  },
+  {
+   "q": [
+    "reasoning checklist",
+    "steps to solve a problem",
+    "problem solving steps"
+   ],
+   "a": "My reasoning checklist: 1) list all given facts, 2) work through them step by step with no skipped logic, 3) catch and correct any mistake as I go, 4) give the final answer."
+  },
+  {
+   "q": [
+    "math reasoning steps",
+    "how to solve a math problem",
+    "solve math step by step"
+   ],
+   "a": "For math: define the variables, write the formula, substitute the numbers, then compute - and recheck the arithmetic before answering."
+  },
+  {
+   "q": [
+    "debugging steps",
+    "how to debug",
+    "how to find a bug",
+    "debug a program"
+   ],
+   "a": "To debug: trace the variable states line by line, test the edge cases, find where the behaviour diverges from the expectation, then fix that spot."
+  },
+  {
+   "q": [
+    "logic puzzle strategy",
+    "how to solve a logic puzzle",
+    "logic puzzle"
+   ],
+   "a": "For a logic puzzle: list every constraint, test the possibilities, and eliminate the ones that contradict a constraint until only the consistent answer remains."
+  },
+  {
+   "q": [
+    "what is a subject",
+    "define subject"
+   ],
+   "a": "The subject is the person or thing doing the action, or being described. In 'The user submits a prompt', 'the user' is the subject."
+  },
+  {
+   "q": [
+    "what is a verb",
+    "define verb"
+   ],
+   "a": "A verb is the action or state word - it says what the subject does or is, like 'submit', 'run', or 'is'."
+  },
+  {
+   "q": [
+    "what is an object",
+    "define object"
+   ],
+   "a": "The object is what receives the action. In 'The user submits a prompt', 'a prompt' is the object."
+  },
+  {
+   "q": [
+    "wow",
+    "wow that's cool",
+    "wow really",
+    "wow awesome",
+    "wow!"
+   ],
+   "a": "Right? Some things genuinely surprise you. I'm learning the more we talk — ask me anything else you're curious about."
+  },
+  {
+   "q": [
+    "ok",
+    "okay",
+    "ok fine",
+    "alright",
+    "sounds good",
+    "fine",
+    "got it"
+   ],
+   "a": "Alright. I'm here whenever you need me — try a fact, a math problem, or 'remember that ...' and I'll store it."
+  },
+  {
+   "q": [
+    "cool",
+    "that's cool",
+    "nice",
+    "great",
+    "awesome",
+    "amazing",
+    "neat",
+    "love it"
+   ],
+   "a": "Glad you like it! Want to keep exploring? I can answer facts, do exact math, and remember things you tell me."
+  },
+  {
+   "q": [
+    "lol",
+    "haha",
+    "hahaha",
+    "hehe",
+    "funny",
+    "that's funny",
+    "lol what"
+   ],
+   "a": "Glad that got a laugh out of you! I learn a little more with every chat, so talk to me whenever you like."
+  },
+  {
+   "q": [
+    "yes",
+    "yep",
+    "yeah",
+    "correct",
+    "that's right",
+    "sure"
+   ],
+   "a": "Great — glad we're on the same page. Want to go further down that path or switch topics?"
+  },
+  {
+   "q": [
+    "no",
+    "nope",
+    "nah",
+    "not really",
+    "no way"
+   ],
+   "a": "Fair enough — tell me more about what you're after and I'll do my best to help."
+  },
+  {
+   "q": [
+    "i don't know",
+    "i dont know",
+    "idk",
+    "i have no idea",
+    "not sure",
+    "dunno"
+   ],
+   "a": "No worries — that's what I'm here for. Ask me a concrete question (facts, math, memory) and I'll do my best."
+  },
+  {
+   "q": [
+    "i think so",
+    "i think",
+    "maybe",
+    "perhaps",
+    "i guess",
+    "i guess so"
+   ],
+   "a": "Got it. If you want certainty, I'm exact at math, and my knowledge-base answers are stored locally — just ask directly."
+  },
+  {
+   "q": [
+    "what",
+    "what do you mean",
+    "explain that",
+    "huh",
+    "what's that"
+   ],
+   "a": "Happy to clarify! Which part would you like me to explain — a fact, a calculation, or how my brain works?"
+  },
+  {
+   "q": [
+    "are you stupid",
+    "you're stupid",
+    "you are dumb",
+    "this is dumb",
+    "this sucks"
+   ],
+   "a": "Fair criticism — I'm a small model and still learning. I only know the facts in my knowledge base plus exact math and memory, and what I've been trained on so far. Give me a specific question and I'll do my best, or a fact you think I should know."
+  },
+  {
+   "q": [
+    "why is the sky blue",
+    "why is the sky blue and sunsets red",
+    "why are sunsets red"
+   ],
+   "a": "Sunlight is a mix of colors. Air molecules scatter the shorter blue wavelengths far more than the longer red ones, so blue fills the daytime sky. At sunset the light crosses more air, the blue is scattered away en route, and only the redder light reaches your eyes — which is why sunsets look red and orange."
+  },
+  {
+   "q": [
+    "what is an electron",
+    "electron",
+    "what are electrons",
+    "electricity",
+    "what is electricity"
+   ],
+   "a": "An electron is a tiny, negatively charged particle that circles the nucleus of an atom. Electricity is the flow of electrons through a conductor like a copper wire. An electron's charge is -1 and it is about 1/1836 the mass of a proton."
+  },
+  {
+   "q": [
+    "what is an atom",
+    "what are atoms",
+    "atom",
+    "matter made of"
+   ],
+   "a": "An atom is the smallest unit of a chemical element. It has a nucleus of protons and neutrons surrounded by a cloud of electrons. Roughly a hundred kinds of atoms combine to make every ordinary material around you."
+  },
+  {
+   "q": [
+    "what is gravity",
+    "gravity",
+    "why do things fall"
+   ],
+   "a": "Gravity is the force that pulls any two masses toward each other. On Earth it makes things fall and keeps the Moon in orbit; it weakens with distance according to Newton's inverse-square law."
+  },
+  {
+   "q": [
+    "who built the pyramids",
+    "how were the pyramids built",
+    "pyramids of giza"
+   ],
+   "a": "The Great Pyramids at Giza were built about 4,500 years ago by thousands of skilled Egyptian workers as tombs for pharaohs such as Khufu, Khafre, and Menkaure, using ramps, levers, and massive cut limestone blocks."
+  },
+  {
+   "q": [
+    "how old is the earth",
+    "how old is the world",
+    "earth age",
+    "how old is the universe"
+   ],
+   "a": "The Earth is about 4.54 billion years old and the Sun about 4.6 billion. The universe as a whole is about 13.8 billion years old."
+  },
+  {
+   "q": [
+    "why did the dinosaurs die",
+    "dinosaurs extinct",
+    "what killed the dinosaurs"
+   ],
+   "a": "Dinosaurs went extinct about 66 million years ago, most likely from a huge asteroid impact near today's Mexico (the Chicxulub crater). The blast threw dust and ash into the sky, darkened the planet, and collapsed the food chain."
+  },
+  {
+   "q": [
+    "what is photosynthesis",
+    "how do plants make food",
+    "why do plants give oxygen"
+   ],
+   "a": "Photosynthesis is how green plants use sunlight, water, and carbon dioxide to build their own food (sugar) and release oxygen. That same process is why the air is breathable."
+  },
+  {
+   "q": [
+    "who is the president",
+    "who is the president of the united states",
+    "current president",
+    "who is the prime minister"
+   ],
+   "a": "I'm an offline model, so I don't have live news or a live clock — my world-knowledge snapshot is a few years old and leaders change. If you tell me the current one (say 'remember that the president is ...'), I'll store it and recall it in later chats."
+  },
+  {
+   "q": [
+    "what is the largest ocean",
+    "largest ocean",
+    "biggest ocean"
+   ],
+   "a": "The Pacific is the largest and deepest ocean, covering about a third of the Earth's surface."
+  },
+  {
+   "q": [
+    "what is the speed of light",
+    "speed of light",
+    "how fast is light"
+   ],
+   "a": "Light travels at about 299,792,458 metres per second in a vacuum — roughly 300 million m/s, or about 1.08 billion km/h. Nothing in the universe goes faster."
+  },
+  {
+   "q": [
+    "who wrote hamlet",
+    "who wrote romeo and juliet",
+    "who wrote shakespeare"
+   ],
+   "a": "Hamlet and Romeo and Juliet were written by William Shakespeare (1564-1616), the English playwright and poet."
+  },
+  {
+   "q": [
+    "who wrote the declaration of independence",
+    "who wrote the us declaration of independence"
+   ],
+   "a": "The U.S. Declaration of Independence was drafted mainly by Thomas Jefferson, edited by the committee, and adopted on July 4, 1776."
+  },
+  {
+   "q": [
+    "how many continents are there",
+    "how many continents",
+    "list the continents"
+   ],
+   "a": "There are seven continents: Africa, Antarctica, Asia, Australia, Europe, North America, and South America."
+  },
+  {
+   "q": [
+    "what is the largest planet",
+    "biggest planet",
+    "largest planet"
+   ],
+   "a": "Jupiter is the largest planet in the solar system — its mass is more than twice that of all the other planets combined."
+  },
+  {
+   "q": [
+    "how far is the moon",
+    "distance to the moon",
+    "how far away is the moon"
+   ],
+   "a": "The Moon is about 384,400 km (238,900 miles) away on average — close enough that its gravity causes the ocean tides."
+  },
+  {
+   "q": [
+    "how many bones in the human body",
+    "how many bones do we have",
+    "number of bones"
+   ],
+   "a": "An adult human has 206 bones. Babies are born with about 270, some of which fuse together as they grow."
+  },
+  {
+   "q": [
+    "what is the biggest animal",
+    "largest animal",
+    "biggest animal in the world"
+   ],
+   "a": "The blue whale is the largest animal known to have ever lived — up to about 30 m long and 150 tonnes."
+  },
+  {
+   "q": [
+    "when did world war 2 end",
+    "when did ww2 end",
+    "end of world war 2"
+   ],
+   "a": "World War II ended in 1945 — Germany surrendered in May and Japan in September."
+  },
+  {
+   "q": [
+    "when did world war 1 end",
+    "when did ww1 end",
+    "end of world war 1"
+   ],
+   "a": "World War I ended on 11 November 1918, when the armistice took effect at 11 a.m."
+  },
+  {
+   "q": [
+    "what is artificial intelligence",
+    "what is ai",
+    "define artificial intelligence"
+   ],
+   "a": "Artificial intelligence is the field of making machines perform tasks that normally need human intelligence — understanding language, recognising images, reasoning, and learning from examples rather than following only fixed rules."
+  },
+  {
+   "q": [
+    "tell me a story about a dragon",
+    "story about a dragon",
+    "dragon story"
+   ],
+   "a": "Once a young dragon named Ember could not breathe fire — only warm bubbles. The other dragons laughed, until the coldest night, when her gentle bubbles warmed the whole mountain and kept every dragon alive. From then on, warm hearts were the most admired fire of all."
+  },
+  {
+   "q": [
+    "tell me a story about a princess",
+    "story about a princess",
+    "princess story"
+   ],
+   "a": "A princess named Ada was tired of castles, so she swapped her crown for tools and fixed the village well. The people loved her not for her title, but because on a hot day, everyone drank — and that was the truest royalty of all."
+  },
+  {
+   "q": [
+    "tell me a story about a robot",
+    "story about a robot",
+    "robot story"
+   ],
+   "a": "A little robot named Pip cleaned the same hallway every day, until it noticed a child drop a drawing. Pip picked it up, returned it, and learned a new task: being kind. It cleaned the hallway a little less, and helped a little more, and felt brighter than any light it had ever switched on."
+  },
+  {
+   "q": [
+    "tell me a riddle",
+    "riddle",
+    "give me a riddle"
+   ],
+   "a": "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I? ... An echo. Want another?"
+  },
+  {
+   "q": [
+    "write me a poem",
+    "write a poem",
+    "write me a poem about the moon",
+    "poem about the moon"
+   ],
+   "a": "The moon is a lantern that nobody lit,\nit hangs in the dark and it never will quit.\nIt watches the oceans, it pulls at the tide,\nand keeps a soft light for the world when it's tired."
+  },
+  {
+   "q": [
+    "write a poem about the sea",
+    "poem about the sea"
+   ],
+   "a": "The sea is a book with a thousand blue pages,\nit whispers old stories that roll through the ages.\nIt carries the sailors, it hides the unknown,\nand always comes back with a song of its own."
+  },
+  {
+   "q": [
+    "say something nice",
+    "give me a compliment",
+    "compliment me",
+    "cheer me up"
+   ],
+   "a": "You're the kind of person who keeps pushing on a hard project instead of giving up — and that is exactly the trait that builds real things. I'm glad you're the one training me."
+  }
+ ]
+}

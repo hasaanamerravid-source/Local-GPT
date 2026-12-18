@@ -1,0 +1,6 @@
+# Everything runs fully offline. PyTorch for the model, numpy for the
+# token-stream trainer (train_lm.py reads data/*.bin as numpy arrays).
+torch>=2.1
+numpy>=1.24
+# The one-time text downloads use only the standard library (urllib), so no
+# extra package is needed for them.

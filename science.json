@@ -1,0 +1,1721 @@
+{
+ "entries": [
+  {
+   "q": [
+    "what is physics"
+   ],
+   "a": "Physics is the science of matter, energy, motion and the forces between them."
+  },
+  {
+   "q": [
+    "what is force",
+    "define force"
+   ],
+   "a": "Force is a push or a pull on an object; it is measured in newtons (N) and can change an object's speed, direction or shape."
+  },
+  {
+   "q": [
+    "what is newton's first law",
+    "state newton's first law of motion"
+   ],
+   "a": "Newton's first law: an object stays at rest or moves at constant velocity unless acted on by a net external force (the law of inertia)."
+  },
+  {
+   "q": [
+    "what is newton's second law",
+    "state newton's second law"
+   ],
+   "a": "Newton's second law: force equals mass times acceleration, F = m x a."
+  },
+  {
+   "q": [
+    "what is newton's third law",
+    "state newton's third law"
+   ],
+   "a": "Newton's third law: for every action there is an equal and opposite reaction."
+  },
+  {
+   "q": [
+    "define gravity"
+   ],
+   "a": "Gravity is the attractive force between masses. Near Earth it pulls objects down with an acceleration of about 9.8 m/s squared."
+  },
+  {
+   "q": [
+    "what is mass",
+    "define mass"
+   ],
+   "a": "Mass is the amount of matter in an object, measured in kilograms; it does not change with location."
+  },
+  {
+   "q": [
+    "what is weight",
+    "define weight"
+   ],
+   "a": "Weight is the force gravity exerts on a mass, w = m x g, measured in newtons."
+  },
+  {
+   "q": [
+    "what is the difference between mass and weight"
+   ],
+   "a": "Mass is the amount of matter (kg) and is constant; weight is the gravitational force on it (N) and changes with gravity."
+  },
+  {
+   "q": [
+    "what is speed",
+    "define speed"
+   ],
+   "a": "Speed is distance travelled per unit time; its SI unit is metres per second (m/s)."
+  },
+  {
+   "q": [
+    "what is velocity"
+   ],
+   "a": "Velocity is speed in a stated direction; it is a vector quantity."
+  },
+  {
+   "q": [
+    "what is acceleration",
+    "define acceleration"
+   ],
+   "a": "Acceleration is the rate of change of velocity, measured in metres per second squared (m/s squared)."
+  },
+  {
+   "q": [
+    "what is momentum"
+   ],
+   "a": "Momentum is mass times velocity (p = m x v); it is conserved in a collision when no external force acts."
+  },
+  {
+   "q": [
+    "what is energy",
+    "define energy"
+   ],
+   "a": "Energy is the capacity to do work, measured in joules (J). It cannot be created or destroyed, only changed in form."
+  },
+  {
+   "q": [
+    "what is kinetic energy"
+   ],
+   "a": "Kinetic energy is the energy of motion: KE = half x mass x velocity squared."
+  },
+  {
+   "q": [
+    "what is potential energy"
+   ],
+   "a": "Potential energy is stored energy due to position or state, for example gravitational PE = m x g x h."
+  },
+  {
+   "q": [
+    "what is work in physics"
+   ],
+   "a": "Work is done when a force moves an object: work = force x distance, measured in joules."
+  },
+  {
+   "q": [
+    "what is power in physics"
+   ],
+   "a": "Power is the rate of doing work or transferring energy: power = work / time, measured in watts (W)."
+  },
+  {
+   "q": [
+    "what is friction"
+   ],
+   "a": "Friction is a force that opposes motion between two surfaces in contact; it converts kinetic energy into heat."
+  },
+  {
+   "q": [
+    "what is pressure"
+   ],
+   "a": "Pressure is force per unit area (P = F / A); its SI unit is the pascal (Pa)."
+  },
+  {
+   "q": [
+    "what is density"
+   ],
+   "a": "Density is mass per unit volume (density = mass / volume); water has a density of about 1000 kg per cubic metre."
+  },
+  {
+   "q": [
+    "what is buoyancy",
+    "what is archimedes principle"
+   ],
+   "a": "Archimedes' principle: a body in a fluid experiences an upthrust equal to the weight of fluid it displaces, which is why things float or sink."
+  },
+  {
+   "q": [
+    "what is temperature"
+   ],
+   "a": "Temperature is a measure of the average kinetic energy of the particles in a substance; it is measured in degrees Celsius, Fahrenheit or kelvin."
+  },
+  {
+   "q": [
+    "how do heat and temperature differ"
+   ],
+   "a": "Heat is energy transferred due to a temperature difference, while temperature measures how hot something is."
+  },
+  {
+   "q": [
+    "what is conduction"
+   ],
+   "a": "Conduction is heat transfer through direct contact, mostly in solids, as particles pass energy along."
+  },
+  {
+   "q": [
+    "what is convection"
+   ],
+   "a": "Convection is heat transfer by the movement of a heated fluid (liquid or gas), forming currents."
+  },
+  {
+   "q": [
+    "what is radiation in heat"
+   ],
+   "a": "Thermal radiation is heat transfer by electromagnetic waves and needs no medium; the Sun warms Earth this way."
+  },
+  {
+   "q": [
+    "what is a wave"
+   ],
+   "a": "A wave is a disturbance that transfers energy through space or matter, described by wavelength, frequency and amplitude."
+  },
+  {
+   "q": [
+    "what is frequency"
+   ],
+   "a": "Frequency is the number of wave cycles per second, measured in hertz (Hz)."
+  },
+  {
+   "q": [
+    "what is wavelength"
+   ],
+   "a": "Wavelength is the distance between two matching points on a wave, such as crest to crest."
+  },
+  {
+   "q": [
+    "what is sound"
+   ],
+   "a": "Sound is a longitudinal pressure wave that travels through a medium; it cannot travel through a vacuum."
+  },
+  {
+   "q": [
+    "what is the speed of sound in air"
+   ],
+   "a": "The speed of sound in air at room temperature is about 343 m/s (roughly 1,235 km/h)."
+  },
+  {
+   "q": [
+    "what is light"
+   ],
+   "a": "Light is electromagnetic radiation visible to the eye; it travels in straight lines and needs no medium."
+  },
+  {
+   "q": [
+    "what is reflection of light"
+   ],
+   "a": "Reflection is light bouncing off a surface; the angle of incidence equals the angle of reflection."
+  },
+  {
+   "q": [
+    "what is refraction"
+   ],
+   "a": "Refraction is the bending of light as it passes between media of different densities, such as air into water."
+  },
+  {
+   "q": [
+    "what is a lens"
+   ],
+   "a": "A lens is a transparent object that refracts light to focus it; convex lenses converge light and concave lenses diverge it."
+  },
+  {
+   "q": [
+    "what is electric current"
+   ],
+   "a": "Electric current is the rate of flow of electric charge, measured in amperes (A)."
+  },
+  {
+   "q": [
+    "what is voltage"
+   ],
+   "a": "Voltage (potential difference) is the energy per unit charge driving current, measured in volts (V)."
+  },
+  {
+   "q": [
+    "what is resistance"
+   ],
+   "a": "Resistance opposes the flow of current and is measured in ohms; it depends on material, length and thickness."
+  },
+  {
+   "q": [
+    "what is ohm's law",
+    "state ohm's law"
+   ],
+   "a": "Ohm's law: voltage equals current times resistance, V = I x R."
+  },
+  {
+   "q": [
+    "what is the difference between series and parallel circuits"
+   ],
+   "a": "In a series circuit components share one path and the same current; in a parallel circuit they share the same voltage but split the current."
+  },
+  {
+   "q": [
+    "what is magnetism"
+   ],
+   "a": "Magnetism is a force from moving charges and magnetic materials; unlike poles attract and like poles repel."
+  },
+  {
+   "q": [
+    "what is electromagnetic induction"
+   ],
+   "a": "Electromagnetic induction is generating a voltage by moving a conductor through a magnetic field or changing the field through a coil (Faraday's law)."
+  },
+  {
+   "q": [
+    "what are the subatomic particles"
+   ],
+   "a": "An atom contains positive protons and neutral neutrons in the nucleus, and negative electrons orbiting in shells."
+  },
+  {
+   "q": [
+    "what is an isotope"
+   ],
+   "a": "Isotopes are atoms of the same element with the same number of protons but different numbers of neutrons."
+  },
+  {
+   "q": [
+    "what is radioactivity"
+   ],
+   "a": "Radioactivity is the spontaneous decay of unstable nuclei, emitting alpha, beta or gamma radiation."
+  },
+  {
+   "q": [
+    "what is the difference between fission and fusion"
+   ],
+   "a": "Nuclear fission splits a heavy nucleus and releases energy (used in reactors); fusion joins light nuclei and powers stars, including the Sun."
+  },
+  {
+   "q": [
+    "what is nuclear energy"
+   ],
+   "a": "Nuclear energy comes from changes in atomic nuclei: fission of heavy atoms or fusion of light ones, releasing huge amounts of energy."
+  },
+  {
+   "q": [
+    "what is a simple machine"
+   ],
+   "a": "A simple machine changes the size or direction of a force; examples are the lever, pulley, inclined plane, wedge, screw and wheel-and-axle."
+  },
+  {
+   "q": [
+    "what is the law of conservation of energy"
+   ],
+   "a": "Energy cannot be created or destroyed, only converted from one form to another; the total energy of an isolated system stays constant."
+  },
+  {
+   "q": [
+    "what is a thermometer"
+   ],
+   "a": "A thermometer measures temperature, using a property such as the expansion of a liquid or a resistance change."
+  },
+  {
+   "q": [
+    "what is a barometer"
+   ],
+   "a": "A barometer measures atmospheric pressure, used in weather forecasting."
+  },
+  {
+   "q": [
+    "what is the doppler effect"
+   ],
+   "a": "The Doppler effect is the change in observed frequency of a wave when the source and observer move relative to each other."
+  },
+  {
+   "q": [
+    "what is chemistry"
+   ],
+   "a": "Chemistry is the science of substances: their composition, structure, properties and how they react and change."
+  },
+  {
+   "q": [
+    "what is matter"
+   ],
+   "a": "Matter is anything that has mass and takes up space; it exists as solid, liquid, gas and plasma."
+  },
+  {
+   "q": [
+    "what is an element"
+   ],
+   "a": "An element is a pure substance made of only one kind of atom that cannot be split chemically; examples are oxygen, iron and gold."
+  },
+  {
+   "q": [
+    "what is a compound"
+   ],
+   "a": "A compound is a substance of two or more elements chemically joined in fixed proportions, such as water (H2O) or carbon dioxide (CO2)."
+  },
+  {
+   "q": [
+    "what is a mixture"
+   ],
+   "a": "A mixture is two or more substances combined physically without chemical bonding, so they keep their properties and can be separated."
+  },
+  {
+   "q": [
+    "what is the difference between a compound and a mixture"
+   ],
+   "a": "A compound has chemically bonded elements in fixed ratios and new properties; a mixture is a physical blend that can be separated easily."
+  },
+  {
+   "q": [
+    "what is a molecule"
+   ],
+   "a": "A molecule is the smallest particle of a substance that keeps its properties, formed when two or more atoms bond."
+  },
+  {
+   "q": [
+    "what is the periodic table"
+   ],
+   "a": "The periodic table arranges all elements by increasing atomic number in rows and columns, so elements in a group share similar properties."
+  },
+  {
+   "q": [
+    "how many elements are in the periodic table"
+   ],
+   "a": "There are 118 known chemical elements."
+  },
+  {
+   "q": [
+    "what is atomic number"
+   ],
+   "a": "Atomic number is the number of protons in an atom's nucleus; it identifies the element."
+  },
+  {
+   "q": [
+    "what is mass number"
+   ],
+   "a": "Mass number is the total number of protons and neutrons in an atom's nucleus."
+  },
+  {
+   "q": [
+    "what is a chemical bond"
+   ],
+   "a": "A chemical bond is the force holding atoms together; main types are ionic, covalent and metallic."
+  },
+  {
+   "q": [
+    "what is an ionic bond"
+   ],
+   "a": "An ionic bond forms when one atom transfers electrons to another, creating oppositely charged ions that attract, as in sodium chloride."
+  },
+  {
+   "q": [
+    "what is a covalent bond"
+   ],
+   "a": "A covalent bond forms when two atoms share pairs of electrons, as in water or oxygen gas."
+  },
+  {
+   "q": [
+    "what is a metallic bond"
+   ],
+   "a": "A metallic bond is the attraction between metal cations and a sea of delocalised electrons, which explains conduction and malleability."
+  },
+  {
+   "q": [
+    "what is valency"
+   ],
+   "a": "Valency is the combining power of an atom, the number of bonds it can form."
+  },
+  {
+   "q": [
+    "what is an acid"
+   ],
+   "a": "An acid is a substance that releases hydrogen ions (H+) in water, turns blue litmus red, and has a pH below 7."
+  },
+  {
+   "q": [
+    "what is a base"
+   ],
+   "a": "A base is a substance that accepts hydrogen ions or releases hydroxide ions, turns red litmus blue, and has a pH above 7."
+  },
+  {
+   "q": [
+    "what is an alkali"
+   ],
+   "a": "An alkali is a soluble base that releases hydroxide ions in water and has a pH above 7."
+  },
+  {
+   "q": [
+    "what is ph"
+   ],
+   "a": "pH measures how acidic or alkaline a solution is from 0 to 14: below 7 is acidic, 7 neutral and above 7 alkaline."
+  },
+  {
+   "q": [
+    "what is neutralization"
+   ],
+   "a": "Neutralization is the reaction of an acid with a base to form a salt and water."
+  },
+  {
+   "q": [
+    "what is an oxidation"
+   ],
+   "a": "In modern terms oxidation is loss of electrons; in reactions with oxygen it is gain of oxygen."
+  },
+  {
+   "q": [
+    "what is reduction"
+   ],
+   "a": "Reduction is gain of electrons (or loss of oxygen); it always accompanies oxidation."
+  },
+  {
+   "q": [
+    "what is a catalyst"
+   ],
+   "a": "A catalyst speeds up a reaction by lowering its activation energy without being used up, and is unchanged at the end."
+  },
+  {
+   "q": [
+    "what is an exothermic reaction"
+   ],
+   "a": "An exothermic reaction releases energy as heat to the surroundings, such as burning fuel."
+  },
+  {
+   "q": [
+    "what is an endothermic reaction"
+   ],
+   "a": "An endothermic reaction absorbs energy from the surroundings, such as photosynthesis or melting ice."
+  },
+  {
+   "q": [
+    "what are the three states of matter"
+   ],
+   "a": "Matter exists as solid, liquid and gas; heating can change state: solid melts to liquid, which evaporates to gas."
+  },
+  {
+   "q": [
+    "what is sublimation"
+   ],
+   "a": "Sublimation is a solid changing directly into a gas on heating, such as dry ice or iodine."
+  },
+  {
+   "q": [
+    "what is a solution"
+   ],
+   "a": "A solution is a homogeneous mixture of a solute dissolved in a solvent, such as salt in water."
+  },
+  {
+   "q": [
+    "what is a solute and solvent"
+   ],
+   "a": "The solute is the substance dissolved and the solvent is the substance doing the dissolving; water is the commonest solvent."
+  },
+  {
+   "q": [
+    "what is concentration"
+   ],
+   "a": "Concentration is the amount of solute in a given amount of solution, often in moles per litre (molarity)."
+  },
+  {
+   "q": [
+    "what is a mole"
+   ],
+   "a": "A mole is 6.022 x 10 to the 23 particles (Avogadro's number), the amount whose mass in grams equals the substance's relative formula mass."
+  },
+  {
+   "q": [
+    "what is the formula of water"
+   ],
+   "a": "Water is H2O: two hydrogen atoms bonded to one oxygen atom."
+  },
+  {
+   "q": [
+    "what is air made of"
+   ],
+   "a": "Air is about 78% nitrogen, 21% oxygen, and 1% argon, carbon dioxide and other gases."
+  },
+  {
+   "q": [
+    "what are noble gases"
+   ],
+   "a": "The noble gases (Group 18: helium, neon, argon, krypton, xenon, radon) are very unreactive because their outer electron shells are full."
+  },
+  {
+   "q": [
+    "what is the difference between metals and nonmetals"
+   ],
+   "a": "Metals are shiny, conductive and malleable; non-metals are usually dull, poor conductors and brittle."
+  },
+  {
+   "q": [
+    "what is an alloy"
+   ],
+   "a": "An alloy is a mixture of a metal with other elements to improve properties, such as steel (iron and carbon) or brass (copper and zinc)."
+  },
+  {
+   "q": [
+    "what is an organic compound"
+   ],
+   "a": "Organic compounds are based on carbon bonded to hydrogen, often with oxygen and nitrogen; examples are methane, ethanol and sugars."
+  },
+  {
+   "q": [
+    "what is a hydrocarbon"
+   ],
+   "a": "A hydrocarbon is a compound of only hydrogen and carbon, such as methane (CH4) or petrol fractions."
+  },
+  {
+   "q": [
+    "what is combustion"
+   ],
+   "a": "Combustion is burning: a fuel reacts with oxygen to release heat and light, forming carbon dioxide and water for hydrocarbons."
+  },
+  {
+   "q": [
+    "what is rusting"
+   ],
+   "a": "Rusting is the corrosion of iron when it reacts with oxygen and water to form hydrated iron oxide."
+  },
+  {
+   "q": [
+    "what is an electrolyte"
+   ],
+   "a": "An electrolyte is a substance that conducts electricity when molten or dissolved because it contains free ions."
+  },
+  {
+   "q": [
+    "what is distillation"
+   ],
+   "a": "Distillation separates liquids by boiling point: the more volatile liquid vaporises first and is condensed."
+  },
+  {
+   "q": [
+    "what is hard water"
+   ],
+   "a": "Hard water contains dissolved calcium and magnesium ions, which form scum with soap and scale in pipes."
+  },
+  {
+   "q": [
+    "what is photosynthesis in words"
+   ],
+   "a": "Photosynthesis is the process by which green plants use sunlight, carbon dioxide and water to make glucose and release oxygen."
+  },
+  {
+   "q": [
+    "what is the equation for photosynthesis"
+   ],
+   "a": "6CO2 + 6H2O + light energy gives C6H12O6 + 6O2 (carbon dioxide plus water makes glucose plus oxygen)."
+  },
+  {
+   "q": [
+    "what is biology"
+   ],
+   "a": "Biology is the science of living things: their structure, function, growth, evolution and interactions."
+  },
+  {
+   "q": [
+    "what is a cell"
+   ],
+   "a": "A cell is the basic structural and functional unit of life, bounded by a membrane and containing hereditary material."
+  },
+  {
+   "q": [
+    "what is the cell theory"
+   ],
+   "a": "Cell theory states that all living things are made of cells, the cell is the basic unit of life, and new cells come from existing cells."
+  },
+  {
+   "q": [
+    "what is the nucleus"
+   ],
+   "a": "The nucleus is the control centre of a eukaryotic cell; it contains DNA and directs the cell's activities."
+  },
+  {
+   "q": [
+    "what is mitochondria",
+    "what is a mitochondrion",
+    "what is a mitochondria",
+    "what is the mitochondrion"
+   ],
+   "a": "Mitochondria are organelles that carry out aerobic respiration, producing most of the cell's ATP energy; they are the 'powerhouse' of the cell."
+  },
+  {
+   "q": [
+    "what are ribosomes"
+   ],
+   "a": "Ribosomes are the sites of protein synthesis, where messenger RNA is translated into protein."
+  },
+  {
+   "q": [
+    "what is the endoplasmic reticulum"
+   ],
+   "a": "The endoplasmic reticulum is a membrane network that makes and transports proteins (rough, with ribosomes) and lipids (smooth)."
+  },
+  {
+   "q": [
+    "what is the golgi apparatus"
+   ],
+   "a": "The Golgi apparatus packages, modifies and ships proteins and lipids to their destinations in the cell."
+  },
+  {
+   "q": [
+    "what is a chloroplast"
+   ],
+   "a": "Chloroplasts are plant-cell organelles containing chlorophyll that carry out photosynthesis."
+  },
+  {
+   "q": [
+    "what is a vacuole"
+   ],
+   "a": "A vacuole is a fluid-filled sac; in plant cells a large central vacuole stores water and keeps the cell firm."
+  },
+  {
+   "q": [
+    "what is a lysosome"
+   ],
+   "a": "A lysosome is a membrane sac of digestive enzymes that breaks down waste and worn-out cell parts."
+  },
+  {
+   "q": [
+    "what is the cell membrane"
+   ],
+   "a": "The cell membrane is a selectively permeable phospholipid bilayer that controls what enters and leaves the cell."
+  },
+  {
+   "q": [
+    "what is cytoplasm"
+   ],
+   "a": "Cytoplasm is the jelly-like fluid inside the cell, outside the nucleus, where organelles are suspended and reactions occur."
+  },
+  {
+   "q": [
+    "what is the difference between plant and animal cells"
+   ],
+   "a": "Plant cells have a cell wall, chloroplasts and a large vacuole; animal cells do not, and instead have small vacuoles and centrioles."
+  },
+  {
+   "q": [
+    "what is the difference between prokaryotes and eukaryotes"
+   ],
+   "a": "Prokaryotes (bacteria) have no membrane-bound nucleus; eukaryotes (plants, animals, fungi, protists) have a true nucleus and organelles."
+  },
+  {
+   "q": [
+    "what is the cell wall"
+   ],
+   "a": "The cell wall is a rigid outer layer in plant cells, made of cellulose, that gives support and shape."
+  },
+  {
+   "q": [
+    "what is mitosis"
+   ],
+   "a": "Mitosis is cell division producing two genetically identical diploid cells, used for growth and repair."
+  },
+  {
+   "q": [
+    "what is meiosis"
+   ],
+   "a": "Meiosis is division producing four genetically different haploid gametes, halving the chromosome number for sexual reproduction."
+  },
+  {
+   "q": [
+    "what is dna"
+   ],
+   "a": "DNA (deoxyribonucleic acid) is the molecule of heredity; it is a double helix of nucleotides that stores the genetic code."
+  },
+  {
+   "q": [
+    "what is rna"
+   ],
+   "a": "RNA (ribonucleic acid) is a single-stranded nucleic acid that carries and translates the genetic message into protein."
+  },
+  {
+   "q": [
+    "what is a gene"
+   ],
+   "a": "A gene is a section of DNA that codes for a protein or trait and is the unit of inheritance."
+  },
+  {
+   "q": [
+    "what is a chromosome"
+   ],
+   "a": "A chromosome is a thread-like structure of DNA packaged with proteins; humans have 46 chromosomes (23 pairs)."
+  },
+  {
+   "q": [
+    "what is the difference between dna and rna"
+   ],
+   "a": "DNA is double-stranded with deoxyribose sugar and thymine base; RNA is usually single-stranded with ribose sugar and uracil instead of thymine."
+  },
+  {
+   "q": [
+    "what is respiration in biology"
+   ],
+   "a": "Respiration is the release of energy from food; aerobic respiration uses oxygen to make ATP and gives carbon dioxide and water."
+  },
+  {
+   "q": [
+    "what is the equation for respiration"
+   ],
+   "a": "C6H12O6 + 6O2 gives 6CO2 + 6H2O + energy (glucose plus oxygen makes carbon dioxide, water and ATP)."
+  },
+  {
+   "q": [
+    "what is the difference between aerobic and anaerobic respiration"
+   ],
+   "a": "Aerobic respiration needs oxygen and yields about 36-38 ATP per glucose; anaerobic respiration occurs without oxygen and yields only 2 ATP."
+  },
+  {
+   "q": [
+    "what is blood made of"
+   ],
+   "a": "Blood is plasma plus red cells (which carry oxygen using haemoglobin), white cells (which fight infection) and platelets (which help clotting)."
+  },
+  {
+   "q": [
+    "what is the function of red blood cells"
+   ],
+   "a": "Red blood cells carry oxygen from the lungs to tissues, using haemoglobin, and carry some carbon dioxide back."
+  },
+  {
+   "q": [
+    "what is the function of white blood cells"
+   ],
+   "a": "White blood cells defend the body against infection by engulfing germs and producing antibodies."
+  },
+  {
+   "q": [
+    "how many chambers does the human heart have"
+   ],
+   "a": "The human heart has four chambers: two atria and two ventricles."
+  },
+  {
+   "q": [
+    "what is the function of the lungs"
+   ],
+   "a": "The lungs exchange gases: oxygen is taken into the blood and carbon dioxide is removed, across tiny air sacs called alveoli."
+  },
+  {
+   "q": [
+    "what is digestion"
+   ],
+   "a": "Digestion is the breakdown of food into small soluble molecules that can be absorbed into the blood."
+  },
+  {
+   "q": [
+    "what are enzymes"
+   ],
+   "a": "Enzymes are biological catalysts, usually proteins, that speed up reactions by lowering activation energy and are specific to their substrate."
+  },
+  {
+   "q": [
+    "what is the nervous system"
+   ],
+   "a": "The nervous system is the brain, spinal cord and nerves; it detects stimuli and coordinates rapid responses by electrical impulses."
+  },
+  {
+   "q": [
+    "what is a neuron"
+   ],
+   "a": "A neuron is a nerve cell that carries electrical impulses; it has dendrites, a cell body and an axon."
+  },
+  {
+   "q": [
+    "what are hormones"
+   ],
+   "a": "Hormones are chemical messengers released by glands into the blood, controlling growth, metabolism and reproduction."
+  },
+  {
+   "q": [
+    "what is the difference between the nervous and endocrine systems"
+   ],
+   "a": "The nervous system uses fast electrical signals along nerves; the endocrine system uses slower hormones carried in the blood."
+  },
+  {
+   "q": [
+    "what is immunity"
+   ],
+   "a": "Immunity is the body's ability to resist a disease, through defences such as antibodies and memory white blood cells."
+  },
+  {
+   "q": [
+    "what is a vaccine"
+   ],
+   "a": "A vaccine gives immunity by exposing the body to a weakened or inactive form of a pathogen, so it makes antibodies and memory cells without causing the disease."
+  },
+  {
+   "q": [
+    "what is a bacteria",
+    "are bacteria living"
+   ],
+   "a": "Bacteria are single-celled prokaryotes; some are helpful, some cause disease, and they reproduce by binary fission."
+  },
+  {
+   "q": [
+    "what is a virus",
+    "are viruses alive"
+   ],
+   "a": "A virus is a tiny infectious particle of genetic material in a protein coat; it can only reproduce inside a host cell and is not considered fully alive."
+  },
+  {
+   "q": [
+    "what is the classification of living things"
+   ],
+   "a": "Living things are grouped into kingdoms (animals, plants, fungi, protists, bacteria) and further into phylum, class, order, family, genus and species."
+  },
+  {
+   "q": [
+    "what is evolution"
+   ],
+   "a": "Evolution is the change in inherited traits of a population over generations, driven largely by natural selection."
+  },
+  {
+   "q": [
+    "what is natural selection"
+   ],
+   "a": "Natural selection is the process where organisms better adapted to their environment survive and reproduce more, passing on advantageous traits."
+  },
+  {
+   "q": [
+    "who proposed the theory of evolution by natural selection"
+   ],
+   "a": "Charles Darwin, in 'On the Origin of Species' (1859), proposed evolution by natural selection."
+  },
+  {
+   "q": [
+    "what is an ecosystem"
+   ],
+   "a": "An ecosystem is a community of living things interacting with each other and their non-living environment."
+  },
+  {
+   "q": [
+    "what is a food chain"
+   ],
+   "a": "A food chain shows the flow of energy from producers (plants) to consumers (herbivores, then carnivores) and decomposers."
+  },
+  {
+   "q": [
+    "what is photosynthesis in biology"
+   ],
+   "a": "In photosynthesis, chlorophyll in plants traps light energy to convert carbon dioxide and water into glucose, releasing oxygen."
+  },
+  {
+   "q": [
+    "what are the main human body systems"
+   ],
+   "a": "Major systems include the circulatory, respiratory, digestive, nervous, endocrine, skeletal, muscular, immune and excretory systems."
+  },
+  {
+   "q": [
+    "what are vitamins"
+   ],
+   "a": "Vitamins are organic nutrients needed in small amounts for health; for example A for vision, C for immunity, D for bones and K for clotting."
+  },
+  {
+   "q": [
+    "what are carbohydrates in the body"
+   ],
+   "a": "Carbohydrates are the body's main quick energy source; they are broken down into glucose for respiration."
+  },
+  {
+   "q": [
+    "what is biochemistry"
+   ],
+   "a": "Biochemistry is the study of the chemical processes and substances inside living things, bridging biology and chemistry."
+  },
+  {
+   "q": [
+    "what are biomolecules"
+   ],
+   "a": "The four main classes of biomolecule are carbohydrates, proteins, lipids and nucleic acids."
+  },
+  {
+   "q": [
+    "what are carbohydrates"
+   ],
+   "a": "Carbohydrates are molecules of carbon, hydrogen and oxygen, such as sugars and starches, used mainly for energy. Examples: glucose, starch, cellulose."
+  },
+  {
+   "q": [
+    "what is a monosaccharide"
+   ],
+   "a": "A monosaccharide is a single sugar unit, such as glucose, fructose or galactose."
+  },
+  {
+   "q": [
+    "what is a disaccharide"
+   ],
+   "a": "A disaccharide is two sugar units joined, such as sucrose (glucose + fructose), lactose and maltose."
+  },
+  {
+   "q": [
+    "what is a polysaccharide"
+   ],
+   "a": "A polysaccharide is a long chain of many sugar units, such as starch, glycogen and cellulose."
+  },
+  {
+   "q": [
+    "what is glucose"
+   ],
+   "a": "Glucose is a simple sugar (C6H12O6) and the main fuel for cells; it is used in respiration to make ATP."
+  },
+  {
+   "q": [
+    "what is glycogen"
+   ],
+   "a": "Glycogen is a branched polysaccharide that stores glucose in the liver and muscles of animals."
+  },
+  {
+   "q": [
+    "what is starch"
+   ],
+   "a": "Starch is a plant polysaccharide that stores glucose; it is a major energy source in foods like potato and rice."
+  },
+  {
+   "q": [
+    "what is cellulose"
+   ],
+   "a": "Cellulose is a tough plant polysaccharide that forms cell walls; humans cannot digest it, but it is dietary fibre."
+  },
+  {
+   "q": [
+    "what are proteins"
+   ],
+   "a": "Proteins are polymers of amino acids that build and repair tissues and act as enzymes, hormones and antibodies."
+  },
+  {
+   "q": [
+    "what is an amino acid"
+   ],
+   "a": "An amino acid is the building block of proteins; it has an amino group, a carboxyl group and a side chain. Twenty standard amino acids exist."
+  },
+  {
+   "q": [
+    "what is a peptide bond"
+   ],
+   "a": "A peptide bond is the chemical link formed between the carboxyl group of one amino acid and the amino group of the next, releasing water."
+  },
+  {
+   "q": [
+    "what are the levels of protein structure"
+   ],
+   "a": "Proteins have four levels: primary (amino-acid sequence), secondary (alpha helices and beta sheets), tertiary (3D shape) and quaternary (several chains together)."
+  },
+  {
+   "q": [
+    "what is protein denaturation"
+   ],
+   "a": "Denaturation is the loss of a protein's shape and function by heat, acid or other agents, for example when an egg is cooked."
+  },
+  {
+   "q": [
+    "what is an active site"
+   ],
+   "a": "The active site is the special pocket on an enzyme where the substrate binds and the reaction occurs."
+  },
+  {
+   "q": [
+    "what is a substrate"
+   ],
+   "a": "A substrate is the molecule that an enzyme acts on; the enzyme and substrate fit like a lock and key."
+  },
+  {
+   "q": [
+    "what is a coenzyme",
+    "what is a cofactor"
+   ],
+   "a": "A cofactor is a non-protein helper needed by an enzyme; if it is organic it is called a coenzyme, and many vitamins act as coenzymes."
+  },
+  {
+   "q": [
+    "why are enzymes specific"
+   ],
+   "a": "Enzymes are specific because the shape of the active site fits only certain substrates, like a lock and key."
+  },
+  {
+   "q": [
+    "what are lipids"
+   ],
+   "a": "Lipids are fats, oils and related molecules that do not dissolve in water; they store energy, form membranes and act as hormones."
+  },
+  {
+   "q": [
+    "what is a fatty acid"
+   ],
+   "a": "A fatty acid is a long hydrocarbon chain with a carboxyl group; saturated fatty acids have no double bonds, unsaturated ones have double bonds."
+  },
+  {
+   "q": [
+    "what is the difference between saturated and unsaturated fats"
+   ],
+   "a": "Saturated fats have only single bonds and are usually solid at room temperature; unsaturated fats have double bonds and are usually liquid oils."
+  },
+  {
+   "q": [
+    "what is a triglyceride"
+   ],
+   "a": "A triglyceride is a lipid made of glycerol joined to three fatty acids; it is the main form of stored fat."
+  },
+  {
+   "q": [
+    "what is a phospholipid"
+   ],
+   "a": "A phospholipid is a lipid with a phosphate head and two fatty-acid tails; it forms the bilayer of cell membranes."
+  },
+  {
+   "q": [
+    "what is cholesterol"
+   ],
+   "a": "Cholesterol is a steroid lipid needed for cell membranes and hormone synthesis; too much can clog arteries."
+  },
+  {
+   "q": [
+    "what are nucleic acids"
+   ],
+   "a": "Nucleic acids are DNA and RNA, polymers of nucleotides that store and carry genetic information."
+  },
+  {
+   "q": [
+    "what is a nucleotide"
+   ],
+   "a": "A nucleotide is the unit of nucleic acids, made of a phosphate, a five-carbon sugar and a nitrogenous base."
+  },
+  {
+   "q": [
+    "what are the bases in dna"
+   ],
+   "a": "DNA has four bases: adenine, thymine, guanine and cytosine. A pairs with T, and G pairs with C."
+  },
+  {
+   "q": [
+    "what is atp"
+   ],
+   "a": "ATP (adenosine triphosphate) is the 'energy currency' of the cell; breaking off a phosphate to form ADP releases usable energy."
+  },
+  {
+   "q": [
+    "what is metabolism"
+   ],
+   "a": "Metabolism is the total of all chemical reactions in a cell, including building up (anabolism) and breaking down (catabolism)."
+  },
+  {
+   "q": [
+    "what is glycolysis"
+   ],
+   "a": "Glycolysis is the breakdown of glucose into two pyruvate molecules in the cytoplasm, yielding a net 2 ATP and 2 NADH."
+  },
+  {
+   "q": [
+    "what is the krebs cycle",
+    "what is the citric acid cycle"
+   ],
+   "a": "The Krebs (citric acid) cycle is a series of reactions in the mitochondrial matrix that oxidises acetyl-CoA, producing NADH, FADH2 and a little ATP."
+  },
+  {
+   "q": [
+    "what is the electron transport chain"
+   ],
+   "a": "The electron transport chain is a set of protein complexes in the inner mitochondrial membrane that uses electrons to pump protons and drive ATP synthesis."
+  },
+  {
+   "q": [
+    "what is oxidative phosphorylation"
+   ],
+   "a": "Oxidative phosphorylation is ATP production driven by the proton gradient and electron transport chain, making most of the cell's ATP."
+  },
+  {
+   "q": [
+    "how many atp does aerobic respiration produce"
+   ],
+   "a": "Aerobic respiration of one glucose molecule yields about 36 to 38 ATP in total, mostly from the electron transport chain."
+  },
+  {
+   "q": [
+    "what is fermentation"
+   ],
+   "a": "Fermentation is anaerobic breakdown of glucose: in yeast it makes ethanol and carbon dioxide, and in muscles it makes lactic acid."
+  },
+  {
+   "q": [
+    "what is dna replication"
+   ],
+   "a": "DNA replication is the copying of the double helix before cell division, so each new cell gets an identical set of genes."
+  },
+  {
+   "q": [
+    "what is transcription"
+   ],
+   "a": "Transcription is copying a gene's DNA into messenger RNA in the nucleus."
+  },
+  {
+   "q": [
+    "what is translation in biology"
+   ],
+   "a": "Translation is the building of a protein from messenger RNA at the ribosome, following the codons."
+  },
+  {
+   "q": [
+    "what is a codon"
+   ],
+   "a": "A codon is a group of three RNA bases that codes for one amino acid; for example AUG codes for methionine and starts translation."
+  },
+  {
+   "q": [
+    "what is the genetic code"
+   ],
+   "a": "The genetic code is the set of rules by which codons in RNA specify amino acids during protein synthesis."
+  },
+  {
+   "q": [
+    "what is a mutation"
+   ],
+   "a": "A mutation is a change in the DNA sequence; it may be harmless, beneficial or cause disease."
+  },
+  {
+   "q": [
+    "what is hemoglobin"
+   ],
+   "a": "Haemoglobin is the iron-containing protein in red blood cells that binds oxygen in the lungs and releases it in tissues."
+  },
+  {
+   "q": [
+    "why is water important to life"
+   ],
+   "a": "Water is the main solvent in cells, transports substances, regulates temperature and takes part in many reactions."
+  },
+  {
+   "q": [
+    "what is a buffer in biology"
+   ],
+   "a": "A buffer resists changes in pH by neutralising added acid or base, keeping conditions stable in cells and blood."
+  },
+  {
+   "q": [
+    "what is computer science"
+   ],
+   "a": "Computer science is the study of computation, algorithms, data and the design of hardware and software systems."
+  },
+  {
+   "q": [
+    "what is an algorithm"
+   ],
+   "a": "An algorithm is a finite, step-by-step procedure for solving a problem or performing a task."
+  },
+  {
+   "q": [
+    "what is a data structure"
+   ],
+   "a": "A data structure is a way of organising data in memory so it can be used efficiently; examples are arrays, lists, stacks, queues, trees and hash tables."
+  },
+  {
+   "q": [
+    "what is an array"
+   ],
+   "a": "An array is a fixed-size list of elements stored in order and accessed by index."
+  },
+  {
+   "q": [
+    "what is a linked list"
+   ],
+   "a": "A linked list is a chain of nodes where each node stores data and a pointer to the next node."
+  },
+  {
+   "q": [
+    "what is a stack"
+   ],
+   "a": "A stack is a last-in, first-out (LIFO) data structure; the last item pushed is the first popped."
+  },
+  {
+   "q": [
+    "what is a queue"
+   ],
+   "a": "A queue is a first-in, first-out (FIFO) data structure; items are served in the order they arrive."
+  },
+  {
+   "q": [
+    "what is a tree in computer science",
+    "what is a binary tree"
+   ],
+   "a": "A tree is a hierarchical data structure of nodes; a binary tree has at most two children per node, and a binary search tree keeps left values smaller and right values larger."
+  },
+  {
+   "q": [
+    "what is a graph in computer science"
+   ],
+   "a": "A graph is a set of vertices connected by edges, used to model networks, maps and relationships."
+  },
+  {
+   "q": [
+    "what is a hash table"
+   ],
+   "a": "A hash table stores key-value pairs and finds them quickly by turning the key into an index with a hash function."
+  },
+  {
+   "q": [
+    "what is big o notation"
+   ],
+   "a": "Big O notation describes how an algorithm's time or memory grows with input size, ignoring constants; for example linear search is O(n) and binary search is O(log n)."
+  },
+  {
+   "q": [
+    "what is binary search"
+   ],
+   "a": "Binary search finds an item in a sorted list by repeatedly halving the search range; it runs in O(log n) time."
+  },
+  {
+   "q": [
+    "what is recursion"
+   ],
+   "a": "Recursion is when a function calls itself to solve smaller versions of a problem, with a base case to stop."
+  },
+  {
+   "q": [
+    "what is a compiler"
+   ],
+   "a": "A compiler translates a whole program from source code into machine code before it runs."
+  },
+  {
+   "q": [
+    "what is an interpreter"
+   ],
+   "a": "An interpreter translates and runs a program line by line, without a separate compile step."
+  },
+  {
+   "q": [
+    "what is the difference between a compiler and an interpreter"
+   ],
+   "a": "A compiler translates the entire program in advance, while an interpreter translates and executes it piece by piece at run time."
+  },
+  {
+   "q": [
+    "what is an operating system"
+   ],
+   "a": "An operating system is the software that manages hardware, memory, files and processes, and provides services to programs, such as Windows or Linux."
+  },
+  {
+   "q": [
+    "what is the difference between a process and a thread"
+   ],
+   "a": "A process is a running program with its own memory; a thread is a lighter unit of execution inside a process that shares its memory."
+  },
+  {
+   "q": [
+    "what is ram"
+   ],
+   "a": "RAM (random-access memory) is fast, volatile working memory that holds data and programs while the computer is on; its contents are lost when power is off."
+  },
+  {
+   "q": [
+    "what is rom"
+   ],
+   "a": "ROM (read-only memory) is non-volatile memory that keeps its contents when power is off, used for firmware."
+  },
+  {
+   "q": [
+    "what is cache memory"
+   ],
+   "a": "Cache is a small, very fast memory between the CPU and RAM that stores frequently used data to speed up access."
+  },
+  {
+   "q": [
+    "what is a cpu"
+   ],
+   "a": "The CPU (central processing unit) executes instructions; it contains an arithmetic-logic unit, control unit and registers."
+  },
+  {
+   "q": [
+    "what is the von neumann architecture"
+   ],
+   "a": "Von Neumann architecture stores both program instructions and data in the same memory, with a CPU that fetches, decodes and executes them in order."
+  },
+  {
+   "q": [
+    "what is binary"
+   ],
+   "a": "Binary is the base-2 number system using only 0 and 1, which maps directly onto the on/off states of digital circuits."
+  },
+  {
+   "q": [
+    "what is a bit and a byte"
+   ],
+   "a": "A bit is a single binary digit (0 or 1); a byte is 8 bits and can represent 256 values."
+  },
+  {
+   "q": [
+    "what are logic gates"
+   ],
+   "a": "Logic gates are basic digital circuits (AND, OR, NOT, NAND, NOR, XOR) that combine binary inputs to produce an output; they build all digital logic."
+  },
+  {
+   "q": [
+    "what is boolean algebra"
+   ],
+   "a": "Boolean algebra is the branch of algebra with two values, true and false, used to design and simplify logic circuits."
+  },
+  {
+   "q": [
+    "what is an ip address"
+   ],
+   "a": "An IP address is a numeric label that identifies a device on a network so data can be routed to it."
+  },
+  {
+   "q": [
+    "what is dns"
+   ],
+   "a": "DNS (Domain Name System) translates human-readable domain names into IP addresses."
+  },
+  {
+   "q": [
+    "what is http"
+   ],
+   "a": "HTTP (HyperText Transfer Protocol) is the protocol browsers and servers use to request and deliver web pages; HTTPS adds encryption."
+  },
+  {
+   "q": [
+    "what is tcp ip"
+   ],
+   "a": "TCP/IP is the core suite of internet protocols; IP addresses and routes packets, while TCP ensures they arrive complete and in order."
+  },
+  {
+   "q": [
+    "what is a router"
+   ],
+   "a": "A router forwards data packets between different networks, choosing the best path; a switch connects devices within one network."
+  },
+  {
+   "q": [
+    "what is the osi model"
+   ],
+   "a": "The OSI model describes networking in seven layers: physical, data link, network, transport, session, presentation and application."
+  },
+  {
+   "q": [
+    "what is a database"
+   ],
+   "a": "A database is an organised collection of data that can be stored, searched and updated efficiently, usually managed by a DBMS."
+  },
+  {
+   "q": [
+    "what is sql"
+   ],
+   "a": "SQL (Structured Query Language) is the standard language for querying and managing relational databases."
+  },
+  {
+   "q": [
+    "what is a primary key"
+   ],
+   "a": "A primary key is a column (or set of columns) that uniquely identifies each row in a database table."
+  },
+  {
+   "q": [
+    "what is object oriented programming"
+   ],
+   "a": "Object-oriented programming organises code into objects that bundle data and behaviour; its four pillars are encapsulation, abstraction, inheritance and polymorphism."
+  },
+  {
+   "q": [
+    "what is a class and an object"
+   ],
+   "a": "A class is a blueprint defining data and methods; an object is a specific instance created from that class."
+  },
+  {
+   "q": [
+    "what is inheritance in programming"
+   ],
+   "a": "Inheritance lets a new class reuse the fields and methods of a parent class, promoting code reuse."
+  },
+  {
+   "q": [
+    "what is polymorphism"
+   ],
+   "a": "Polymorphism lets the same operation behave differently for different types, so one interface can work with many forms."
+  },
+  {
+   "q": [
+    "what is encapsulation"
+   ],
+   "a": "Encapsulation hides an object's internal state and exposes only controlled methods, protecting data integrity."
+  },
+  {
+   "q": [
+    "what is the difference between ai and machine learning"
+   ],
+   "a": "Artificial intelligence is the broad goal of making machines act intelligently; machine learning is a subset where programs learn patterns from data instead of being explicitly programmed."
+  },
+  {
+   "q": [
+    "what is encryption"
+   ],
+   "a": "Encryption converts data into a coded form using a key, so only authorised users can read it."
+  },
+  {
+   "q": [
+    "what is an api"
+   ],
+   "a": "An API (application programming interface) is a defined set of rules that lets one program request services or data from another."
+  },
+  {
+   "q": [
+    "what is cloud computing"
+   ],
+   "a": "Cloud computing is using remote servers over the internet for storage and computing power instead of local machines."
+  },
+  {
+   "q": [
+    "what is moore's law"
+   ],
+   "a": "Moore's law is the observation that the number of transistors on a chip roughly doubles about every two years."
+  },
+  {
+   "q": [
+    "what is a programming language"
+   ],
+   "a": "A programming language is a formal language for writing instructions a computer can execute, such as Python, C or Java."
+  },
+  {
+   "q": [
+    "what is debugging"
+   ],
+   "a": "Debugging is finding and fixing errors (bugs) in a program."
+  },
+  {
+   "q": [
+    "what is version control"
+   ],
+   "a": "Version control tracks changes to code over time, letting teams collaborate and revert to earlier versions; Git is the commonest example."
+  },
+  {
+   "q": [
+    "what is a prime number"
+   ],
+   "a": "A prime number is a whole number greater than 1 with exactly two factors, 1 and itself, such as 2, 3, 5, 7 and 11."
+  },
+  {
+   "q": [
+    "what is a composite number"
+   ],
+   "a": "A composite number is a whole number greater than 1 that has more than two factors, such as 4, 6, 8 and 9."
+  },
+  {
+   "q": [
+    "what is an integer"
+   ],
+   "a": "An integer is a whole number that can be positive, negative or zero."
+  },
+  {
+   "q": [
+    "what is a rational number"
+   ],
+   "a": "A rational number can be written as a fraction of two integers, such as 1/2 or 0.75."
+  },
+  {
+   "q": [
+    "what is an irrational number"
+   ],
+   "a": "An irrational number cannot be written as a simple fraction; its decimal never ends or repeats, such as pi or the square root of 2."
+  },
+  {
+   "q": [
+    "what is a factor"
+   ],
+   "a": "A factor is a number that divides another exactly without leaving a remainder."
+  },
+  {
+   "q": [
+    "what is a multiple"
+   ],
+   "a": "A multiple is the product of a number and an integer, such as the multiples of 3 being 3, 6, 9 and so on."
+  },
+  {
+   "q": [
+    "what is lcm and gcd"
+   ],
+   "a": "The LCM is the smallest number both given numbers divide into, and the GCD (or HCF) is the largest number that divides both."
+  },
+  {
+   "q": [
+    "what is a percentage"
+   ],
+   "a": "A percentage is a fraction out of 100, so 25% means 25 per hundred or one quarter."
+  },
+  {
+   "q": [
+    "what is an average"
+   ],
+   "a": "The average (mean) is the sum of the values divided by how many there are."
+  },
+  {
+   "q": [
+    "what is probability"
+   ],
+   "a": "Probability measures how likely an event is, from 0 (impossible) to 1 (certain); it is favourable outcomes divided by total outcomes."
+  },
+  {
+   "q": [
+    "what is an equation"
+   ],
+   "a": "An equation is a statement that two expressions are equal, such as 2x + 3 = 11, solved to find the unknown."
+  },
+  {
+   "q": [
+    "what is a variable"
+   ],
+   "a": "A variable is a symbol, such as x, that stands for an unknown or changing value."
+  },
+  {
+   "q": [
+    "what is power in mathematics"
+   ],
+   "a": "A power (exponent) shows repeated multiplication, so 2 to the 3 means 2 x 2 x 2 = 8."
+  },
+  {
+   "q": [
+    "what is a logarithm"
+   ],
+   "a": "A logarithm answers 'to what power must the base be raised to get this number'; for example log base 10 of 1000 is 3."
+  },
+  {
+   "q": [
+    "what is the pythagorean theorem"
+   ],
+   "a": "Pythagoras' theorem: in a right-angled triangle, a squared plus b squared equals c squared, where c is the hypotenuse."
+  },
+  {
+   "q": [
+    "what is pi"
+   ],
+   "a": "Pi is the ratio of a circle's circumference to its diameter, about 3.14159; the area of a circle is pi r squared."
+  },
+  {
+   "q": [
+    "what is the area of a circle"
+   ],
+   "a": "The area of a circle is pi times the radius squared, A = pi r squared."
+  },
+  {
+   "q": [
+    "what is the perimeter"
+   ],
+   "a": "The perimeter is the total distance around a shape; for a rectangle it is 2 x (length + width)."
+  },
+  {
+   "q": [
+    "what is a fibonacci sequence"
+   ],
+   "a": "The Fibonacci sequence starts 0, 1, 1, 2, 3, 5, 8... where each number is the sum of the two before it."
+  },
+  {
+   "q": [
+    "what is the solar system"
+   ],
+   "a": "The solar system is the Sun and everything bound to it by gravity, including eight planets, moons, asteroids and comets."
+  },
+  {
+   "q": [
+    "what are the planets in order"
+   ],
+   "a": "From the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune."
+  },
+  {
+   "q": [
+    "what causes day and night"
+   ],
+   "a": "Earth rotates on its axis once about every 24 hours, so the side facing the Sun has day and the other side night."
+  },
+  {
+   "q": [
+    "what causes the seasons"
+   ],
+   "a": "The seasons are caused by the tilt of Earth's axis (about 23.5 degrees) as it orbits the Sun, changing how directly sunlight strikes each hemisphere."
+  },
+  {
+   "q": [
+    "what is a solar eclipse"
+   ],
+   "a": "A solar eclipse happens when the Moon passes between the Sun and Earth, blocking the Sun's light."
+  },
+  {
+   "q": [
+    "what is a lunar eclipse"
+   ],
+   "a": "A lunar eclipse happens when Earth passes between the Sun and the Moon, casting its shadow on the Moon."
+  },
+  {
+   "q": [
+    "what causes tides"
+   ],
+   "a": "Tides are caused mainly by the gravitational pull of the Moon, and to a lesser extent the Sun, on Earth's oceans."
+  },
+  {
+   "q": [
+    "what are the layers of the atmosphere"
+   ],
+   "a": "From the ground up: troposphere, stratosphere, mesosphere, thermosphere and exosphere."
+  },
+  {
+   "q": [
+    "what is the greenhouse effect"
+   ],
+   "a": "The greenhouse effect is the trapping of heat by gases such as carbon dioxide and methane in the atmosphere, keeping Earth warm."
+  },
+  {
+   "q": [
+    "what is the water cycle"
+   ],
+   "a": "The water cycle is the continuous movement of water by evaporation, condensation, precipitation and collection."
+  },
+  {
+   "q": [
+    "what are the three types of rock"
+   ],
+   "a": "The three rock types are igneous (cooled magma), sedimentary (compressed layers) and metamorphic (changed by heat and pressure)."
+  },
+  {
+   "q": [
+    "what is plate tectonics"
+   ],
+   "a": "Plate tectonics is the theory that Earth's outer shell is broken into moving plates whose interactions cause earthquakes, volcanoes and mountain building."
+  },
+  {
+   "q": [
+    "what causes earthquakes"
+   ],
+   "a": "Earthquakes are caused by the sudden release of built-up stress as rock along faults slips; they are measured on the Richter or moment magnitude scale."
+  },
+  {
+   "q": [
+    "what is a volcano"
+   ],
+   "a": "A volcano is an opening in Earth's crust through which molten rock (magma), ash and gases escape."
+  },
+  {
+   "q": [
+    "what are the layers of the earth"
+   ],
+   "a": "Earth has a thin rocky crust, a hot viscous mantle, a liquid outer core and a solid inner core."
+  },
+  {
+   "q": [
+    "what is a light year"
+   ],
+   "a": "A light year is the distance light travels in one year, about 9.46 trillion kilometres; it measures distance, not time."
+  },
+  {
+   "q": [
+    "what is a galaxy"
+   ],
+   "a": "A galaxy is a huge system of stars, gas and dust held by gravity; our galaxy is the Milky Way."
+  },
+  {
+   "q": [
+    "what is a black hole"
+   ],
+   "a": "A black hole is a region where gravity is so strong that nothing, not even light, can escape."
+  },
+  {
+   "q": [
+    "what is the big bang theory"
+   ],
+   "a": "The Big Bang theory says the universe began about 13.8 billion years ago from an extremely hot, dense state and has been expanding ever since."
+  }
+ ]
+}

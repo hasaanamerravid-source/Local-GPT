@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Runtime state (memory is personal; it is created at runtime)
+brain_memory.json
+brain_memory_test.json
+training_progress.html
+train.log
+
+# Model checkpoints and prepared data (rebuilt by training)
+# NOTE: they are kept in this checkout so the app runs as-is; uncomment when
+# the project is managed in version control.
+# *.pt
+# data/*.bin
+
+# Downloaded corpora
+corpora/
+*.part
+
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.safetensors
+*.jsonl
+*.sqlite*

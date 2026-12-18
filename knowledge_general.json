@@ -1,0 +1,3844 @@
+{
+ "entries": [
+  {
+   "q": [
+    "capital of japan",
+    "what is the capital of japan",
+    "tokyo capital",
+    "japan capital city"
+   ],
+   "a": "Tokyo is the capital and largest city of Japan, located on the island of Honshu."
+  },
+  {
+   "q": [
+    "capital of canada",
+    "what is the capital of canada",
+    "ottawa capital",
+    "canada capital city"
+   ],
+   "a": "Ottawa is the capital of Canada, located in the province of Ontario on the Ottawa River."
+  },
+  {
+   "q": [
+    "what is the capital of australia",
+    "canberra capital",
+    "australia capital city"
+   ],
+   "a": "Canberra is the capital of Australia; it was purpose-built as a compromise city between Sydney and Melbourne."
+  },
+  {
+   "q": [
+    "capital of brazil",
+    "what is the capital of brazil",
+    "brasilia capital",
+    "brazil capital city"
+   ],
+   "a": "Brasilia is the capital of Brazil; it was built as a planned modern city and became the capital in 1960."
+  },
+  {
+   "q": [
+    "capital of egypt",
+    "what is the capital of egypt",
+    "cairo capital",
+    "egypt capital city"
+   ],
+   "a": "Cairo is the capital of Egypt and the largest city in the Arab world."
+  },
+  {
+   "q": [
+    "capital of india",
+    "what is the capital of india",
+    "new delhi capital",
+    "india capital city"
+   ],
+   "a": "New Delhi is the capital of India, within the larger territory of Delhi, and it houses the national government."
+  },
+  {
+   "q": [
+    "capital of germany",
+    "what is the capital of germany",
+    "berlin capital",
+    "germany capital city"
+   ],
+   "a": "Berlin is the capital of Germany, in the north-east of the country on the River Spree."
+  },
+  {
+   "q": [
+    "capital of italy",
+    "what is the capital of italy",
+    "rome capital",
+    "italy capital city"
+   ],
+   "a": "Rome is the capital of Italy, and has been called the capital of the Western world for much of its history."
+  },
+  {
+   "q": [
+    "capital of spain",
+    "what is the capital of spain",
+    "madrid capital",
+    "spain capital city"
+   ],
+   "a": "Madrid is the capital of Spain, situated near the geometric centre of the country on the Manzanares River."
+  },
+  {
+   "q": [
+    "capital of china",
+    "what is the capital of china",
+    "beijing capital",
+    "china capital city"
+   ],
+   "a": "Beijing is the capital of China, in the north of the country, and has been the seat of Chinese government for centuries."
+  },
+  {
+   "q": [
+    "capital of russia",
+    "what is the capital of russia",
+    "moscow capital",
+    "russia capital city"
+   ],
+   "a": "Moscow is the capital of Russia, and has been the country's political centre since the early 20th century."
+  },
+  {
+   "q": [
+    "capital of kenya",
+    "what is the capital of kenya",
+    "nairobi capital",
+    "kenya capital city"
+   ],
+   "a": "Nairobi is the capital of Kenya, in the south-central part of the country."
+  },
+  {
+   "q": [
+    "capital of argentina",
+    "what is the capital of argentina",
+    "buenos aires capital",
+    "argentina capital city"
+   ],
+   "a": "Buenos Aires is the capital of Argentina, on the Rio de la Plata estuary."
+  },
+  {
+   "q": [
+    "capital of south korea",
+    "what is the capital of south korea",
+    "seoul capital",
+    "south korea capital city"
+   ],
+   "a": "Seoul is the capital of South Korea, in the north-west of the country on the Han River."
+  },
+  {
+   "q": [
+    "capital of turkey",
+    "what is the capital of turkey",
+    "ankara capital",
+    "turkey capital city"
+   ],
+   "a": "Ankara is the capital of Turkey, in the centre of the Anatolian plateau; Istanbul is larger but not the capital."
+  },
+  {
+   "q": [
+    "capital of netherlands",
+    "what is the capital of the netherlands",
+    "amsterdam capital",
+    "netherlands capital city"
+   ],
+   "a": "Amsterdam is the capital of the Netherlands, although The Hague is the seat of government and parliament."
+  },
+  {
+   "q": [
+    "capital of sweden",
+    "what is the capital of sweden",
+    "stockholm capital",
+    "sweden capital city"
+   ],
+   "a": "Stockholm is the capital of Sweden, spread across fourteen islands on the Baltic coast."
+  },
+  {
+   "q": [
+    "capital of norway",
+    "what is the capital of norway",
+    "oslo capital",
+    "norway capital city"
+   ],
+   "a": "Oslo is the capital of Norway, at the head of the Oslofjord in the south-east of the country."
+  },
+  {
+   "q": [
+    "capital of portugal",
+    "what is the capital of portugal",
+    "lisbon capital",
+    "portugal capital city"
+   ],
+   "a": "Lisbon is the capital of Portugal, on the Atlantic coast on the Tagus estuary."
+  },
+  {
+   "q": [
+    "capital of greece",
+    "what is the capital of greece",
+    "athens capital",
+    "greece capital city"
+   ],
+   "a": "Athens is the capital of Greece and has been the country's dominant centre since the classical period."
+  },
+  {
+   "q": [
+    "capital of mexico",
+    "what is the capital of mexico",
+    "mexico city capital",
+    "mexico capital city"
+   ],
+   "a": "Mexico City is the capital of Mexico, built on the site of the Aztec city of Tenochtitlan."
+  },
+  {
+   "q": [
+    "capital of new zealand",
+    "what is the capital of new zealand",
+    "wellington capital",
+    "new zealand capital city"
+   ],
+   "a": "Wellington is the capital of New Zealand, on the southern tip of the North Island."
+  },
+  {
+   "q": [
+    "capital of south africa",
+    "what is the capital of south africa",
+    "pretoria capital",
+    "south africa capital city"
+   ],
+   "a": "South Africa has three capitals: Pretoria is the executive capital, Cape Town the legislative capital and Bloemfontein the judicial capital."
+  },
+  {
+   "q": [
+    "capital of switzerland",
+    "what is the capital of switzerland",
+    "bern capital",
+    "switzerland capital city"
+   ],
+   "a": "Bern is the de facto capital of Switzerland and is also the seat of the federal government and parliament."
+  },
+  {
+   "q": [
+    "largest continent in the world",
+    "what is the largest continent",
+    "biggest continent",
+    "which continent is the largest"
+   ],
+   "a": "Asia is the largest continent, covering about 44.6 million square kilometres, roughly 30 percent of the world's land area."
+  },
+  {
+   "q": [
+    "smallest continent",
+    "what is the smallest continent",
+    "smallest continent in the world"
+   ],
+   "a": "Australia is the smallest continent, at about 7.7 million square kilometres, though Oceania is often listed as a separate region."
+  },
+  {
+   "q": [
+    "smallest country in the world",
+    "what is the smallest country",
+    "smallest country by area",
+    "vatican city size"
+   ],
+   "a": "Vatican City is the smallest country in the world, covering about 0.49 square kilometres inside the city of Rome."
+  },
+  {
+   "q": [
+    "largest country in the world",
+    "what is the largest country",
+    "largest country by area",
+    "biggest country"
+   ],
+   "a": "Russia is the largest country in the world, spanning about 17.1 million square kilometres across eleven time zones."
+  },
+  {
+   "q": [
+    "most populous country",
+    "which country has the most people",
+    "most people in the world",
+    "most populous country in the world"
+   ],
+   "a": "India has the largest population of any country, having passed China in 2023 with more than 1.4 billion people."
+  },
+  {
+   "q": [
+    "most densely populated country",
+    "which country is the most densely populated",
+    "densest country in the world"
+   ],
+   "a": "Monaco is the most densely populated sovereign country, with roughly 19,000 people per square kilometre."
+  },
+  {
+   "q": [
+    "largest island in the world",
+    "what is the biggest island",
+    "greenland largest island"
+   ],
+   "a": "Greenland is the world's largest island, about 2.16 million square kilometres, followed by New Guinea and Borneo."
+  },
+  {
+   "q": [
+    "largest lake in the world",
+    "what is the largest lake",
+    "caspian sea largest lake",
+    "biggest lake"
+   ],
+   "a": "The Caspian Sea is the largest lake by surface area at about 371,000 square kilometres; it is technically a saline lake."
+  },
+  {
+   "q": [
+    "deepest lake in the world",
+    "what is the deepest lake",
+    "lake baikal depth",
+    "deepest lake on earth"
+   ],
+   "a": "Lake Baikal in southern Siberia is the deepest lake, reaching about 1,642 metres, and holds roughly a fifth of unfrozen fresh water."
+  },
+  {
+   "q": [
+    "highest mountain in the world",
+    "what is the tallest mountain",
+    "mount everest height",
+    "highest peak on earth"
+   ],
+   "a": "Mount Everest is the highest mountain above sea level, about 8,849 metres, on the border between Nepal and the Tibet region of China."
+  },
+  {
+   "q": [
+    "highest mountain in africa",
+    "what is the highest mountain in africa",
+    "kilimanjaro height"
+   ],
+   "a": "Mount Kilimanjaro in Tanzania is the highest mountain in Africa, about 5,895 metres, and is a dormant volcano."
+  },
+  {
+   "q": [
+    "highest mountain in europe",
+    "what is the highest mountain in europe",
+    "elbrus height",
+    "highest peak in europe"
+   ],
+   "a": "Mount Elbrus in the Caucasus is the highest mountain in Europe, about 5,642 metres above sea level."
+  },
+  {
+   "q": [
+    "highest mountain in north america",
+    "what is the highest mountain in north america",
+    "denali height"
+   ],
+   "a": "Denali in Alaska is the highest mountain in North America, about 6,190 metres, and the highest in the world outside Asia."
+  },
+  {
+   "q": [
+    "highest mountain in south america",
+    "what is the highest mountain in south america",
+    "aconcagua height"
+   ],
+   "a": "Aconcagua in Argentina is the highest mountain in South America, about 6,961 metres, and the highest in the Americas."
+  },
+  {
+   "q": [
+    "highest peak in the alps",
+    "what is the highest mountain in the alps",
+    "mont blanc height"
+   ],
+   "a": "Mont Blanc, at about 4,806 metres, is the highest peak in the Alps, on the border between France and Italy."
+  },
+  {
+   "q": [
+    "longest river in the world",
+    "what is the longest river",
+    "nile length",
+    "longest river on earth"
+   ],
+   "a": "The Nile in Africa is traditionally regarded as the longest river, about 6,650 kilometres, although the Amazon has a larger discharge."
+  },
+  {
+   "q": [
+    "longest river in europe",
+    "what is the longest river in europe",
+    "volga river length"
+   ],
+   "a": "The Volga is the longest river in Europe, about 3,530 kilometres, flowing through Russia to the Caspian Sea."
+  },
+  {
+   "q": [
+    "longest river in north america",
+    "what is the longest river in north america",
+    "mississippi river length"
+   ],
+   "a": "The Mississippi-Missouri system is the longest river system in North America, about 6,275 kilometres from Montana to the Gulf of Mexico."
+  },
+  {
+   "q": [
+    "longest river in south america",
+    "what is the longest river in south america",
+    "amazon river length"
+   ],
+   "a": "The Amazon is the largest and usually longest river in South America, about 6,400 kilometres, and carries the most water of any river."
+  },
+  {
+   "q": [
+    "largest desert in the world",
+    "what is the biggest desert",
+    "antarctic desert",
+    "largest hot desert"
+   ],
+   "a": "The Antarctic polar desert is the largest desert on Earth, about 14 million square kilometres; the Sahara is the largest hot desert at about 9.2 million square kilometres."
+  },
+  {
+   "q": [
+    "sahara desert",
+    "what is the sahara",
+    "facts about the sahara",
+    "hot desert facts"
+   ],
+   "a": "The Sahara spans much of North Africa; roughly two thirds of it is bare rock, gravel and stone rather than sand dunes."
+  },
+  {
+   "q": [
+    "great barrier reef",
+    "what is the great barrier reef",
+    "largest coral reef system"
+   ],
+   "a": "The Great Barrier Reef off the coast of Queensland, Australia, is the world's largest coral reef system, stretching about 2,300 kilometres."
+  },
+  {
+   "q": [
+    "bermuda triangle",
+    "what is the bermuda triangle",
+    "devil's triangle"
+   ],
+   "a": "The Bermuda Triangle is an area of the western North Atlantic between Miami, Bermuda and Puerto Rico, famous for reports of unexplained maritime disappearances."
+  },
+  {
+   "q": [
+    "largest island country",
+    "what is the largest island country",
+    "madagascar size",
+    "biggest island nation"
+   ],
+   "a": "Madagascar is the largest island country, about 587,000 square kilometres, and the fourth largest island in the world."
+  },
+  {
+   "q": [
+    "holland versus netherlands",
+    "is holland the netherlands",
+    "difference between holland and netherlands"
+   ],
+   "a": "The Netherlands is the official name of the country; Holland refers only to the two provinces of North Holland and South Holland."
+  },
+  {
+   "q": [
+    "great lakes",
+    "what are the great lakes",
+    "largest freshwater lakes"
+   ],
+   "a": "The Great Lakes are five large freshwater lakes in North America: Superior, Michigan, Huron, Erie and Ontario."
+  },
+  {
+   "q": [
+    "grand canyon",
+    "what is the grand canyon",
+    "how big is the grand canyon"
+   ],
+   "a": "The Grand Canyon in Arizona is a canyon about 446 kilometres long and up to 1.6 kilometres deep, carved by the Colorado River."
+  },
+  {
+   "q": [
+    "where is mount everest",
+    "which country is mount everest in",
+    "everest location"
+   ],
+   "a": "Mount Everest lies on the border between Nepal and the Tibet Autonomous Region of China, and climbers approach it from both sides."
+  },
+  {
+   "q": [
+    "smallest ocean",
+    "what is the smallest ocean",
+    "arctic ocean size"
+   ],
+   "a": "The Arctic Ocean is the smallest and shallowest of the world's five oceans, surrounding the North Pole."
+  },
+  {
+   "q": [
+    "deepest point on earth",
+    "what is the deepest place on earth",
+    "mariana trench",
+    "challenger deep depth"
+   ],
+   "a": "The Mariana Trench in the western Pacific is the deepest known point of the ocean floor; its Challenger Deep reaches about 10,900 metres."
+  },
+  {
+   "q": [
+    "equator",
+    "what is the equator",
+    "which countries are on the equator"
+   ],
+   "a": "The equator is the imaginary line at 0 degrees latitude that circles the widest part of Earth and passes through Ecuador, Colombia, Brazil, Gabon, Congo, Kenya, Uganda and Somalia."
+  },
+  {
+   "q": [
+    "prime meridian",
+    "what is the prime meridian",
+    "greenwich mean time line",
+    "zero degrees longitude"
+   ],
+   "a": "The prime meridian is the line of 0 degrees longitude running through Greenwich in London, from which longitude is measured."
+  },
+  {
+   "q": [
+    "international date line",
+    "what is the international date line",
+    "where is the date line"
+   ],
+   "a": "The International Date Line is an imaginary line near 180 degrees longitude where the calendar day changes as you cross it."
+  },
+  {
+   "q": [
+    "country with the most time zones",
+    "which country has the most time zones",
+    "most time zones in one country"
+   ],
+   "a": "France has the most time zones of any country, twelve, because of its overseas territories in the Caribbean, Pacific and Indian oceans."
+  },
+  {
+   "q": [
+    "red sea",
+    "what is the red sea",
+    "why is the red sea called red"
+   ],
+   "a": "The Red Sea is a narrow sea between Africa and the Arabian Peninsula; its name probably comes from red-tinted algae or the reddish appearance of its water."
+  },
+  {
+   "q": [
+    "nile delta",
+    "what is the nile delta",
+    "where does the nile empty"
+   ],
+   "a": "The Nile Delta is the fertile fan-shaped area of northern Egypt where the Nile splits into several branches before reaching the Mediterranean Sea."
+  },
+  {
+   "q": [
+    "africa is the second largest continent",
+    "size of africa",
+    "how big is africa"
+   ],
+   "a": "Africa is the second largest continent, about 30.3 million square kilometres, and the only one crossed by both the equator and the Tropics of Cancer and Capricorn."
+  },
+  {
+   "q": [
+    "ancient egypt",
+    "how long did ancient egypt last",
+    "when was ancient egypt",
+    "egyptian civilisation period"
+   ],
+   "a": "Ancient Egypt lasted for more than three thousand years, from about 3100 BCE until it was absorbed into the Roman Empire in 30 BCE."
+  },
+  {
+   "q": [
+    "mesopotamia",
+    "what is mesopotamia",
+    "land between the rivers",
+    "first civilizations mesopotamia"
+   ],
+   "a": "Mesopotamia means 'land between the rivers' and refers to the region of modern Iraq and parts of Syria, Turkey and Kuwait, where the first cities and writing systems appeared."
+  },
+  {
+   "q": [
+    "cuneiform",
+    "what is cuneiform",
+    "summerian writing",
+    "oldest writing system"
+   ],
+   "a": "Cuneiform is a writing system using wedge-shaped marks on clay tablets, developed by the Sumerians in Mesopotamia around 3200 BCE."
+  },
+  {
+   "q": [
+    "code of hammurabi",
+    "what is the hammurabi code",
+    "oldest written law code"
+   ],
+   "a": "The Code of Hammurabi, carved on a stone stele in Babylon around 1754 BCE, is one of the earliest known written legal codes and lists laws on property, trade and punishment."
+  },
+  {
+   "q": [
+    "indus valley civilization",
+    "what is the indus valley civilization",
+    "mohenjo daro",
+    "harappa civilization"
+   ],
+   "a": "The Indus Valley civilisation, flourishing around 2600 to 1900 BCE, built planned cities such as Mohenjo-daro and Harappa with grid streets, drains and standardised bricks."
+  },
+  {
+   "q": [
+    "ancient rome founding",
+    "when was rome founded",
+    "romulus and remus",
+    "founding of rome"
+   ],
+   "a": "Rome was traditionally founded in 753 BCE by Romulus and Remus; it was a republic for several centuries before Augustus became the first Roman emperor in 27 BCE."
+  },
+  {
+   "q": [
+    "julius caesar",
+    "who was julius caesar",
+    "roman general caesar"
+   ],
+   "a": "Julius Caesar (100-44 BCE) was a Roman general and statesman whose conquest of Gaul and victory in the civil war led to his appointment as dictator in 49 BCE."
+  },
+  {
+   "q": [
+    "augustus first roman emperor",
+    "who was the first roman emperor",
+    "augustus roman empire"
+   ],
+   "a": "Augustus, born Gaius Octavius, was the first Roman emperor, ruling from 27 BCE to 14 AD after the defeat of Mark Antony and Cleopatra."
+  },
+  {
+   "q": [
+    "punic wars",
+    "what were the punic wars",
+    "carthage and rome",
+    "third punic war"
+   ],
+   "a": "The Punic Wars were three conflicts between Rome and Carthage from 264 to 146 BCE; the third ended with Rome's destruction of Carthage in 146 BCE."
+  },
+  {
+   "q": [
+    "fall of the western roman empire",
+    "when did the roman empire fall",
+    "end of the roman empire in the west"
+   ],
+   "a": "The Western Roman Empire ended in 476 CE when the Germanic leader Odoacer deposed the young emperor Romulus Augustulus."
+  },
+  {
+   "q": [
+    "byzantine empire",
+    "what is the byzantine empire",
+    "eastern roman empire"
+   ],
+   "a": "The Byzantine Empire was the eastern continuation of Rome, centred on Constantinople, which survived for about a thousand years until the Ottoman conquest of 1453."
+  },
+  {
+   "q": [
+    "constantinople became istanbul",
+    "when did istanbul get its name",
+    "constantinople istanbul"
+   ],
+   "a": "Constantinople was renamed Istanbul in 1930, a Turkish form of the Greek phrase for 'to the city'."
+  },
+  {
+   "q": [
+    "silk road",
+    "what is the silk road",
+    "ancient trade routes asia europe",
+    "silk road trade"
+   ],
+   "a": "The Silk Road was a network of land and sea trade routes linking China with the Middle East and Mediterranean Europe, carrying silk and many other goods."
+  },
+  {
+   "q": [
+    "great wall of china",
+    "what is the great wall of china",
+    "how long is the great wall",
+    "who built the great wall"
+   ],
+   "a": "The Great Wall of China is a network of fortifications built by successive Chinese dynasties over more than two thousand years, stretching thousands of kilometres across northern China."
+  },
+  {
+   "q": [
+    "four great inventions of china",
+    "what did china invent",
+    "papermaking printing gunpowder compass"
+   ],
+   "a": "The 'Four Great Inventions' of ancient China are papermaking, printing, gunpowder and the compass."
+  },
+  {
+   "q": [
+    "mongol empire",
+    "what was the mongol empire",
+    "genghis khan empire",
+    "largest land empire"
+   ],
+   "a": "The Mongol Empire, founded by Genghis Khan in 1206, became the largest contiguous land empire in history, stretching from East Asia to eastern Europe."
+  },
+  {
+   "q": [
+    "gutenberg printing press",
+    "who invented the printing press",
+    "johannes gutenberg",
+    "movable type printing"
+   ],
+   "a": "Johannes Gutenberg developed the movable-type printing press in Europe around 1440, using metal type, an oil-based ink and a screw press modelled on wine presses."
+  },
+  {
+   "q": [
+    "columbus 1492",
+    "when did columbus reach america",
+    "christopher columbus voyage",
+    "who reached america in 1492"
+   ],
+   "a": "Christopher Columbus sailed from Spain in 1492 and reached the Caribbean, beginning sustained European contact with the Americas."
+  },
+  {
+   "q": [
+    "age of exploration",
+    "what was the age of exploration",
+    "age of discovery",
+    "era of exploration"
+   ],
+   "a": "The Age of Exploration, roughly from the 15th to the 17th century, was the period when European ships voyaged to Asia, Africa and the Americas, creating global trade empires."
+  },
+  {
+   "q": [
+    "french revolution",
+    "when was the french revolution",
+    "what happened in the french revolution"
+   ],
+   "a": "The French Revolution began in 1789, ended the absolute monarchy and proclaimed a republic; its ideals of liberty, equality and fraternity inspired movements across Europe."
+  },
+  {
+   "q": [
+    "industrial revolution",
+    "what was the industrial revolution",
+    "when did the industrial revolution start",
+    "industrial revolution facts"
+   ],
+   "a": "The Industrial Revolution began in Britain in the late 18th century, shifting production from hand workshops to powered machines and factories and causing rapid urbanisation."
+  },
+  {
+   "q": [
+    "meiji restoration",
+    "what is the meiji restoration",
+    "when did japan industrialise",
+    "meiji era"
+   ],
+   "a": "The Meiji Restoration of 1868 restored imperial rule in Japan and began rapid modernisation, industrialisation and westernisation."
+  },
+  {
+   "q": [
+    "treaty of versailles",
+    "what is the treaty of versailles",
+    "what ended the treaty with germany 1919"
+   ],
+   "a": "The Treaty of Versailles was signed in 1919 and formally ended the state of war between Germany and the Allies, imposing territorial losses and heavy reparations on Germany."
+  },
+  {
+   "q": [
+    "league of nations",
+    "what was the league of nations",
+    "first peacekeeping organisation"
+   ],
+   "a": "The League of Nations was the first international peacekeeping organisation, founded in 1920; it had no armed force and was unable to prevent the Second World War."
+  },
+  {
+   "q": [
+    "united nations",
+    "what is the united nations",
+    "when was the un founded",
+    "un history"
+   ],
+   "a": "The United Nations was founded in 1945 after the Second World War, with 193 member states and the aim of preventing future conflicts and promoting human rights."
+  },
+  {
+   "q": [
+    "cold war",
+    "what was the cold war",
+    "cold war definition",
+    "when did the cold war end"
+   ],
+   "a": "The Cold War was the geopolitical tension between the United States and its allies and the Soviet Union and its allies, lasting from the end of the Second World War until about 1991."
+  },
+  {
+   "q": [
+    "berlin wall",
+    "when was the berlin wall built",
+    "when did the berlin wall fall",
+    "berlin wall history"
+   ],
+   "a": "The Berlin Wall divided West and East Berlin from 1961 until it was opened on 9 November 1989, symbolising the end of the Cold War in Europe."
+  },
+  {
+   "q": [
+    "fall of the soviet union",
+    "when did the soviet union collapse",
+    "dissolution of the ussr"
+   ],
+   "a": "The Soviet Union dissolved in December 1991, its republics becoming independent states and ending the Cold War."
+  },
+  {
+   "q": [
+    "treaty of westphalia",
+    "what is the treaty of westphalia",
+    "westphalia 1648"
+   ],
+   "a": "The Peace of Westphalia in 1648 ended the Thirty Years' War and is often treated as the starting point of the modern system of sovereign states."
+  },
+  {
+   "q": [
+    "magellan expedition",
+    "who first circumnavigated the globe",
+    "first voyage around the world",
+    "magellan circumnavigation"
+   ],
+   "a": "Ferdinand Magellan's expedition was the first to circumnavigate the globe; he was killed in the Philippines and the ship completed the voyage under Juan Sebastian Elcano in 1522."
+  },
+  {
+   "q": [
+    "viking age",
+    "what was the viking age",
+    "when were the vikings active",
+    "norse raiders"
+   ],
+   "a": "The Viking Age, roughly 800 to 1050, saw Norse seafarers raid, trade and settle across Europe, reaching Iceland, Greenland and Newfoundland."
+  },
+  {
+   "q": [
+    "spanish flu",
+    "what was the 1918 flu pandemic",
+    "spanish influenza",
+    "1918 pandemic deaths"
+   ],
+   "a": "The 1918 influenza pandemic was the deadliest pandemic in recent history, killing tens of millions of people worldwide within about a year."
+  },
+  {
+   "q": [
+    "moon landing",
+    "when did humans land on the moon",
+    "apollo 11",
+    "first moon landing"
+   ],
+   "a": "Apollo 11 landed on the Moon in July 1969, and Neil Armstrong and Buzz Aldrin became the first people to walk on its surface."
+  },
+  {
+   "q": [
+    "great depression",
+    "what was the great depression",
+    "wall street crash 1929",
+    "when was the great depression"
+   ],
+   "a": "The Great Depression was a worldwide economic downturn that began with the 1929 Wall Street crash and lasted through the 1930s, with mass unemployment."
+  },
+  {
+   "q": [
+    "egyptian hieroglyphics",
+    "what are hieroglyphs",
+    "who deciphered hieroglyphs",
+    "hieroglyphic writing"
+   ],
+   "a": "Egyptian hieroglyphs were a script of several hundred symbols used from about 3200 BCE; they were deciphered in the 1820s by Jean-Francois Champollion."
+  },
+  {
+   "q": [
+    "roman numerals",
+    "what are roman numerals",
+    "roman numeral system",
+    "how do roman numerals work"
+   ],
+   "a": "Roman numerals are the number system of ancient Rome using I, V, X, L, C, D and M; they are still seen on clock faces, buildings and film credits."
+  },
+  {
+   "q": [
+    "ancient olympic games",
+    "when were the ancient olympic games",
+    "origin of the olympics",
+    "olympic games history"
+   ],
+   "a": "The ancient Olympic Games were held every four years at Olympia in Greece from about 776 BCE; the modern games revived them in Athens in 1896."
+  },
+  {
+   "q": [
+    "trojan war",
+    "what was the trojan war",
+    "story of the iliad and the odyssey"
+   ],
+   "a": "The Trojan War is the legendary conflict described in Homer's Iliad, in which a coalition of Greek heroes fought Troy; historians doubt any historical battle of that scale took place."
+  },
+  {
+   "q": [
+    "first world war causes",
+    "what caused world war 1",
+    "why did world war 1 start",
+    "assassination of franz ferdinand"
+   ],
+   "a": "The First World War began in 1914 after the assassination of Archduke Franz Ferdinand of Austria and the chain of alliances that drew the great powers in."
+  },
+  {
+   "q": [
+    "second world war causes",
+    "what caused world war 2",
+    "why did world war 2 start",
+    "germany invaded poland"
+   ],
+   "a": "The Second World War began in 1939 when Germany invaded Poland, and ended in 1945 with the defeat of Germany and Japan."
+  },
+  {
+   "q": [
+    "d-day",
+    "what was d-day",
+    "normandy landings",
+    "when was d-day"
+   ],
+   "a": "D-Day was the Allied landings in Normandy on 6 June 1944, which opened a western front against German forces in occupied France."
+  },
+  {
+   "q": [
+    "enigma machine",
+    "what was the enigma machine",
+    "codebreaking in world war 2",
+    "bletchley park"
+   ],
+   "a": "The Enigma machine was a rotor-based cipher device used by Germany in the Second World War; codebreakers at Bletchley Park eventually read its messages."
+  },
+  {
+   "q": [
+    "united nations security council",
+    "what is the un security council",
+    "permanent members of the security council"
+   ],
+   "a": "The Security Council is the UN's main enforcement body, with five permanent members (China, France, Russia, the United Kingdom and the United States) holding veto power."
+  },
+  {
+   "q": [
+    "abolition of slavery",
+    "when was slavery abolished",
+    "emancipation proclamation",
+    "13th amendment"
+   ],
+   "a": "Slavery was abolished in the United States by the Thirteenth Amendment in 1865, after the Emancipation Proclamation of 1863 freed enslaved people in rebelling states."
+  },
+  {
+   "q": [
+    "berlin conference",
+    "what was the berlin conference",
+    "partition of africa"
+   ],
+   "a": "The Berlin Conference of 1884-85, held in Europe without African representatives, established rules for the European partition of African territory."
+  },
+  {
+   "q": [
+    "mesoamerican civilizations",
+    "what were the maya and aztec",
+    "mayan civilization",
+    "aztec empire"
+   ],
+   "a": "The Maya of Mesoamerica built stepped pyramids and a calendar system; the Aztecs ruled central Mexico from their capital Tenochtitlan until 1521."
+  },
+  {
+   "q": [
+    "writing was invented",
+    "when was writing invented",
+    "first written records",
+    "history of writing"
+   ],
+   "a": "Writing first appeared around 3200 BCE in Mesopotamia and Egypt, at first recording trade and tribute rather than literature."
+  },
+  {
+   "q": [
+    "oldest university in the world",
+    "al qarawiyyin university",
+    "oldest university"
+   ],
+   "a": "The University of al-Qarawiyyin in Fez, Morocco, founded in 859, is generally regarded as the oldest continually operating university in the world."
+  },
+  {
+   "q": [
+    "age of enlightenment",
+    "what was the age of enlightenment",
+    "enlightenment thinkers"
+   ],
+   "a": "The Age of Enlightenment, roughly 1685 to 1815, was a period of intellectual debate in Europe about reason, science, religion and the rights of individuals."
+  },
+  {
+   "q": [
+    "history of the internet",
+    "when did the internet start",
+    "brief history of the internet",
+    "history of the world wide web"
+   ],
+   "a": "The internet grew from ARPANET research in the late 1960s into a global network, and the World Wide Web was proposed by Tim Berners-Lee at CERN in 1989."
+  },
+  {
+   "q": [
+    "isaac newton",
+    "who was isaac newton",
+    "newton biography"
+   ],
+   "a": "Isaac Newton (1642-1727) was the English physicist and mathematician who formulated the laws of motion and universal gravitation and co-invented calculus."
+  },
+  {
+   "q": [
+    "albert einstein",
+    "who was albert einstein",
+    "einstein biography",
+    "who came up with e equals mc squared"
+   ],
+   "a": "Albert Einstein (1879-1955) was the German-born theoretical physicist whose theories of relativity reshaped our understanding of space, time, gravity and light, and who derived E = mc squared."
+  },
+  {
+   "q": [
+    "marie curie",
+    "who was marie curie",
+    "who discovered radium",
+    "curie biography"
+   ],
+   "a": "Marie Curie (1867-1934) was the Polish-French physicist and chemist who discovered the elements polonium and radium and was the first person to win Nobel Prizes in two different sciences."
+  },
+  {
+   "q": [
+    "galileo galilei",
+    "who was galileo",
+    "galileo biography",
+    "who used the telescope to study the stars"
+   ],
+   "a": "Galileo Galilei (1564-1642) was the Italian astronomer and physicist who used a telescope to observe Jupiter's moons and the craters on the Moon and championed heliocentrism."
+  },
+  {
+   "q": [
+    "nikola tesla",
+    "who was nikola tesla",
+    "tesla biography",
+    "who developed alternating current"
+   ],
+   "a": "Nikola Tesla (1856-1943) was the Serbian-American inventor and engineer who developed alternating current power systems and the induction motor."
+  },
+  {
+   "q": [
+    "thomas edison",
+    "who was thomas edison",
+    "edison biography",
+    "who invented the light bulb"
+   ],
+   "a": "Thomas Edison (1847-1931) was the American inventor credited with the practical incandescent light bulb and the phonograph, and he founded the first commercial research laboratory."
+  },
+  {
+   "q": [
+    "louis pasteur",
+    "who was louis pasteur",
+    "pasteur biography",
+    "who developed pasteurisation"
+   ],
+   "a": "Louis Pasteur (1822-1895) was the French chemist and microbiologist whose work on microbes led to pasteurisation, the rabies vaccine and the acceptance of germ theory."
+  },
+  {
+   "q": [
+    "gregor mendel",
+    "who was gregor mendel",
+    "father of genetics",
+    "who used pea plants to study heredity"
+   ],
+   "a": "Gregor Mendel (1822-1884) was the Austrian Augustinian monk whose pea-plant experiments established the fundamental laws of heredity."
+  },
+  {
+   "q": [
+    "rosalind franklin",
+    "who was rosalind franklin",
+    "franklin dna contribution"
+   ],
+   "a": "Rosalind Franklin (1920-1958) was the British chemist whose X-ray diffraction images of DNA were among the key data used to determine the double-helix structure in 1953."
+  },
+  {
+   "q": [
+    "stephen hawking",
+    "who was stephen hawking",
+    "hawking biography",
+    "who wrote a brief history of time"
+   ],
+   "a": "Stephen Hawking (1942-2018) was the British theoretical physicist whose work on black holes, Hawking radiation and cosmology made him one of the best known scientists of the late 20th century."
+  },
+  {
+   "q": [
+    "archimedes",
+    "who was archimedes",
+    "archimedes biography",
+    "who said give me a place to stand"
+   ],
+   "a": "Archimedes of Syracuse (c. 287-212 BCE) was the Greek mathematician and engineer who devised the lever, the screw and a method for measuring the area of a circle."
+  },
+  {
+   "q": [
+    "ada lovelace",
+    "who was ada lovelace",
+    "first computer programmer",
+    "lovelace biography"
+   ],
+   "a": "Ada Lovelace (1815-1852) was the English mathematician who wrote the first published algorithm intended for a machine and is widely called the first computer programmer."
+  },
+  {
+   "q": [
+    "alan turing",
+    "who was alan turing",
+    "turing biography",
+    "father of computer science"
+   ],
+   "a": "Alan Turing (1912-1954) was the British mathematician whose work on computability and machine intelligence laid the foundations of computer science and artificial intelligence."
+  },
+  {
+   "q": [
+    "katherine johnson",
+    "who was katherine johnson",
+    "nasa mathematician"
+   ],
+   "a": "Katherine Johnson (1918-2020) was the African American mathematician whose orbital calculations for the first NASA crewed space missions were published in 2015."
+  },
+  {
+   "q": [
+    "jane austen",
+    "who was jane austen",
+    "austen biography",
+    "who wrote pride and prejudice"
+   ],
+   "a": "Jane Austen (1775-1817) was the English novelist whose six completed novels, including 'Pride and Prejudice', are admired for their sharp social observation."
+  },
+  {
+   "q": [
+    "charles dickens",
+    "who was charles dickens",
+    "dickens biography",
+    "who wrote oliver twist"
+   ],
+   "a": "Charles Dickens (1812-1870) was the English novelist whose works such as 'Oliver Twist' and 'A Christmas Carol' are known for their social criticism."
+  },
+  {
+   "q": [
+    "mark twain",
+    "who was mark twain",
+    "mark twain biography",
+    "who wrote tom sawyer"
+   ],
+   "a": "Mark Twain, the pen name of Samuel Clemens (1835-1910), was the American writer and humorist behind 'The Adventures of Tom Sawyer' and 'Adventures of Huckleberry Finn'."
+  },
+  {
+   "q": [
+    "homer",
+    "who was homer",
+    "who wrote the iliad",
+    "author of the odyssey"
+   ],
+   "a": "Homer is the traditional author of the epic poems the 'Iliad' and the 'Odyssey', probably composed in the 8th century BCE, though his identity is unknown."
+  },
+  {
+   "q": [
+    "leo tolstoy",
+    "who was leo tolstoy",
+    "who wrote war and peace"
+   ],
+   "a": "Leo Tolstoy (1828-1910) was the Russian novelist who wrote 'War and Peace' and 'Anna Karenina' and later formulated a strict philosophy of nonviolent morality."
+  },
+  {
+   "q": [
+    "fyodor dostoevsky",
+    "who was dostoevsky",
+    "who wrote crime and punishment"
+   ],
+   "a": "Fyodor Dostoevsky (1821-1881) was the Russian novelist whose works 'Crime and Punishment' and 'The Brothers Karamazov' explore guilt, faith and free will."
+  },
+  {
+   "q": [
+    "george orwell",
+    "who was george orwell",
+    "who wrote 1984",
+    "author of animal farm"
+   ],
+   "a": "George Orwell (1903-1950) was the English writer whose novels 'Nineteen Eighty-Four' and 'Animal Farm' used fiction to criticise totalitarianism."
+  },
+  {
+   "q": [
+    "goethe",
+    "who was johann wolfgang von goethe",
+    "who wrote faust"
+   ],
+   "a": "Johann Wolfgang von Goethe (1749-1832) was the German writer and polymath best known for the drama 'Faust' and the novel 'Wilhelm Meister's Apprenticeship'."
+  },
+  {
+   "q": [
+    "miguel de cervantes",
+    "who wrote don quixote",
+    "cervantes biography"
+   ],
+   "a": "Miguel de Cervantes (1547-1616) was the Spanish author of 'Don Quixote', widely regarded as the first modern novel in Western literature."
+  },
+  {
+   "q": [
+    "aristotle",
+    "who was aristotle",
+    "aristotle biography"
+   ],
+   "a": "Aristotle (384-322 BCE) was the Greek philosopher whose works on logic, ethics, biology and politics shaped Western thought for more than two thousand years."
+  },
+  {
+   "q": [
+    "plato",
+    "who was plato",
+    "plato biography",
+    "who founded the academy"
+   ],
+   "a": "Plato (c. 427-347 BCE) was the Athenian philosopher who founded the Academy and wrote dialogues such as 'The Republic' and 'The Apology'."
+  },
+  {
+   "q": [
+    "socrates",
+    "who was socrates",
+    "socrates biography"
+   ],
+   "a": "Socrates (c. 470-399 BCE) was the Athenian philosopher famous for questioning his students; he was convicted in 399 BCE and executed in Athens."
+  },
+  {
+   "q": [
+    "confucius",
+    "who was confucius",
+    "who was the chinese philosopher"
+   ],
+   "a": "Confucius (551-479 BCE) was the Chinese philosopher whose teaching on ethics, education and proper social order became the foundation of Confucianism."
+  },
+  {
+   "q": [
+    "ibn sina avicenna",
+    "who was avicenna",
+    "who wrote the canon of medicine"
+   ],
+   "a": "Avicenna, or Ibn Sina (c. 980-1037), was the Persian polymath whose 'Canon of Medicine' was a standard medical textbook in Europe for centuries."
+  },
+  {
+   "q": [
+    "ibn khaldun",
+    "who was ibn khaldun",
+    "who wrote the muqaddimah"
+   ],
+   "a": "Ibn Khaldun (1332-1406) was the Tunisian historian whose 'Muqaddimah' founded the study of society and economics as independent fields."
+  },
+  {
+   "q": [
+    "leonardo da vinci",
+    "who was leonardo da vinci",
+    "who painted the mona lisa"
+   ],
+   "a": "Leonardo da Vinci (1452-1519) was the Italian Renaissance polymath who painted the 'Mona Lisa' and 'The Last Supper' and studied anatomy, optics and engineering."
+  },
+  {
+   "q": [
+    "michelangelo",
+    "who was michelangelo",
+    "who sculpted the david"
+   ],
+   "a": "Michelangelo (1475-1564) was the Italian sculptor, painter and architect who carved the statue of David and painted the ceiling of the Sistine Chapel."
+  },
+  {
+   "q": [
+    "vincent van gogh",
+    "who was van gogh",
+    "who painted the starry night"
+   ],
+   "a": "Vincent van Gogh (1853-1890) was the Dutch post-impressionist painter whose thick, swirling brushwork in works such as 'The Starry Night' made him one of the most reproduced artists in history."
+  },
+  {
+   "q": [
+    "pablo picasso",
+    "who was pablo picasso",
+    "who painted guernica"
+   ],
+   "a": "Pablo Picasso (1881-1973) was the Spanish artist who co-founded Cubism with Georges Braque and whose works include 'Les Demoiselles d'Avignon' and 'Guernica'."
+  },
+  {
+   "q": [
+    "claude monet",
+    "who was claude monet",
+    "who painted the water lilies"
+   ],
+   "a": "Claude Monet (1840-1926) was the French painter who pioneered Impressionism and produced series of the same subject, including haystacks and water lilies."
+  },
+  {
+   "q": [
+    "katsushika hokusai",
+    "who made the great wave",
+    "hokusai biography"
+   ],
+   "a": "Katsushika Hokusai (1760-1849) was the Japanese ukiyo-e artist best known for 'The Great Wave off Kanagawa' from his series 'Thirty-six Views of Mount Fuji'."
+  },
+  {
+   "q": [
+    "napoleon",
+    "who was napoleon bonaparte",
+    "napoleon biography",
+    "who was the first emperor of the french"
+   ],
+   "a": "Napoleon Bonaparte (1769-1821) was the French military and political leader who seized power in 1799, crowned himself emperor in 1804 and built a vast European empire."
+  },
+  {
+   "q": [
+    "winston churchill",
+    "who was winston churchill",
+    "churchill biography",
+    "who was british prime minister in world war 2"
+   ],
+   "a": "Winston Churchill (1874-1965) was the British prime minister who led Britain through the Second World War and is remembered for his inspiring wartime speeches."
+  },
+  {
+   "q": [
+    "abraham lincoln",
+    "who was abraham lincoln",
+    "lincoln biography",
+    "which president issued the emancipation proclamation"
+   ],
+   "a": "Abraham Lincoln (1809-1865) was the US president who preserved the Union during the Civil War and issued the Emancipation Proclamation in 1863."
+  },
+  {
+   "q": [
+    "mahatma gandhi",
+    "who was mahatma gandhi",
+    "gandhi biography",
+    "who led the indian independence movement"
+   ],
+   "a": "Mahatma Gandhi (1869-1948) was the Indian political and spiritual leader who steered India to independence using nonviolent civil disobedience."
+  },
+  {
+   "q": [
+    "nelson mandela",
+    "who was nelson mandela",
+    "mandela biography",
+    "who was the first black president of south africa"
+   ],
+   "a": "Nelson Mandela (1918-2013) was the South African anti-apartheid activist who spent 27 years in prison and became the country's first Black president."
+  },
+  {
+   "q": [
+    "george washington",
+    "who was george washington",
+    "first us president",
+    "washington biography"
+   ],
+   "a": "George Washington (1732-1799) was the American general who led the Continental Army to victory in the Revolutionary War and served as the first president of the United States."
+  },
+  {
+   "q": [
+    "simon bolivar",
+    "who was simon bolivar",
+    "bolivar biography"
+   ],
+   "a": "Simon Bolivar (1783-1830) was the Venezuelan military and political leader who helped win independence for Venezuela, Colombia, Ecuador, Peru and Bolivia from Spain."
+  },
+  {
+   "q": [
+    "alexander the great",
+    "who was alexander the great",
+    "alexander biography"
+   ],
+   "a": "Alexander the Great (356-323 BCE) was the king of Macedon whose conquests created an empire stretching from Greece and Egypt into north-west India."
+  },
+  {
+   "q": [
+    "cleopatra",
+    "who was cleopatra",
+    "last pharaoh of egypt"
+   ],
+   "a": "Cleopatra VII (69-30 BCE) was the last active ruler of the Ptolemaic dynasty in Egypt and the last pharaoh of ancient Egypt."
+  },
+  {
+   "q": [
+    "usain bolt",
+    "who is usain bolt",
+    "fastest man in the world",
+    "bolt biography"
+   ],
+   "a": "Usain Bolt is the Jamaican sprinter who won the 100 m and 200 m at three consecutive Olympic Games, in 2008, 2012 and 2016, and still holds the 100 m world record of 9.58 seconds."
+  },
+  {
+   "q": [
+    "michael jordan",
+    "who is michael jordan",
+    "basketball biography"
+   ],
+   "a": "Michael Jordan is the American basketball player widely regarded as the greatest of all time, with six NBA championships and five MVP awards."
+  },
+  {
+   "q": [
+    "muhammad ali",
+    "who was muhammad ali",
+    "boxer biography"
+   ],
+   "a": "Muhammad Ali (1942-2016) was the American heavyweight boxer who won the world title three times and became known as 'The Greatest'."
+  },
+  {
+   "q": [
+    "pele footballer",
+    "who was pele",
+    "brazilian football legend"
+   ],
+   "a": "Pele, born Edson Arantes do Nascimento (1940-2022), was the Brazilian footballer who won three World Cups and is often called the greatest player of all time."
+  },
+  {
+   "q": [
+    "michael phelps",
+    "who is michael phelps",
+    "most olympic gold medals"
+   ],
+   "a": "Michael Phelps is the American swimmer who won a record 23 Olympic gold medals, more than any other athlete in Olympic history."
+  },
+  {
+   "q": [
+    "jesse owens",
+    "who was jesse owens",
+    "1936 olympic hero"
+   ],
+   "a": "Jesse Owens (1913-1980) was the American track and field athlete who won four gold medals at the 1936 Berlin Olympics in the 100 m, 200 m, long jump and 4 x 100 m relay."
+  },
+  {
+   "q": [
+    "euclid",
+    "who was euclid",
+    "who wrote the elements",
+    "father of geometry"
+   ],
+   "a": "Euclid (c. 300 BCE) compiled the 'Elements', a systematic treatment of geometry and number theory that shaped mathematical teaching for more than two thousand years."
+  },
+  {
+   "q": [
+    "leonhard euler",
+    "who was leonhard euler",
+    "euler biography",
+    "who first used the symbol pi"
+   ],
+   "a": "Leonhard Euler (1707-1783) was the Swiss mathematician who made foundational contributions to analysis, graph theory and mechanics and introduced standard notation such as e and f(x)."
+  },
+  {
+   "q": [
+    "srinivasa ramanujan",
+    "who was ramanujan",
+    "ramanujan biography"
+   ],
+   "a": "Srinivasa Ramanujan (1887-1920) was the Indian mathematician whose work in number theory produced remarkable formulas, including an infinite series for the value of pi."
+  },
+  {
+   "q": [
+    "emmy noether",
+    "who was emmy noether",
+    "noether biography"
+   ],
+   "a": "Emmy Noether (1882-1935) was the German mathematician whose theorem links symmetries in physics to conservation laws and who reshaped modern abstract algebra."
+  },
+  {
+   "q": [
+    "andrew wiles",
+    "who proved fermat's last theorem",
+    "andrew wiles biography"
+   ],
+   "a": "Andrew Wiles is the British mathematician who proved Fermat's Last Theorem in 1994 after more than a decade of largely private work."
+  },
+  {
+   "q": [
+    "blaise pascal",
+    "who was blaise pascal",
+    "pascal biography"
+   ],
+   "a": "Blaise Pascal (1623-1662) was the French mathematician, physicist and philosopher who built the first working mechanical calculator and helped found the theory of probability."
+  },
+  {
+   "q": [
+    "rene descartes",
+    "who was rene descartes",
+    "i think therefore i am"
+   ],
+   "a": "Rene Descartes (1596-1650) was the French philosopher and mathematician who set out to doubt everything doubtful and founded his method on the maxim 'I think, therefore I am'."
+  },
+  {
+   "q": [
+    "john locke",
+    "who was john locke",
+    "locke philosophy"
+   ],
+   "a": "John Locke (1632-1704) was the English philosopher who argued that knowledge comes from experience and that legitimate government rests on the consent of the governed."
+  },
+  {
+   "q": [
+    "simone de beauvoir",
+    "who was simone de beauvoir",
+    "who wrote the second sex"
+   ],
+   "a": "Simone de Beauvoir (1908-1986) was the French philosopher and writer whose book 'The Second Sex' was a founding work of modern feminist thought."
+  },
+  {
+   "q": [
+    "charles babbage",
+    "who was charles babbage",
+    "who designed the analytical engine"
+   ],
+   "a": "Charles Babbage (1791-1871) was the English mathematician who designed the Difference Engine and the Analytical Engine, a mechanical general-purpose computer."
+  },
+  {
+   "q": [
+    "grace hopper",
+    "who was grace hopper",
+    "who invented the compiler",
+    "hopper biography"
+   ],
+   "a": "Grace Hopper (1906-1992) was the American computer scientist and US Navy rear admiral who built the first compiler and helped create the COBOL language."
+  },
+  {
+   "q": [
+    "hypatia",
+    "who was hypatia",
+    "hypatia of alexandria"
+   ],
+   "a": "Hypatia of Alexandria (c. 350-415) was an ancient Greek philosopher, mathematician and astronomer who taught Neoplatonism in Alexandria."
+  },
+  {
+   "q": [
+    "who wrote the divine comedy",
+    "who was dante",
+    "dante alighieri biography"
+   ],
+   "a": "Dante Alighieri (1265-1321) was the Italian poet who wrote the 'Divine Comedy', a journey in three parts through Hell, Purgatory and Paradise."
+  },
+  {
+   "q": [
+    "who wrote the canterbury tales",
+    "who was geoffrey chaucer",
+    "chaucer biography"
+   ],
+   "a": "Geoffrey Chaucer (c. 1343-1400) was the English poet who wrote 'The Canterbury Tales', a collection of stories told by pilgrims on their way to Becket's shrine."
+  },
+  {
+   "q": [
+    "history of computing",
+    "brief history of computers",
+    "timeline of computing",
+    "when were computers invented"
+   ],
+   "a": "Computing history runs from the abacus and mechanical calculators through the 1940s electronic machines such as ENIAC, to personal computers and the networked world of today."
+  },
+  {
+   "q": [
+    "abacus",
+    "what is an abacus",
+    "oldest calculating tool"
+   ],
+   "a": "An abacus is a counting frame with sliding beads on rods, used for arithmetic since ancient times and still a common classroom aid in parts of Asia."
+  },
+  {
+   "q": [
+    "eniac",
+    "what was eniac",
+    "first electronic computer",
+    "eniac facts"
+   ],
+   "a": "ENIAC, completed in 1945 at the University of Pennsylvania, was one of the first general-purpose electronic digital computers, using about 18,000 vacuum tubes."
+  },
+  {
+   "q": [
+    "tim berners-lee",
+    "who invented the world wide web",
+    "who created the www",
+    "berners-lee biography"
+   ],
+   "a": "Tim Berners-Lee (born 1955) is the English computer scientist who invented the World Wide Web in 1989 while working at CERN, proposing HTML, HTTP and URLs."
+  },
+  {
+   "q": [
+    "first website",
+    "what was the first website",
+    "when was the first website created"
+   ],
+   "a": "The first website, info.cern.ch, was created by Tim Berners-Lee at CERN and went live in 1991 to explain what the World Wide Web was."
+  },
+  {
+   "q": [
+    "arpanet",
+    "what was arpanet",
+    "first internet message",
+    "history of arpanet"
+   ],
+   "a": "ARPANET, funded by the US Department of Defense, was the first packet-switching network; in 1969 four university computers were linked and the first message typed was the start of a login command, which crashed the system after two letters."
+  },
+  {
+   "q": [
+    "html",
+    "what is html",
+    "what does html stand for"
+   ],
+   "a": "HTML (HyperText Markup Language) is the standard markup language used to structure the content of pages on the World Wide Web."
+  },
+  {
+   "q": [
+    "url",
+    "what is a url",
+    "what does url stand for",
+    "what is a web address"
+   ],
+   "a": "A URL (Uniform Resource Locator) is the address of a resource on the web, such as https://example.com/page, naming a protocol, host and path."
+  },
+  {
+   "q": [
+    "http status codes",
+    "what does 404 mean",
+    "http error codes",
+    "what is a 500 error"
+   ],
+   "a": "HTTP status codes are grouped by their first digit: 2xx means success, 3xx a redirect, 4xx a client error such as 404 not found, and 5xx a server error."
+  },
+  {
+   "q": [
+    "https",
+    "what is https",
+    "difference between http and https",
+    "what is tls"
+   ],
+   "a": "HTTPS is HTTP encrypted with TLS, which protects data in transit between browser and server from eavesdropping and tampering."
+  },
+  {
+   "q": [
+    "cookies",
+    "what are cookies on the web",
+    "what is a browser cookie",
+    "how do cookies work"
+   ],
+   "a": "A cookie is a small text file a website stores in the browser so it can remember the visitor's session or preferences across pages."
+  },
+  {
+   "q": [
+    "html css and javascript",
+    "difference between html css and javascript",
+    "what do html css javascript do"
+   ],
+   "a": "HTML gives a page its structure, CSS controls its appearance and layout, and JavaScript adds interactive behaviour to both."
+  },
+  {
+   "q": [
+    "python history",
+    "who created python",
+    "when was python created",
+    "why is python called python"
+   ],
+   "a": "Python was created by Guido van Rossum and first released in 1991; its name comes from the BBC comedy series 'Monty Python's Flying Circus'."
+  },
+  {
+   "q": [
+    "what is python used for",
+    "why is python popular",
+    "what can python do",
+    "python applications"
+   ],
+   "a": "Python is widely used for data analysis, machine learning, scientific computing, automation, testing and web back ends, because its syntax is clear and its ecosystem is large."
+  },
+  {
+   "q": [
+    "java programming language",
+    "who created java",
+    "what is java used for",
+    "james gosling"
+   ],
+   "a": "Java was created at Sun Microsystems by James Gosling and released in 1995; it compiles to bytecode that runs on the Java virtual machine on any platform."
+  },
+  {
+   "q": [
+    "c programming language",
+    "who created the c language",
+    "what is c used for",
+    "dennis ritchie"
+   ],
+   "a": "The C language was developed at Bell Labs by Dennis Ritchie in the early 1970s and has shaped C++, Java, and much of modern systems programming."
+  },
+  {
+   "q": [
+    "linux",
+    "what is linux",
+    "who created linux",
+    "linux operating system"
+   ],
+   "a": "Linux is a free open-source operating system kernel written by Linus Torvalds, first released in 1991 and now the basis of Android, many servers and most supercomputers."
+  },
+  {
+   "q": [
+    "unix",
+    "what is unix",
+    "history of unix",
+    "unix philosophy"
+   ],
+   "a": "Unix is a family of multi-user operating systems originating at Bell Labs in 1969, celebrated for its philosophy of small tools that each do one job well."
+  },
+  {
+   "q": [
+    "git",
+    "what is git",
+    "what is git used for",
+    "git version control"
+   ],
+   "a": "Git is a distributed version control system that records changes as snapshots, making branching, merging and reverting easy; it was created by Linus Torvalds in 2005."
+  },
+  {
+   "q": [
+    "github",
+    "what is github",
+    "what is github used for",
+    "github vs git"
+   ],
+   "a": "GitHub is a web platform for hosting Git repositories and reviewing code, while Git itself is the underlying version control program."
+  },
+  {
+   "q": [
+    "open source",
+    "what is open source software",
+    "what does open source mean",
+    "free software definition"
+   ],
+   "a": "Open source software is released under a licence that lets anyone read, modify and redistribute the source code, though some licences add conditions such as attribution."
+  },
+  {
+   "q": [
+    "ssd vs hdd",
+    "difference between ssd and hard drive",
+    "what is a solid state drive",
+    "hard disk versus solid state"
+   ],
+   "a": "A solid-state drive stores data in flash memory with no moving parts, so it is much faster and more shock-resistant than a spinning hard disk drive."
+  },
+  {
+   "q": [
+    "image file formats",
+    "difference between jpeg png and gif",
+    "what is a png file",
+    "when to use jpeg"
+   ],
+   "a": "JPEG is lossy and best for photographs, PNG is lossless and best for graphics and text, and GIF is a compact format widely used for simple animations."
+  },
+  {
+   "q": [
+    "pdf",
+    "what is a pdf",
+    "what does pdf stand for",
+    "portable document format"
+   ],
+   "a": "PDF (Portable Document Format) is a file format for fixed-layout documents that looks the same on any device, created by Adobe and standardised as an open format."
+  },
+  {
+   "q": [
+    "ascii",
+    "what is ascii",
+    "what does ascii stand for",
+    "ascii codes"
+   ],
+   "a": "ASCII is a seven-bit character code that assigns values 0 to 127 to letters, digits, punctuation and control characters."
+  },
+  {
+   "q": [
+    "unicode",
+    "what is unicode",
+    "what does unicode stand for",
+    "why was unicode created"
+   ],
+   "a": "Unicode is the universal character encoding that assigns one code point to every script, symbol and emoji, so text can be stored consistently across languages."
+  },
+  {
+   "q": [
+    "utf-8",
+    "what is utf-8",
+    "why is utf-8 used",
+    "utf-8 encoding"
+   ],
+   "a": "UTF-8 is the most common Unicode encoding on the internet; it uses one byte for ASCII characters and extra bytes for other scripts."
+  },
+  {
+   "q": [
+    "acronyms",
+    "what does api stand for",
+    "what does gui mean",
+    "common computing acronyms",
+    "what does sdk mean"
+   ],
+   "a": "Common computing abbreviations include API (application programming interface), GUI (graphical user interface), SDK (software development kit), IDE (integrated development environment), USB (Universal Serial Bus) and VPN (virtual private network)."
+  },
+  {
+   "q": [
+    "gpu",
+    "what is a gpu",
+    "what does gpu stand for"
+   ],
+   "a": "A GPU (graphics processing unit) runs many computations in parallel, which makes it ideal for rendering images and training machine-learning models."
+  },
+  {
+   "q": [
+    "fibre optic",
+    "what is fibre optic cable",
+    "how does fibre optic data travel",
+    "fiber optic internet"
+   ],
+   "a": "Fibre-optic cables carry data as pulses of light inside glass fibres, allowing very high bandwidth over long distances with low loss."
+  },
+  {
+   "q": [
+    "firewall",
+    "what is a firewall",
+    "what does a firewall do",
+    "firewall in networks"
+   ],
+   "a": "A firewall filters traffic between networks according to rules, blocking unauthorised access while allowing legitimate requests through."
+  },
+  {
+   "q": [
+    "phishing",
+    "what is phishing",
+    "how to spot phishing",
+    "phishing email"
+   ],
+   "a": "Phishing is a scam in which fake messages impersonate a trusted service to trick people into handing over passwords or card details."
+  },
+  {
+   "q": [
+    "two factor authentication",
+    "what is two factor authentication",
+    "what is 2fa",
+    "why use two factor authentication"
+   ],
+   "a": "Two-factor authentication adds a second proof of identity, such as a code from a phone app, on top of a password, so a stolen password alone is not enough."
+  },
+  {
+   "q": [
+    "machine code",
+    "difference between source code and machine code",
+    "what is machine code",
+    "what is source code"
+   ],
+   "a": "Source code is the human-readable text a programmer writes, while machine code is the binary instruction set the processor actually executes."
+  },
+  {
+   "q": [
+    "eliza chatbot",
+    "what was eliza",
+    "first chatbot",
+    "history of chatbots"
+   ],
+   "a": "ELIZA, written by Joseph Weizenbaum in the mid-1960s, was the first widely known chatbot and set the template for later conversational programs."
+  },
+  {
+   "q": [
+    "natural language processing",
+    "what is natural language processing",
+    "what is nlp",
+    "nlp meaning"
+   ],
+   "a": "Natural language processing is the branch of artificial intelligence concerned with enabling computers to understand, interpret and generate human language."
+  },
+  {
+   "q": [
+    "history of artificial intelligence",
+    "when did ai research begin",
+    "dartmouth conference",
+    "ai history"
+   ],
+   "a": "Artificial intelligence as a field dates to the 1950s, and the 1956 Dartmouth workshop is usually credited with coining the term."
+  },
+  {
+   "q": [
+    "deep learning",
+    "what is deep learning",
+    "difference between ai and deep learning",
+    "deep learning meaning"
+   ],
+   "a": "Deep learning is machine learning that uses networks with many layers, which became practical after large datasets and fast graphics processors made training affordable."
+  },
+  {
+   "q": [
+    "blockchain",
+    "what is a blockchain",
+    "how does blockchain work",
+    "blockchain definition"
+   ],
+   "a": "A blockchain is a shared ledger in which records are chained together with cryptographic hashes, so earlier entries are hard to alter without detection."
+  },
+  {
+   "q": [
+    "bitcoin",
+    "what is bitcoin",
+    "what is cryptocurrency",
+    "who created bitcoin"
+   ],
+   "a": "Bitcoin, launched in 2009 under the pseudonym Satoshi Nakamoto, was the first decentralised cryptocurrency, recording payments on a public blockchain."
+  },
+  {
+   "q": [
+    "motherboard",
+    "what is a motherboard",
+    "what does the motherboard do",
+    "motherboard parts"
+   ],
+   "a": "A motherboard is the main circuit board of a computer, holding the processor, memory slots and expansion slots and linking them together."
+  },
+  {
+   "q": [
+    "pixel",
+    "what is a pixel",
+    "what does pixel stand for",
+    "how many pixels in a megapixel"
+   ],
+   "a": "A pixel is the smallest addressable element of a digital image; a megapixel is one million pixels, and screen resolution is usually given as width by height in pixels."
+  },
+  {
+   "q": [
+    "screen resolution",
+    "what does 1080p mean",
+    "what is 4k resolution",
+    "what does 720p mean"
+   ],
+   "a": "Resolution counts pixels across and down a display; 1080p is 1920 by 1080 and 4K is 3840 by 2160, with more pixels giving a sharper image."
+  },
+  {
+   "q": [
+    "backup",
+    "what is a backup",
+    "why should i back up my files",
+    "backup meaning"
+   ],
+   "a": "A backup is a separate copy of data kept so it can be restored after loss, and keeping at least one copy off-site protects against hardware failure and theft."
+  },
+  {
+   "q": [
+    "download and upload",
+    "difference between download and upload",
+    "what does upload mean",
+    "what does download mean"
+   ],
+   "a": "Downloading transfers data from a remote source to your device, while uploading sends data from your device to a remote destination."
+  },
+  {
+   "q": [
+    "what is a browser",
+    "what does a web browser do",
+    "who made internet explorer",
+    "browser history"
+   ],
+   "a": "A web browser is software that fetches pages from the internet and renders them, turning HTML, CSS and scripts into what you see on screen."
+  },
+  {
+   "q": [
+    "search engine",
+    "how does a search engine work",
+    "what is google search",
+    "what is a search engine"
+   ],
+   "a": "A search engine builds an index of web pages and ranks them against your query using signals such as keyword relevance, freshness and page authority."
+  },
+  {
+   "q": [
+    "email",
+    "what is email",
+    "what is smtp",
+    "what is an email client"
+   ],
+   "a": "Email is electronic mail sent over the internet, typically composed in a mail client and delivered through SMTP servers and stored on a mail server."
+  },
+  {
+   "q": [
+    "what is a spam email",
+    "what is phishing vs spam",
+    "how to block spam"
+   ],
+   "a": "Spam is unsolicited bulk email sent for advertising or fraud; it is filtered by servers that score messages on sender reputation, content and bulk-sending behaviour."
+  },
+  {
+   "q": [
+    "quadratic formula",
+    "how do i solve a quadratic equation",
+    "what is the quadratic formula",
+    "solve for x in a quadratic"
+   ],
+   "a": "The quadratic formula solves ax squared + bx + c = 0 and gives x = (-b plus or minus the square root of b squared minus 4ac) divided by 2a."
+  },
+  {
+   "q": [
+    "eulers identity",
+    "what is eulers identity",
+    "e plus i pi plus one equals zero"
+   ],
+   "a": "Euler's identity, e raised to the power i pi plus 1 equals 0, links five fundamental constants: e, i, pi, 1 and 0."
+  },
+  {
+   "q": [
+    "eulers number",
+    "what is e in mathematics",
+    "what is euler's number",
+    "value of e"
+   ],
+   "a": "Euler's number e, about 2.71828, is the base of natural logarithms and the limit of (1 + 1/n) raised to the power n."
+  },
+  {
+   "q": [
+    "golden ratio",
+    "what is the golden ratio",
+    "what is phi",
+    "golden ratio value"
+   ],
+   "a": "The golden ratio, about 1.618, is the positive solution of x squared minus x minus 1 equals 0, and it recurs in art, architecture and nature."
+  },
+  {
+   "q": [
+    "fermats last theorem",
+    "what is fermats last theorem",
+    "fermats last theorem statement"
+   ],
+   "a": "Fermat's Last Theorem states that no three positive whole numbers satisfy a to the n plus b to the n equals c to the n for any whole number n greater than 2, and it was proved by Andrew Wiles in 1994."
+  },
+  {
+   "q": [
+    "goldbachs conjecture",
+    "what is goldbachs conjecture",
+    "is goldbach proved"
+   ],
+   "a": "Goldbach's conjecture states that every even integer greater than 2 is the sum of two primes; it is unproved but has been verified by computer for very large ranges."
+  },
+  {
+   "q": [
+    "sum of interior angles",
+    "angles in a triangle add up to",
+    "sum of interior angles of a polygon",
+    "angles in a quadrilateral"
+   ],
+   "a": "The interior angles of a triangle add up to 180 degrees, and for an n-sided polygon the total is (n minus 2) times 180 degrees."
+  },
+  {
+   "q": [
+    "law of cosines",
+    "what is the law of cosines",
+    "generalised pythagorean theorem"
+   ],
+   "a": "The law of cosines, c squared equals a squared plus b squared minus 2ab cos C, generalises Pythagoras' theorem to any triangle."
+  },
+  {
+   "q": [
+    "law of sines",
+    "what is the law of sines",
+    "sine rule",
+    "law of sines formula"
+   ],
+   "a": "The law of sines says that in any triangle, a over sin A equals b over sin B equals c over sin C."
+  },
+  {
+   "q": [
+    "area of a triangle",
+    "how do i find the area of a triangle",
+    "triangle area formula"
+   ],
+   "a": "The area of a triangle is half the base times the perpendicular height."
+  },
+  {
+   "q": [
+    "volume of a cylinder",
+    "cylinder volume formula",
+    "surface area of a sphere",
+    "sphere volume formula"
+   ],
+   "a": "The volume of a cylinder is pi times r squared times h, the volume of a sphere is four thirds pi r cubed, and its surface area is 4 pi r squared."
+  },
+  {
+   "q": [
+    "circumference of a circle",
+    "how do i find the circumference of a circle",
+    "circle circumference formula"
+   ],
+   "a": "The circumference of a circle is pi times the diameter, or 2 pi times the radius."
+  },
+  {
+   "q": [
+    "types of triangle",
+    "what kinds of triangles are there",
+    "scalene isosceles equilateral",
+    "right triangle definition"
+   ],
+   "a": "Triangles are classified by sides as equilateral, isosceles or scalene, and by angles as acute, right or obtuse."
+  },
+  {
+   "q": [
+    "mean median mode",
+    "difference between mean median and mode",
+    "what is the median",
+    "what is the mode"
+   ],
+   "a": "The mean is the arithmetic average, the median is the middle value when sorted, and the mode is the most frequent value."
+  },
+  {
+   "q": [
+    "range in statistics",
+    "what is range in maths",
+    "what is variance",
+    "what is standard deviation"
+   ],
+   "a": "The range is the difference between the largest and smallest values in a set, while standard deviation measures how spread out the values are around the mean."
+  },
+  {
+   "q": [
+    "factorial",
+    "what is a factorial",
+    "what does 5 factorial mean",
+    "factorial notation"
+   ],
+   "a": "A factorial is the product of all whole numbers from 1 up to n, written n!; so 4 factorial is 24 and 0 factorial is 1."
+  },
+  {
+   "q": [
+    "permutation vs combination",
+    "difference between permutations and combinations",
+    "what is a combination",
+    "what is a permutation"
+   ],
+   "a": "A permutation counts ordered arrangements, so 6 for 3 items, while a combination counts unordered selections, so 4 for the same 3 items."
+  },
+  {
+   "q": [
+    "arithmetic sequence",
+    "what is an arithmetic sequence",
+    "geometric sequence",
+    "what is a sequence in maths"
+   ],
+   "a": "An arithmetic sequence has a constant difference between terms, such as 2, 4, 6, 8, while a geometric sequence has a constant ratio, such as 2, 4, 8, 16."
+  },
+  {
+   "q": [
+    "series in maths",
+    "difference between a sequence and a series",
+    "what is a series in maths"
+   ],
+   "a": "A sequence is an ordered list of terms, while a series is the sum of those terms, so 1 plus 2 plus 3 plus 4 and so on."
+  },
+  {
+   "q": [
+    "divisibility rules",
+    "how to tell if a number is divisible by 3",
+    "divisible by 9 rule",
+    "divisible by 11 rule"
+   ],
+   "a": "A number is divisible by 3 if its digit sum is, by 9 if its digit sum is a multiple of 9, by 4 if its last two digits are, and by 11 if the alternating digit sums match."
+  },
+  {
+   "q": [
+    "absolute value",
+    "what is absolute value",
+    "what does the modulus mean in maths"
+   ],
+   "a": "The absolute value of a number is its distance from zero, so the absolute value of minus 7 is 7, written as 7 or with vertical bars."
+  },
+  {
+   "q": [
+    "order of operations",
+    "pemdas",
+    "bidmas",
+    "what order do you do maths in"
+   ],
+   "a": "Operations are carried out in the order brackets, indices, functions, division and multiplication, then addition and subtraction; within a tier work left to right."
+  },
+  {
+   "q": [
+    "laws of exponents",
+    "exponent rules",
+    "what is a negative exponent",
+    "how to divide powers"
+   ],
+   "a": "Multiplying powers of the same base adds the exponents, dividing subtracts them, and a zero exponent gives 1, while negative exponents mean reciprocals."
+  },
+  {
+   "q": [
+    "square root",
+    "what is a square root",
+    "what is a cube root",
+    "principal square root"
+   ],
+   "a": "A square root is the value that squares to the original number, so the square root of 49 is 7; a cube root is the value that cubes to it, and the cube root of 27 is 3."
+  },
+  {
+   "q": [
+    "negative numbers",
+    "what are negative numbers",
+    "can negatives have square roots",
+    "rules for adding negatives"
+   ],
+   "a": "Negative numbers lie below zero on the number line and represent opposite direction or amount; adding a negative subtracts, and a negative number has no real square root."
+  },
+  {
+   "q": [
+    "cartesian plane",
+    "what is the cartesian plane",
+    "what are the x and y axis",
+    "what are coordinates"
+   ],
+   "a": "The Cartesian plane uses two perpendicular axes, x and y, so each point is written as an ordered pair such as (3, 5) and the origin is (0, 0)."
+  },
+  {
+   "q": [
+    "slope formula",
+    "what is the slope of a line",
+    "how do i find the gradient",
+    "slope of a line equation"
+   ],
+   "a": "The slope of a line is the change in y divided by the change in x, and for a line through two points it is (y2 minus y1) divided by (x2 minus x1)."
+  },
+  {
+   "q": [
+    "distance formula",
+    "distance between two points formula",
+    "how do i find distance between points"
+   ],
+   "a": "The distance between two points is the square root of the sum of the squared differences in x and y, which is always a positive number."
+  },
+  {
+   "q": [
+    "simultaneous equations",
+    "what are simultaneous equations",
+    "how do i solve simultaneous equations",
+    "two equations two unknowns"
+   ],
+   "a": "Simultaneous equations are two or more equations in the same unknowns that must all hold true at the same time, usually solved by substitution or elimination."
+  },
+  {
+   "q": [
+    "linear function",
+    "what is a linear function",
+    "what is a straight line graph",
+    "what is the y intercept"
+   ],
+   "a": "A linear function has the form y equals mx plus b, where m is the gradient and b the value where the line crosses the y axis."
+  },
+  {
+   "q": [
+    "prime factorization",
+    "how do i find the prime factors",
+    "what is prime factorisation",
+    "factor tree"
+   ],
+   "a": "Prime factorisation breaks a number into primes multiplied together, so 60 becomes 2 x 2 x 3 x 5."
+  },
+  {
+   "q": [
+    "coprime numbers",
+    "what are coprime numbers",
+    "relatively prime definition",
+    "gcd of 8 and 12"
+   ],
+   "a": "Two numbers are coprime, or relatively prime, when their only common factor is 1; for example 8 and 12 share a factor of 4 and are not coprime, while 8 and 15 are."
+  },
+  {
+   "q": [
+    "sigma notation",
+    "what is sigma notation",
+    "what does the sigma symbol mean in maths",
+    "sum notation"
+   ],
+   "a": "Sigma notation uses the capital Greek letter sigma to write a sum compactly, for example the sum of the first n natural numbers is written with sigma from k equals 1 to n."
+  },
+  {
+   "q": [
+    "modular arithmetic",
+    "what is modular arithmetic",
+    "what does mod mean",
+    "clock arithmetic"
+   ],
+   "a": "Modular arithmetic does calculations with remainders; the clock uses it, since 13 o'clock modulo 12 is 1 o'clock."
+  },
+  {
+   "q": [
+    "pigeonhole principle",
+    "what is the pigeonhole principle",
+    "pigeonhole principle example"
+   ],
+   "a": "The pigeonhole principle says that if more items are placed than boxes, at least one box must hold two or more items."
+  },
+  {
+   "q": [
+    "proof in mathematics",
+    "what is a mathematical proof",
+    "how do you prove something",
+    "types of proof"
+   ],
+   "a": "A mathematical proof is a rigorous argument that a statement follows from accepted definitions and previously proven results, often by contradiction or induction."
+  },
+  {
+   "q": [
+    "axiom",
+    "what is an axiom",
+    "difference between an axiom and a theorem",
+    "what is a postulate"
+   ],
+   "a": "An axiom is a statement taken as true without proof within a mathematical system, while a theorem is a statement that has been proven from axioms."
+  },
+  {
+   "q": [
+    "venn diagram",
+    "what is a venn diagram",
+    "what are set operations",
+    "how to draw a venn diagram"
+   ],
+   "a": "A Venn diagram uses overlapping circles to show how sets relate, with the overlap representing the items common to both sets."
+  },
+  {
+   "q": [
+    "expected value",
+    "what is expected value",
+    "how do you calculate expectation",
+    "expected value meaning"
+   ],
+   "a": "Expected value is the probability-weighted average of all possible outcomes, used to judge the long-run result of a random choice."
+  },
+  {
+   "q": [
+    "conditional probability",
+    "what is conditional probability",
+    "bayes theorem",
+    "probability of a and b"
+   ],
+   "a": "Conditional probability is the probability of one event given that another has occurred, written P(A given B), and Bayes' theorem updates beliefs as new evidence arrives."
+  },
+  {
+   "q": [
+    "odd and even numbers",
+    "what are odd and even numbers",
+    "is zero even",
+    "how to tell if a number is odd"
+   ],
+   "a": "Odd numbers are whole numbers that leave a remainder of 1 when divided by 2, and even numbers divide exactly by 2. Zero is even."
+  },
+  {
+   "q": [
+    "number line",
+    "what is a number line",
+    "what are integers on a number line",
+    "positive negative zero"
+   ],
+   "a": "A number line is a straight, ordered line on which every real number has a point, with negatives to the left of zero and positives to the right."
+  },
+  {
+   "q": [
+    "square and rectangle properties",
+    "properties of a square",
+    "what makes a rectangle a rectangle",
+    "opposite sides of a rectangle"
+   ],
+   "a": "A rectangle has four right angles with opposite sides equal and parallel; a square is a special rectangle whose four sides are all equal as well."
+  },
+  {
+   "q": [
+    "triangle inequality",
+    "what is the triangle inequality",
+    "can 2 3 9 make a triangle"
+   ],
+   "a": "The triangle inequality states that the sum of any two sides of a triangle must exceed the third, so 2, 3 and 9 cannot form a triangle."
+  },
+  {
+   "q": [
+    "circles and angles",
+    "angle at the centre theorem",
+    "inscribed angle theorem",
+    "angles in a semicircle"
+   ],
+   "a": "In a circle, the angle at the centre is twice the angle at the circumference standing on the same arc, and any angle in a semicircle is a right angle."
+  },
+  {
+   "q": [
+    "percent change",
+    "how do i calculate percent change",
+    "percentage increase formula",
+    "percent decrease formula"
+   ],
+   "a": "Percent change is the difference between the new and old value divided by the old value, multiplied by 100."
+  },
+  {
+   "q": [
+    "unit circle",
+    "what is the unit circle",
+    "trigonometry basics",
+    "what is a radian"
+   ],
+   "a": "The unit circle has radius 1 and links the trigonometric functions to angles; a radian is the angle subtended when an arc of length one is wrapped around the circle."
+  },
+  {
+   "q": [
+    "trigonometric ratios",
+    "what are sine cosine and tangent",
+    "sohcahtoa",
+    "what is a sine rule in right triangles"
+   ],
+   "a": "In a right-angled triangle, sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent."
+  },
+  {
+   "q": [
+    "infinity symbol",
+    "what does the infinity symbol mean",
+    "who invented the infinity symbol",
+    "origin of infinity symbol"
+   ],
+   "a": "The sideways figure eight was adopted as the symbol for infinity in the 17th century, in a disputed line of credit between the English mathematician John Wallis and the Dutch one Jakob de Graaff."
+  },
+  {
+   "q": [
+    "imaginary numbers",
+    "what are imaginary numbers",
+    "what is i in maths",
+    "complex numbers meaning"
+   ],
+   "a": "Imaginary numbers are multiples of the imaginary unit i, where i squared equals minus 1; combined with real numbers they form the complex numbers."
+  },
+  {
+   "q": [
+    "natural numbers",
+    "what are natural numbers",
+    "do natural numbers start at zero",
+    "what are whole numbers"
+   ],
+   "a": "Natural numbers are the counting numbers; some definitions start at 1 and others at 0, while whole numbers add the negative integers to the natural numbers."
+  },
+  {
+   "q": [
+    "number bases",
+    "how do i convert to binary",
+    "what is base 16",
+    "convert decimal to hexadecimal"
+   ],
+   "a": "Any number can be written in another base by repeatedly dividing by the new base and reading the remainders in reverse; base 16 is hexadecimal and uses the digits 0 to 9 and A to F."
+  },
+  {
+   "q": [
+    "what is a divisor",
+    "what does divisible mean",
+    "multiple vs factor"
+   ],
+   "a": "A factor divides a number exactly, so 3 is a factor of 12 and 12 is a multiple of 3; the factors of 12 are 1, 2, 3, 4, 6 and 12."
+  },
+  {
+   "q": [
+    "mathematical induction",
+    "what is mathematical induction",
+    "how does induction work",
+    "proof by induction"
+   ],
+   "a": "Proof by induction shows a statement holds for one case, then shows that if it holds for n then it holds for n plus 1, which proves it for all whole numbers."
+  },
+  {
+   "q": [
+    "set theory",
+    "what is set theory",
+    "what is a set in maths",
+    "empty set"
+   ],
+   "a": "Set theory studies collections of distinct objects, called elements; the empty set, written with braces, contains no elements at all."
+  },
+  {
+   "q": [
+    "matrix",
+    "what is a matrix",
+    "what is matrix multiplication",
+    "what is a vector in maths"
+   ],
+   "a": "A matrix is a rectangular array of numbers used to represent and transform data, while a vector is an ordered list of numbers or a quantity with direction and magnitude."
+  },
+  {
+   "q": [
+    "how many cents in a dollar",
+    "how many cents make a dollar",
+    "is a dollar 100 cents",
+    "us currency denominations"
+   ],
+   "a": "One US dollar equals 100 cents, and the coins in common use are the penny (1c), nickel (5c), dime (10c), quarter (25c), half dollar (50c) and dollar coin."
+  },
+  {
+   "q": [
+    "what is money",
+    "what is currency",
+    "definition of money"
+   ],
+   "a": "Money is anything widely accepted as payment for goods and services; currency is the physical form of money, such as banknotes and coins issued by a government."
+  },
+  {
+   "q": [
+    "how many countries use the euro",
+    "eurozone countries",
+    "which countries use the euro"
+   ],
+   "a": "Twenty European Union member states use the euro as their official currency, including Germany, France, Italy, Spain, the Netherlands, Greece and Portugal."
+  },
+  {
+   "q": [
+    "what is interest",
+    "what is compound interest",
+    "how do banks make money"
+   ],
+   "a": "Interest is the cost of borrowing money, usually quoted as a percentage per year; with compound interest, interest is added to the balance and itself earns interest."
+  },
+  {
+   "q": [
+    "what is inflation",
+    "definition of inflation",
+    "what causes inflation"
+   ],
+   "a": "Inflation is a general rise in prices over time, which means money buys less than it used to; it is commonly caused when demand outstrips supply or money supply grows too fast."
+  },
+  {
+   "q": [
+    "what is a stock",
+    "what is a share",
+    "what is the stock market",
+    "how does owning shares work"
+   ],
+   "a": "A stock is a share of ownership in a company; owning one means holding a small part of it and a claim on part of its profits, while stocks trade on markets such as the New York Stock Exchange."
+  },
+  {
+   "q": [
+    "what is a bond",
+    "government bonds",
+    "what are bonds in finance"
+   ],
+   "a": "A bond is a loan to a government or company: the issuer promises to repay the principal and pay interest at set dates, so bonds are generally less risky than shares."
+  },
+  {
+   "q": [
+    "market economy",
+    "what is a market economy",
+    "what is supply and demand",
+    "how do prices work in a market"
+   ],
+   "a": "In a market economy, prices are set by supply and demand: when a good is scarce and wanted, its price rises, and that encourages producers to make more."
+  },
+  {
+   "q": [
+    "what is a recession",
+    "definition of recession",
+    "what is a depression in economics",
+    "economic downturn"
+   ],
+   "a": "A recession is a significant, widespread fall in economic activity, commonly marked by shrinking output, rising unemployment and falling spending; a depression is a deeper and longer downturn."
+  },
+  {
+   "q": [
+    "what is a budget",
+    "how do i make a budget",
+    "what is a personal budget"
+   ],
+   "a": "A budget is a plan for how income will be spent and saved, usually by listing expected income, dividing it into needs, wants and savings, and tracking actual spending against it."
+  },
+  {
+   "q": [
+    "what is a tax",
+    "how do taxes work",
+    "what is sales tax",
+    "what is income tax"
+   ],
+   "a": "A tax is a compulsory payment to a government, usually a percentage of income, sales or property, used to fund public services such as roads, schools and defence."
+  },
+  {
+   "q": [
+    "what is a loan",
+    "how do loans work",
+    "what is interest on a loan"
+   ],
+   "a": "A loan is money borrowed to be repaid, usually with interest charged over time; the borrower makes regular payments covering both the amount borrowed and the cost of borrowing."
+  },
+  {
+   "q": [
+    "how many feet in a mile",
+    "how long is a mile in feet",
+    "mile in kilometres",
+    "how many yards in a mile"
+   ],
+   "a": "One mile is 5,280 feet, which is 1,760 yards or about 1.609 kilometres."
+  },
+  {
+   "q": [
+    "how many ounces in a pound",
+    "how many pounds in a stone",
+    "how many ounces in a kilo",
+    "weight conversion table"
+   ],
+   "a": "One pound equals 16 ounces, one stone is 14 pounds, and one kilogram is about 2.2 pounds."
+  },
+  {
+   "q": [
+    "how many pints in a gallon",
+    "how many cups in a pint",
+    "how many litres in a gallon",
+    "how many tablespoons in a cup"
+   ],
+   "a": "One US gallon is 8 pints or 16 cups, and one US cup is 16 tablespoons; a US gallon is about 3.8 litres, while an imperial gallon is about 4.5 litres."
+  },
+  {
+   "q": [
+    "how many teaspoons in a tablespoon",
+    "tablespoon measurement",
+    "how many cups in a pint of milk",
+    "how many teaspoons in a cup"
+   ],
+   "a": "One tablespoon is 3 teaspoons, one cup is 16 tablespoons or 48 teaspoons, and a US pint is 2 cups."
+  },
+  {
+   "q": [
+    "metric system",
+    "what is the metric system",
+    "difference between metric and imperial",
+    "what is the si unit system"
+   ],
+   "a": "The metric system measures length in metres, mass in kilograms, volume in litres and temperature in Celsius; the imperial system uses feet, pounds and pints."
+  },
+  {
+   "q": [
+    "si units",
+    "what are si units",
+    "what is the base unit of length",
+    "what are the seven si base units"
+   ],
+   "a": "The SI system has seven base units: metre, kilogram, second, ampere, kelvin, mole and candela, from which all other units are derived."
+  },
+  {
+   "q": [
+    "what is a knot",
+    "how fast is one knot",
+    "speed of a ship in knots",
+    "knot unit of speed"
+   ],
+   "a": "A knot is a speed of one nautical mile per hour, about 1.85 kilometres per hour or 1.15 miles per hour, still used for ships and aircraft."
+  },
+  {
+   "q": [
+    "how many hours in a day",
+    "how many minutes in an hour",
+    "how many seconds in a minute",
+    "seconds in a day"
+   ],
+   "a": "There are 24 hours in a day, 60 minutes in an hour and 60 seconds in a minute, so a day contains 86,400 seconds."
+  },
+  {
+   "q": [
+    "how many days in a year",
+    "how many weeks in a year",
+    "how many months in a year",
+    "days in a leap year"
+   ],
+   "a": "A common year has 365 days and a leap year 366, and a year is usually 52 weeks plus one day, or two in a leap year."
+  },
+  {
+   "q": [
+    "what is a leap year",
+    "why do we have leap years",
+    "when is the next leap year"
+   ],
+   "a": "A leap year adds a day to February every four years to keep the calendar in step with Earth's orbit around the Sun; a year is a leap year if divisible by 4, except centuries unless divisible by 400."
+  },
+  {
+   "q": [
+    "utc",
+    "what is utc",
+    "coordinated universal time",
+    "what is the utc offset"
+   ],
+   "a": "Coordinated Universal Time is the world time standard from which all other time zones are measured, with each zone offset by a whole number of hours."
+  },
+  {
+   "q": [
+    "gmt",
+    "difference between gmt and utc",
+    "what is greenwich mean time",
+    "why do we have time zones"
+   ],
+   "a": "Greenwich Mean Time is the mean solar time at Greenwich, where the prime meridian runs; time zones exist because different parts of Earth face the Sun at different times."
+  },
+  {
+   "q": [
+    "daylight saving time",
+    "what is daylight saving time",
+    "why do clocks go back",
+    "what is summer time"
+   ],
+   "a": "Daylight saving time sets clocks an hour forward in summer so evenings get more daylight, and back again in autumn; most of Europe and North America observe it."
+  },
+  {
+   "q": [
+    "leap second",
+    "what is a leap second",
+    "why are leap seconds added"
+   ],
+   "a": "A leap second adds one second to the UTC timescale to keep atomic clocks aligned with the Earth's uneven rotation, so that UTC never drifts far from solar time."
+  },
+  {
+   "q": [
+    "24 hour clock",
+    "what is the 24 hour clock",
+    "military time",
+    "what time is 18 00"
+   ],
+   "a": "The 24-hour clock counts hours from 0 to 23, so 18:00 is 6 pm and 06:00 is 6 am; it removes the ambiguity of am and pm."
+  },
+  {
+   "q": [
+    "am and pm",
+    "what does am mean",
+    "what does pm mean",
+    "what time is noon"
+   ],
+   "a": "am means before midday and pm means after it, so 12:00 pm is noon and 12:00 am is midnight."
+  },
+  {
+   "q": [
+    "how long is a decade",
+    "how long is a century",
+    "how long is a millennium",
+    "how many years in a decade"
+   ],
+   "a": "A decade is 10 years, a century is 100 years and a millennium is 1,000 years."
+  },
+  {
+   "q": [
+    "christmas",
+    "what is christmas",
+    "when is christmas",
+    "christmas holiday traditions"
+   ],
+   "a": "Christmas is the Christian festival of the birth of Jesus, celebrated on 25 December, and widely marked with gifts, decorated trees and family meals."
+  },
+  {
+   "q": [
+    "halloween",
+    "what is halloween",
+    "when is halloween",
+    "origin of halloween"
+   ],
+   "a": "Halloween falls on 31 October, the eve of All Saints' Day, and grew from older harvest festivals; it is now associated with costumes, trick-or-treating and pumpkins."
+  },
+  {
+   "q": [
+    "new year's day",
+    "when is new year's day",
+    "what is new year",
+    "new year traditions"
+   ],
+   "a": "New Year's Day is 1 January, marking the start of the calendar year and traditionally celebrated with fireworks, toasts and good wishes."
+  },
+  {
+   "q": [
+    "thanksgiving",
+    "what is thanksgiving",
+    "when is thanksgiving in america",
+    "thanksgiving dinner"
+   ],
+   "a": "Thanksgiving in the United States is the fourth Thursday of November, a harvest holiday traced to a 1621 meal at Plymouth and marked by turkey and pumpkin pie."
+  },
+  {
+   "q": [
+    "boxing day",
+    "what is boxing day",
+    "when is boxing day",
+    "origin of boxing day"
+   ],
+   "a": "Boxing Day is 26 December in Britain and Commonwealth countries, when servants traditionally received a Christmas box or holiday gift."
+  },
+  {
+   "q": [
+    "easter",
+    "what is easter",
+    "why does the easter date change",
+    "easter traditions"
+   ],
+   "a": "Easter is the Christian festival of Jesus's resurrection; its date shifts each year, falling between 22 March and 25 April."
+  },
+  {
+   "q": [
+    "diwali",
+    "what is diwali",
+    "when is diwali",
+    "diwali traditions"
+   ],
+   "a": "Diwali, the Hindu festival of lights, is celebrated in autumn, usually in October or November, with lamps, sweets, fireworks and visits to family."
+  },
+  {
+   "q": [
+    "hanukkah",
+    "what is hanukkah",
+    "when is hanukkah",
+    "hanukkah menorah"
+   ],
+   "a": "Hanukkah is an eight-day Jewish festival of lights celebrated in November or December, marked by lighting a menorah and eating foods fried in oil."
+  },
+  {
+   "q": [
+    "ramadan",
+    "what is ramadan",
+    "when is ramadan",
+    "what happens during ramadan"
+   ],
+   "a": "Ramadan is the ninth month of the Islamic calendar, a month of fasting from dawn to sunset that ends with the festival of Eid al-Fitr."
+  },
+  {
+   "q": [
+    "lunar new year",
+    "what is lunar new year",
+    "chinese new year",
+    "when is lunar new year"
+   ],
+   "a": "Lunar New Year, based on the Chinese lunisolar calendar, falls between 21 January and 20 February and is marked by red decorations, feasts and family reunions."
+  },
+  {
+   "q": [
+    "valentines day",
+    "what is valentines day",
+    "when is valentines day",
+    "origin of valentines day"
+   ],
+   "a": "Valentine's Day is celebrated on 14 February as a day of love and romance, sending cards, flowers and chocolates."
+  },
+  {
+   "q": [
+    "independence day usa",
+    "when is american independence day",
+    "what is july 4th",
+    "us independence day facts"
+   ],
+   "a": "United States Independence Day is 4 July, marking the adoption of the Declaration of Independence in 1776."
+  },
+  {
+   "q": [
+    "labour day",
+    "what is labor day",
+    "when is labor day",
+    "may day holiday"
+   ],
+   "a": "Labour Day, the first Monday of September in most countries, celebrates workers and the labour movement; in the United States it is also called Labor Day."
+  },
+  {
+   "q": [
+    "april fools day",
+    "what is april fools day",
+    "when is april fools day"
+   ],
+   "a": "April Fools' Day is 1 April, a day of harmless jokes and hoaxes that dates back to a change in the French calendar in 1582."
+  },
+  {
+   "q": [
+    "how many calories in a pound of fat",
+    "how many calories in fat",
+    "calorie count of body fat"
+   ],
+   "a": "One pound of body fat corresponds to roughly 3,500 calories of stored energy, which is why a steady calorie deficit of about 500 a day is often used for gradual weight loss."
+  },
+  {
+   "q": [
+    "what is a calorie",
+    "what does calorie mean",
+    "calorie vs kilocalorie",
+    "how many calories are in a kilocalorie"
+   ],
+   "a": "A calorie in nutrition is actually a kilocalorie, the energy needed to raise one kilogram of water by one degree Celsius, so a food labelled 200 calories contains 200 kilocalories."
+  },
+  {
+   "q": [
+    "how much sleep do adults need",
+    "how many hours of sleep",
+    "recommended sleep for adults",
+    "why is sleep important"
+   ],
+   "a": "Most adults function best with seven to nine hours of sleep a night, and good sleep supports memory, mood, immunity and heart health."
+  },
+  {
+   "q": [
+    "how much water should i drink",
+    "how much water per day",
+    "daily water intake",
+    "is eight glasses of water enough"
+   ],
+   "a": "Common guidance is about two litres or eight glasses of fluid a day, though needs vary with body size, climate and activity, and water from food and other drinks counts too."
+  },
+  {
+   "q": [
+    "what is dietary fibre",
+    "what is fiber in food",
+    "how much fibre should i eat"
+   ],
+   "a": "Dietary fibre is the indigestible part of plant food; it aids digestion, steadies blood sugar and helps lower cholesterol, with about 30 grams a day recommended for adults."
+  },
+  {
+   "q": [
+    "what is a balanced diet",
+    "what should i eat",
+    "healthy diet basics",
+    "what is the food pyramid"
+   ],
+   "a": "A balanced diet mixes vegetables and fruit, whole grains, protein foods such as beans, fish, eggs and meat, and healthy fats, while limiting salt, sugar and saturated fat."
+  },
+  {
+   "q": [
+    "what is insulin",
+    "what does insulin do",
+    "role of insulin",
+    "diabetes basics"
+   ],
+   "a": "Insulin is a hormone made by the pancreas that helps cells take glucose from the blood for energy; too little of it causes high blood sugar as in diabetes."
+  },
+  {
+   "q": [
+    "what is caffeine",
+    "how much caffeine is in coffee",
+    "does caffeine keep you awake",
+    "caffeine effects"
+   ],
+   "a": "Caffeine is a stimulant in coffee, tea, cocoa and energy drinks that blocks adenosine receptors and reduces tiredness; most adults tolerate up to about 400 milligrams a day."
+  },
+  {
+   "q": [
+    "what is a food allergy",
+    "difference between allergy and intolerance",
+    "what is gluten",
+    "what is lactose intolerance"
+   ],
+   "a": "A food allergy is an immune reaction to a usually harmless food and can be severe, while lactose intolerance is a difficulty digesting sugar in milk; gluten is the protein in wheat, barley and rye."
+  },
+  {
+   "q": [
+    "what is a vegan diet",
+    "what is vegetarianism",
+    "what is a flexitarian",
+    "what is a vegetarian diet"
+   ],
+   "a": "A vegan diet excludes all animal products, a lacto-ovo-vegetarian diet allows dairy and eggs but no meat or fish, and a flexitarian eats meat only occasionally."
+  },
+  {
+   "q": [
+    "what are antioxidants",
+    "what is trans fat",
+    "what is a nutrient",
+    "healthy eating basics"
+   ],
+   "a": "Antioxidants are compounds that neutralise free radicals in the body; trans fats are artificially produced fats that raise bad cholesterol and are now largely banned."
+  },
+  {
+   "q": [
+    "what to do if someone is choking",
+    "how to help a choking person",
+    "choking first aid"
+   ],
+   "a": "If someone cannot cough, speak or breathe, give up to five back blows between the shoulder blades, then up to five abdominal thrusts; if they become unresponsive, call emergency services and start CPR."
+  },
+  {
+   "q": [
+    "how to treat a minor cut",
+    "what to do about bleeding",
+    "first aid for a cut",
+    "how to stop bleeding"
+   ],
+   "a": "Apply firm, direct pressure with a clean cloth or dressing for about ten minutes without lifting it to check, then clean the wound, cover it and seek care if the bleeding will not stop."
+  },
+  {
+   "q": [
+    "how to treat a burn",
+    "what to do for a scald",
+    "first aid for burns",
+    "should you put butter on a burn"
+   ],
+   "a": "Cool the burn under cool running water for about twenty minutes, remove rings and tight clothing, cover loosely with cling film or a clean cloth, and do not use ice, butter or toothpaste."
+  },
+  {
+   "q": [
+    "what to do in an earthquake",
+    "earthquake safety",
+    "what to do during a fire",
+    "earthquake advice"
+   ],
+   "a": "During an earthquake, drop, take cover and hold on; in a fire, get out, close the door behind you, and never re-enter a smoke-filled building."
+  },
+  {
+   "q": [
+    "what is cpr",
+    "how to perform cpr",
+    "what is cardiopulmonary resuscitation",
+    "cpr steps"
+   ],
+   "a": "CPR uses chest compressions and rescue breaths to keep blood flowing and oxygen in the blood for an unresponsive person who is not breathing normally; call emergency services first."
+  },
+  {
+   "q": [
+    "what is the recovery position",
+    "recovery position explained",
+    "what to do if someone faints",
+    "what to do if someone collapses"
+   ],
+   "a": "The recovery position lays an unconscious but breathing person on their side with the head tilted back, keeping the airway open until help arrives."
+  },
+  {
+   "q": [
+    "what is first aid",
+    "what is a sprain",
+    "what is a fracture",
+    "what is a concussion"
+   ],
+   "a": "First aid is immediate care given to an injured or ill person; a sprain is a stretched or torn ligament, a fracture is a broken bone, and a concussion is a brain injury caused by impact."
+  },
+  {
+   "q": [
+    "what is shock",
+    "signs of shock",
+    "what is anaphylaxis",
+    "what is a stroke"
+   ],
+   "a": "Shock is a life-threatening fall in blood pressure that needs urgent care; anaphylaxis is a severe allergic reaction, and a stroke is a brain attack needing immediate treatment."
+  },
+  {
+   "q": [
+    "what is a hurricane",
+    "what is a tornado",
+    "how do hurricanes form",
+    "difference between hurricane and tornado"
+   ],
+   "a": "A hurricane is a powerful rotating storm of tropical origin over warm ocean, while a tornado is a narrow, violent column of air touching the ground, usually from a thunderstorm."
+  },
+  {
+   "q": [
+    "what is a drought",
+    "what is a flood",
+    "what is a heatwave",
+    "what is a blizzard"
+   ],
+   "a": "A drought is an extended period of abnormally low rainfall, a flood is water covering normally dry land, a heatwave is prolonged extreme heat, and a blizzard is a severe snowstorm with strong winds."
+  },
+  {
+   "q": [
+    "what is humidity",
+    "what is a cloud",
+    "what is fog",
+    "what is frost"
+   ],
+   "a": "Humidity is the amount of water vapour in the air; a cloud is a mass of tiny water droplets or ice crystals, fog is a cloud at ground level, and frost is ice forming on cold surfaces."
+  },
+  {
+   "q": [
+    "what is hail",
+    "what is lightning",
+    "what is a thunderstorm",
+    "what is sleet"
+   ],
+   "a": "Hail is ice that forms inside thunderstorm clouds and falls as stones; lightning is a sudden electrical discharge, a thunderstorm combines rain, wind and lightning, and sleet is a mix of rain and snow."
+  },
+  {
+   "q": [
+    "what is wind chill",
+    "how is wind speed measured",
+    "what is the beaufort scale",
+    "what is the wind speed"
+   ],
+   "a": "Wind chill is how cold it feels when wind strips warmth from the body, and wind speed is measured with an anemometer, often on the Beaufort scale from calm to hurricane force."
+  },
+  {
+   "q": [
+    "weather versus climate",
+    "difference between weather and climate",
+    "what is climate",
+    "what is the climate of the world"
+   ],
+   "a": "Weather is the short-term state of the atmosphere at a place, while climate is the average weather pattern of a region over decades."
+  },
+  {
+   "q": [
+    "what is a snowflake",
+    "how many sides does a snowflake have",
+    "why are snowflakes hexagonal"
+   ],
+   "a": "Snowflakes are crystals of ice that usually form with six sides because water molecules join at 60-degree angles as the crystal grows."
+  },
+  {
+   "q": [
+    "how to boil an egg",
+    "how long to boil an egg",
+    "soft boiled egg time",
+    "how to hard boil eggs"
+   ],
+   "a": "Lower eggs into already boiling water and simmer for about 3 minutes for a soft-set yolk, 7 minutes for a jammy centre and 12 minutes for a hard boil, then cool them in cold water."
+  },
+  {
+   "q": [
+    "how to make tea",
+    "how to make coffee",
+    "what is an infusion",
+    "how to steep tea"
+   ],
+   "a": "For tea, heat water to about 80 degrees Celsius, steep the leaves for the recommended time and pour; for coffee, use water at about 90 to 96 degrees, grind fresh and brew."
+  },
+  {
+   "q": [
+    "what is an emulsion",
+    "what is blanching",
+    "what is a roux",
+    "what does saute mean"
+   ],
+   "a": "An emulsion mixes two liquids that do not normally combine, such as oil and water in mayonnaise; blanching briefly boils food in water; a roux is flour cooked in fat; and saute means to cook quickly in a little fat."
+  },
+  {
+   "q": [
+    "baking versus roasting",
+    "difference between baking and roasting",
+    "what does roasting mean",
+    "what does baking mean"
+   ],
+   "a": "Roasting usually means cooking meat uncovered in hot dry heat, while baking uses dry heat in an enclosed oven, which also suits bread, cakes and vegetables."
+  },
+  {
+   "q": [
+    "what is yeast",
+    "why does dough need to rest",
+    "what is proofing",
+    "what is kneading"
+   ],
+   "a": "Yeast is a fungus that ferments sugars into carbon dioxide and alcohol, making dough rise; resting or proofing dough lets the gluten relax so it does not tear when shaped."
+  },
+  {
+   "q": [
+    "what is caramelisation",
+    "what is the maillard reaction",
+    "what is deglazing a pan",
+    "what is dicing an onion"
+   ],
+   "a": "Caramelisation is the browning of sugars by heat, while the Maillard reaction is the browning of amino acids and sugars that gives grilled food its flavour; deglazing dissolves the browned bits in a pan with liquid, and dicing means cutting into small cubes."
+  },
+  {
+   "q": [
+    "food safety",
+    "how long can you keep leftovers",
+    "what is the danger zone",
+    "how to store food safely"
+   ],
+   "a": "Keep chilled food at or below 5 degrees Celsius, refrigerate leftovers within two hours, and reheat them thoroughly; bacteria multiply quickly in the 5 to 60 degree range."
+  },
+  {
+   "q": [
+    "how to water houseplants",
+    "how often to water houseplants",
+    "why are my plant leaves turning yellow",
+    "houseplant watering tips"
+   ],
+   "a": "Water when the top of the soil feels dry rather than on a fixed schedule, draining excess water from the pot; yellowing leaves usually signal overwatering, poor light or nutrient shortage."
+  },
+  {
+   "q": [
+    "best low light houseplants",
+    "plants that survive a dark room",
+    "what houseplants need light",
+    "indoor plants with low light"
+   ],
+   "a": "Common low-light houseplants include snake plant, pothos, spider plant, ZZ plant and peace lily, which tolerate bright indirect light or gentle shade."
+  },
+  {
+   "q": [
+    "how to repot a plant",
+    "what is root rot",
+    "what is a terracotta pot",
+    "do houseplants need drainage"
+   ],
+   "a": "Repot when roots circle the pot or growth stalls, using a pot one size larger with drainage holes; waterlogged soil causes root rot, and terracotta pots dry out faster than plastic or glazed ones."
+  },
+  {
+   "q": [
+    "how long do cats live",
+    "cat lifespan",
+    "how long do dogs live",
+    "dog lifespan"
+   ],
+   "a": "Cats typically live about 12 to 15 years, while dogs live roughly 10 to 13 years, though size and breed make a big difference."
+  },
+  {
+   "q": [
+    "what do dogs eat",
+    "how often to feed a puppy",
+    "what is a dog's normal body temperature",
+    "dog feeding basics"
+   ],
+   "a": "Dogs are omnivores and need a balanced diet of meat, vegetables and grains; puppies need more frequent meals than adults, and a healthy dog's body temperature is about 38.3 to 39.2 degrees Celsius."
+  },
+  {
+   "q": [
+    "how to litter train a cat",
+    "why do cats purr",
+    "why do dogs wag their tails",
+    "how many teeth do dogs have"
+   ],
+   "a": "Litter training rewards the cat for using the tray and keeps it clean; cats purr by rapid twitching of the larynx, dogs wag their tails to signal mood, and adult dogs have about 42 teeth."
+  },
+  {
+   "q": [
+    "how long do hamsters live",
+    "what is a microchip for pets",
+    "how to introduce a new pet",
+    "best pet for a small flat"
+   ],
+   "a": "Hamsters usually live two to three years; a microchip is a tiny implanted tracker that identifies a lost pet; and new pets should be introduced slowly with scent swapping and separate food and sleeping areas."
+  },
+  {
+   "q": [
+    "how to remove a red wine stain",
+    "how to unclog a sink",
+    "what is vinegar good for cleaning",
+    "what does baking soda clean"
+   ],
+   "a": "Blot a wine stain immediately with absorbent paper, then treat it with salt or a mixture of detergent and peroxide; baking soda clears drains with warm water, and vinegar dissolves grease, limescale and soap scum."
+  },
+  {
+   "q": [
+    "how to tie a bowline",
+    "how to jump start a car",
+    "how to change a tyre",
+    "how to read a battery symbol"
+   ],
+   "a": "A bowline makes a fixed loop that will not slip or tighten under load; jump-start a car by connecting the positive terminals first and the negatives last; and a tyre is changed by loosening the nuts, jackping the car, swapping the wheel and tightening in a star pattern."
+  },
+  {
+   "q": [
+    "how to brush your teeth",
+    "how often to brush teeth",
+    "why is flossing important",
+    "how to keep your teeth healthy"
+   ],
+   "a": "Brush twice a day for about two minutes with fluoride toothpaste, covering all surfaces, and floss daily to clean between teeth where brushes cannot reach."
+  },
+  {
+   "q": [
+    "etymology",
+    "what is etymology",
+    "word origin study",
+    "what is the study of word origins"
+   ],
+   "a": "Etymology is the study of a word's origin and the history of how its meaning and form have changed."
+  },
+  {
+   "q": [
+    "what is an idiom",
+    "what is a proverb",
+    "what is a pun",
+    "what is an oxymoron"
+   ],
+   "a": "An idiom is a phrase whose meaning differs from its literal words, a proverb is a traditional saying that teaches a lesson, a pun is a wordplay joke using double meanings, and an oxymoron pairs contradictory terms such as 'deafening silence'."
+  },
+  {
+   "q": [
+    "metaphor and simile",
+    "difference between metaphor and simile",
+    "what is hyperbole",
+    "what is alliteration"
+   ],
+   "a": "A metaphor says one thing is another, a simile compares using 'like' or 'as', hyperbole is deliberate exaggeration, and alliteration is the repetition of initial consonant sounds."
+  },
+  {
+   "q": [
+    "what is onomatopoeia",
+    "what is a palindrome",
+    "what is a portmanteau word",
+    "what is a pangram"
+   ],
+   "a": "Onomatopoeia imitates sounds, such as 'buzz' or 'clang'; a palindrome reads the same forwards and backwards, such as 'level'; a portmanteu blends two words, such as 'brunch'; and a pangram uses every letter of the alphabet in one sentence."
+  },
+  {
+   "q": [
+    "origin of the word salary",
+    "etymology of salary",
+    "where does the word robot come from"
+   ],
+   "a": "'Salary' comes from the Latin 'salarium', associated with salt, which was once used as pay; 'robot' comes from the Czech 'robota', meaning forced labour, and entered English through Karel Capek's 1920 play 'R.U.R.'"
+  },
+  {
+   "q": [
+    "origin of ok",
+    "what does ok stand for",
+    "history of the abbreviation ok"
+   ],
+   "a": "'OK' is an abbreviation of the joking 19th-century spelling 'oll korrect' for 'all correct', first attested in print in the 1830s."
+  },
+  {
+   "q": [
+    "does wifi stand for wireless fidelity",
+    "where does the name wifi come from",
+    "is wifi an acronym"
+   ],
+   "a": "Wi-Fi is not an acronym; the name was invented by the branding firm Interbrand as a marketable play on 'wireless fidelity'."
+  },
+  {
+   "q": [
+    "origin of the word nice",
+    "history of the word nice",
+    "what did nice originally mean"
+   ],
+   "a": "The word 'nice' originally meant ignorant or foolish, from the Latin 'nescius', and only gradually came to mean pleasing during the 16th and 17th centuries."
+  },
+  {
+   "q": [
+    "origin of the word stupid",
+    "etymology of stupid",
+    "what did the word stupid mean first"
+   ],
+   "a": "The word 'stupid' originally meant slow-witted or dull, from the Latin 'stupidus' meaning stunned or insensate, and only later became a strong insult."
+  },
+  {
+   "q": [
+    "what is a sonnet",
+    "sonnet rhyme scheme",
+    "how many lines in a sonnet",
+    "who wrote the sonnets"
+   ],
+   "a": "A sonnet is a fourteen-line poem, usually in iambic pentameter, with a conventional rhyme scheme such as ABAB CDCD EFEF GG; Shakespeare's fourteen sonnets are among the best known."
+  },
+  {
+   "q": [
+    "what is a haiku",
+    "haiku syllable pattern",
+    "japanese three line poem",
+    "haiku rules"
+   ],
+   "a": "A haiku is a Japanese poem of three lines with a syllable pattern of 5, 7 and 5, traditionally evoking a season, and it gained worldwide popularity in the twentieth century."
+  },
+  {
+   "q": [
+    "what is free verse",
+    "poetry without rhyme",
+    "what is blank verse",
+    "modern poetry forms"
+   ],
+   "a": "Free verse is poetry without a regular metre or rhyme scheme, using line breaks and natural speech rhythms, while blank verse is unrhymed poetry written in iambic pentameter."
+  },
+  {
+   "q": [
+    "what is a limerick",
+    "limerick rhyme scheme",
+    "five line comic poem",
+    "example of a limerick"
+   ],
+   "a": "A limerick is a five-line comic poem with an AABBA rhyme scheme, usually written with a jaunty rhythm and a punchline in the last line."
+  },
+  {
+   "q": [
+    "what is an em dash",
+    "what is an ellipsis",
+    "what is a semicolon",
+    "difference between hyphen and en dash"
+   ],
+   "a": "An em dash sets off a break or aside, an ellipsis marks omitted words or a pause, a semicolon joins closely related independent clauses, and a hyphen joins words while an en dash marks a range such as 1990 to 1995."
+  },
+  {
+   "q": [
+    "what is a morpheme",
+    "what is a prefix and a suffix",
+    "what is a syllable",
+    "how many morphemes in english"
+   ],
+   "a": "A morpheme is the smallest unit of meaning in a language; prefixes and suffixes are bound morphemes attached to a word, and a syllable is a group of sounds forming a pronounceable unit."
+  },
+  {
+   "q": [
+    "what is the subjunctive mood",
+    "what is a dangling modifier",
+    "what is a run-on sentence",
+    "what is a sentence fragment"
+   ],
+   "a": "The subjunctive mood forms a verb as if to express a wish or doubt; a dangling modifier is one that attaches to the wrong word; a run-on sentence fuses two sentences without punctuation; and a fragment lacks a subject, a verb or both."
+  },
+  {
+   "q": [
+    "what is a gerund",
+    "what is an infinitive",
+    "what is a transitive verb",
+    "what is an intransitive verb"
+   ],
+   "a": "A gerund is a verb form ending in -ing used as a noun; an infinitive is the base form of a verb, often after to; a transitive verb takes an object; and an intransitive verb does not."
+  },
+  {
+   "q": [
+    "what is a clause",
+    "what is a phrase",
+    "independent and dependent clauses",
+    "what is a subordinate clause"
+   ],
+   "a": "A phrase is a group of words without a subject and verb of its own, while a clause has both; an independent clause stands alone, and a dependent clause needs an independent clause to complete the thought."
+  },
+  {
+   "q": [
+    "what is a thesis statement",
+    "what is a topic sentence",
+    "what is a paragraph",
+    "what is parallelism in writing"
+   ],
+   "a": "A thesis statement is the central claim of an essay, a topic sentence is the main idea of a paragraph, a paragraph is a unified block of sentences on one point, and parallelism is the use of matching grammatical forms for emphasis and clarity."
+  },
+  {
+   "q": [
+    "what is plagiarism",
+    "what is a citation",
+    "what is mla format",
+    "what is apa style"
+   ],
+   "a": "Plagiarism is presenting someone else's work as your own; a citation credits the source, MLA style is common in the humanities and APA style in the social sciences, and each uses an in-text reference plus a reference list."
+  },
+  {
+   "q": [
+    "piece of cake idiom",
+    "break the ice meaning",
+    "bite the bullet meaning",
+    "under the weather meaning"
+   ],
+   "a": "Common English idioms include 'a piece of cake' for something easy, 'break the ice' to start a conversation, 'bite the bullet' to endure something unpleasant, and 'under the weather' to mean feeling unwell."
+  },
+  {
+   "q": [
+    "burn the midnight oil",
+    "bury the hatchet",
+    "in the limelight",
+    "read between the lines"
+   ],
+   "a": "'Burn the midnight oil' means work late into the night, 'bury the hatchet' means make peace, 'in the limelight' means receiving public attention, and 'read between the lines' means grasp the hidden meaning."
+  },
+  {
+   "q": [
+    "wild goose chase",
+    "the last straw",
+    "kick the bucket",
+    "hit the nail on the head"
+   ],
+   "a": "'A wild goose chase' is a pointless search, 'the last straw' is the final problem that causes a breakdown, 'kick the bucket' is a slang way of saying someone died, and 'hit the nail on the head' means to describe something exactly."
+  },
+  {
+   "q": [
+    "cost an arm and a leg",
+    "once in a blue moon",
+    "hands down",
+    "rule of thumb"
+   ],
+   "a": "'Cost an arm and a leg' means to be very expensive, 'once in a blue moon' means very rarely, 'hands down' means without doubt, and 'a rule of thumb' is a practical guideline rather than a firm rule."
+  },
+  {
+   "q": [
+    "go the extra mile",
+    "speak of the devil",
+    "pull yourself together",
+    "let the cat out of the bag"
+   ],
+   "a": "'Go the extra mile' means make more effort than expected, 'speak of the devil' means the person you were discussing has appeared, 'pull yourself together' means calm down, and 'let the cat out of the bag' means reveal a secret."
+  },
+  {
+   "q": [
+    "the ball is in your court",
+    "bite off more than you can chew",
+    "a storm in a teacup",
+    "throw in the towel"
+   ],
+   "a": "'The ball is in your court' means it is your turn to act, 'bite off more than you can chew' means take on more than you can manage, 'a storm in a teacup' means a fuss over nothing, and 'throw in the towel' means give up."
+  },
+  {
+   "q": [
+    "classical music periods",
+    "what are the periods of classical music",
+    "history of western classical music"
+   ],
+   "a": "Western classical music is usually divided into Medieval, Renaissance, Baroque, Classical, Romantic, Modern and Contemporary periods."
+  },
+  {
+   "q": [
+    "beethoven",
+    "who was beethoven",
+    "beethoven biography",
+    "who wrote the ninth symphony"
+   ],
+   "a": "Ludwig van Beethoven (1770-1827) was the German composer whose symphonies, piano concertos and string quartets marked the transition from the Classical to the Romantic era."
+  },
+  {
+   "q": [
+    "mozart",
+    "who was mozart",
+    "mozart biography",
+    "who wrote the magic flute"
+   ],
+   "a": "Wolfgang Amadeus Mozart (1756-1791) was the Austrian composer whose operas, symphonies and concertos display extraordinary range and clarity."
+  },
+  {
+   "q": [
+    "bach",
+    "who was johann sebastian bach",
+    "bach biography",
+    "who wrote the well-tempered clavier"
+   ],
+   "a": "Johann Sebastian Bach (1685-1750) was the German composer whose mastery of counterpoint in works such as the 'Well-Tempered Clavier' set a lasting standard."
+  },
+  {
+   "q": [
+    "the beatles",
+    "who were the beatles",
+    "beatles biography",
+    "members of the beatles"
+   ],
+   "a": "The Beatles were the English rock band formed in Liverpool in 1960 with John Lennon, Paul McCartney, George Harrison and Ringo Starr, widely credited with reshaping popular music."
+  },
+  {
+   "q": [
+    "what is jazz",
+    "what is the blues",
+    "what is hip hop",
+    "what is classical music genre"
+   ],
+   "a": "Jazz, blues, hip hop and classical music are distinct genres: jazz is rooted in African American improvisation, blues in work songs and field hollers, hip hop in rhythm and rapping, and classical music in the Western art-music tradition."
+  },
+  {
+   "q": [
+    "what is a symphony orchestra",
+    "what is a sonata",
+    "what is a concerto",
+    "what is an opera"
+   ],
+   "a": "A symphony orchestra is a large ensemble of strings, woodwinds, brass and percussion; a sonata is a work for one instrument with piano; a concerto features a solo instrument against an ensemble; and an opera combines singing with staged drama."
+  },
+  {
+   "q": [
+    "what is a movie studio",
+    "what is a sequel",
+    "what is a documentary",
+    "what is a short film"
+   ],
+   "a": "A studio finances and produces films, a sequel continues an existing story, a documentary presents factual subject matter, and a short film runs far less than the standard feature length."
+  },
+  {
+   "q": [
+    "oscars",
+    "what are the oscars",
+    "what are the academy awards",
+    "what is an oscar"
+   ],
+   "a": "The Oscars, or Academy Awards, are the annual prizes given by the Academy of Motion Picture Arts and Sciences for achievement in film."
+  },
+  {
+   "q": [
+    "cannes film festival",
+    "what is the berlin film festival",
+    "what is venice film festival",
+    "film festival history"
+   ],
+   "a": "The three major international film festivals are Cannes in France, Venice in Italy and Berlin in Germany, all held annually and awarding their own top prizes."
+  },
+  {
+   "q": [
+    "impressionism",
+    "what is impressionism",
+    "who started impressionism",
+    "what is a still life"
+   ],
+   "a": "Impressionism was a French painting movement of the 1870s and 1880s led by Monet, Renoir and Pissarro, focused on light, atmosphere and everyday scenes; a still life depicts arranged inanimate objects."
+  },
+  {
+   "q": [
+    "baroque art",
+    "what is the baroque period",
+    "what is the renaissance",
+    "what is modern art"
+   ],
+   "a": "The Baroque era (about 1600 to 1750) is known for drama and grandeur, the Renaissance (1400s to 1600s) revived classical learning, and modern art from the late 1800s broke from traditional representation."
+  },
+  {
+   "q": [
+    "pop art",
+    "what is pop art",
+    "what is surrealism",
+    "what is cubism"
+   ],
+   "a": "Pop art turned mass culture and advertising into fine art, surrealism explored dreams and the unconscious, and cubism broke subjects into geometric facets seen from several angles at once."
+  },
+  {
+   "q": [
+    "football rules",
+    "how many players in a football team",
+    "what is offside in football",
+    "how long is a football match"
+   ],
+   "a": "A football team fields 11 players including the goalkeeper, a match lasts 90 minutes plus added time, and a player is offside if they are nearer the opponent's goal than both the ball and second-last defender when the ball is played to them."
+  },
+  {
+   "q": [
+    "basketball rules",
+    "how many players on a basketball court",
+    "how long is an nba quarter",
+    "basketball court size"
+   ],
+   "a": "Basketball is played with five players per side on a court about 28 by 15 metres, and an NBA quarter lasts 12 minutes with four quarters to a match."
+  },
+  {
+   "q": [
+    "tennis rules",
+    "how many sets in a tennis match",
+    "what is love in tennis scoring",
+    "how is a tennis tiebreak scored"
+   ],
+   "a": "A tennis match is usually best of three sets, love means zero points, and a tiebreak is played to seven points with a two-point lead, changing sides every six points."
+  },
+  {
+   "q": [
+    "cricket rules",
+    "how many players in a cricket team",
+    "what is an over in cricket",
+    "how many runs in an over"
+   ],
+   "a": "A cricket team has eleven players on the field plus a twelfth as substitute, and an over consists of six legal deliveries from one bowler, with a maximum of six runs scored off them."
+  },
+  {
+   "q": [
+    "olympic rings and history",
+    "what are the olympic games",
+    "when are the olympics held",
+    "olympic rings meaning"
+   ],
+   "a": "The Olympic Games are the world's foremost international sports festival, held every four years in a different host city since the modern games began in Athens in 1896."
+  },
+  {
+   "q": [
+    "marathon",
+    "why is the marathon 42195 km",
+    "marathon distance history",
+    "how long is a marathon"
+   ],
+   "a": "A marathon is 42.195 kilometres, the distance run from the marathon town of Marathon to Athens in the first Olympic Games of 1896."
+  },
+  {
+   "q": [
+    "chess",
+    "what is chess",
+    "how do you checkmate",
+    "what is the back rank castling"
+   ],
+   "a": "Chess is a two-player strategy game played on a 64-square board; checkmate occurs when a king is attacked and no move can escape, and castling moves the king two squares while tucking the rook beside it."
+  },
+  {
+   "q": [
+    "monopoly",
+    "what is monopoly",
+    "what is scrabble",
+    "what is backgammon",
+    "what is chess called a board game"
+   ],
+   "a": "Monopoly is a property trading game about buying and developing squares, Scrabble is a word game scored on letter values, and backgammon is a race game for two players using dice."
+  },
+  {
+   "q": [
+    "sudoku",
+    "how to play sudoku",
+    "what are the rules of sudoku",
+    "sudoku rules explained"
+   ],
+   "a": "Sudoku is filled with digits 1 to 9 so that every row, every column and each of the nine 3 x 3 boxes contains each digit exactly once."
+  },
+  {
+   "q": [
+    "what is the tallest building in the world",
+    "burj khalifa",
+    "tallest structure"
+   ],
+   "a": "The Burj Khalifa in Dubai, at about 828 metres, is the tallest building and structure in the world."
+  },
+  {
+   "q": [
+    "why is it called a hamburger",
+    "what is a hamburger named after",
+    "what is a hot dog"
+   ],
+   "a": "The name 'hamburger' comes from Hamburg, Germany, and originally referred to a beef patty from that city rather than any topping."
+  },
+  {
+   "q": [
+    "what is a recipe",
+    "what is mise en place",
+    "what does al dente mean",
+    "what is a stock in cooking"
+   ],
+   "a": "A recipe is a set of instructions and quantities for a dish; mise en place means preparing and arranging all ingredients before cooking; al dente describes pasta cooked firm but not hard; and a stock is a savoury liquid made by simmering bones and vegetables."
+  },
+  {
+   "q": [
+    "what is economics",
+    "what is the economy",
+    "definition of economics",
+    "economics basics"
+   ],
+   "a": "Economics is the study of how people, businesses and governments allocate scarce resources to satisfy wants, and of the forces that set prices and drive growth."
+  },
+  {
+   "q": [
+    "opportunity cost",
+    "what is opportunity cost",
+    "cost of the next best alternative"
+   ],
+   "a": "Opportunity cost is the value of the next best alternative given up when a choice is made, which is why economists often call it the true cost of a decision."
+  },
+  {
+   "q": [
+    "law of demand",
+    "law of supply",
+    "inflation and supply and demand",
+    "supply and demand explained"
+   ],
+   "a": "The law of demand says price and quantity demanded move in opposite directions, and the law of supply says higher prices bring more of a good to market; together they set equilibrium price."
+  },
+  {
+   "q": [
+    "what is gdp",
+    "what is gross domestic product",
+    "what is the difference between gdp and gdp per capita"
+   ],
+   "a": "Gross domestic product is the total value of goods and services produced in a country in a year, while GDP per capita divides it by the population to show average output."
+  },
+  {
+   "q": [
+    "what is a central bank",
+    "what does the federal reserve do",
+    "what is monetary policy",
+    "what is fiscal policy"
+   ],
+   "a": "A central bank such as the Federal Reserve sets monetary policy by controlling interest rates and money supply to keep inflation stable, while governments use fiscal policy, namely spending and taxation, to steer the economy."
+  },
+  {
+   "q": [
+    "what is an index fund",
+    "what is a mutual fund",
+    "what is a dividend",
+    "what is a brokerage account"
+   ],
+   "a": "An index fund tracks a market index such as the S&P 500, a mutual fund pools investors' money with a manager, a dividend is a company's payment of profits to shareholders, and a brokerage account is where securities are held."
+  },
+  {
+   "q": [
+    "what is a business plan",
+    "what is a balance sheet",
+    "what is a profit and loss statement",
+    "what is cash flow"
+   ],
+   "a": "A business plan sets out goals and strategy, a balance sheet lists assets, liabilities and equity at a date, a profit and loss statement shows income and costs over a period, and a cash flow statement tracks money moving in and out."
+  },
+  {
+   "q": [
+    "what is a supply chain",
+    "what is a monopoly",
+    "what is competition in economics",
+    "what is a recession in business"
+   ],
+   "a": "A supply chain is the network of suppliers, manufacturers and distributors behind a product; a monopoly has a single seller with no rivals; competition pushes prices down and quality up; and a recession is a broad decline in economic activity."
+  },
+  {
+   "q": [
+    "what is inflation adjusted",
+    "what is a real value",
+    "what is a price index",
+    "what is deflation"
+   ],
+   "a": "An inflation-adjusted or real value removes the effect of changing prices, a price index tracks the cost of a basket of goods over time, and deflation is a broad fall in prices that can worsen debt burdens."
+  },
+  {
+   "q": [
+    "what is a documentary film",
+    "what is an animated film",
+    "what is a short story",
+    "what is a screenplay"
+   ],
+   "a": "A documentary presents factual subjects, an animated film uses drawn or computer-generated imagery, a short story is a brief prose narrative, and a screenplay is the written script that a film is made from."
+  },
+  {
+   "q": [
+    "who directed the first film",
+    "history of cinema",
+    "when was the first movie made",
+    "the first film ever made"
+   ],
+   "a": "Cinema began in the 1890s with short silent films from pioneers such as Louis Le Prince, Georges Méliès and the Lumière brothers, and grew into a mass industry within a few decades."
+  },
+  {
+   "q": [
+    "what is a musical note",
+    "what is a tempo",
+    "what is a key signature",
+    "what does forte mean in music"
+   ],
+   "a": "A musical note is a pitched sound, a tempo is the speed of a piece, a key signature shows the main key of a composition, and forte means to play loudly."
+  },
+  {
+   "q": [
+    "what is the blues scale",
+    "what is a chord",
+    "what is a scale",
+    "what is a rhythm in music"
+   ],
+   "a": "A scale is a set of pitches used as a building block, a chord is several notes sounded together, rhythm organises notes in time, and the blues scale is the six-note pattern behind blues and much of jazz and rock."
+  },
+  {
+   "q": [
+    "what is a costume designer",
+    "who is the cinematographer",
+    "what does a director do in film"
+   ],
+   "a": "The director shapes the overall performance, the cinematographer designs the photography and lighting, the costume designer creates the clothing for each character, and the editor assembles the final film from the shots."
+  },
+  {
+   "q": [
+    "what is the music streaming",
+    "how did music change from vinyl to streaming",
+    "what is a playlist"
+   ],
+   "a": "Music moved from vinyl records to CDs to downloads to streaming, which gives access to a vast catalogue on demand; a playlist is an ordered list of tracks that can be shared and curated."
+  },
+  {
+   "q": [
+    "how to improve sleep",
+    "how to fall asleep faster",
+    "what is sleep hygiene",
+    "how much water should i drink when exercising"
+   ],
+   "a": "Good sleep comes from a regular bedtime, a dark and cool room, avoiding caffeine late in the day, and avoiding screens and heavy meals in the hour before bed."
+  },
+  {
+   "q": [
+    "what is a first aid kit",
+    "what should be in a first aid kit",
+    "how to store medicine safely",
+    "expiry dates on medicine"
+   ],
+   "a": "A first aid kit should hold plasters, sterile dressings, gauze, tape, scissors, gloves, antiseptic, painkillers, tweezers and a resuscitation mask; medicines should be kept cool, dry and out of reach of children, and checked for expiry."
+  },
+  {
+   "q": [
+    "how to check if an egg is fresh",
+    "how to store food in the fridge",
+    "why does bread go stale",
+    "how to keep food fresh longer"
+   ],
+   "a": "Fresh eggs sink in water and lie flat; the cold shelf keeps food fresh longer; stale bread is caused by starch turning rigid as the loaf dries, and wrapping it in plastic or freezing it slows that."
+  },
+  {
+   "q": [
+    "what is a dehumidifier",
+    "why does condensation form on windows",
+    "how to reduce condensation",
+    "how to ventilate a room"
+   ],
+   "a": "Condensation forms on cold glass when warm moist indoor air touches it; opening windows briefly and using a dehumidifier or extractor fan moves that moisture outside."
+  },
+  {
+   "q": [
+    "what is a fuse",
+    "why does a light bulb blow",
+    "what is a short circuit",
+    "what is a tripped breaker"
+   ],
+   "a": "A fuse or circuit breaker protects wiring by breaking the circuit when current is too high; bulbs blow when the filament wears thin or the voltage is wrong, and a short circuit is an unintended low-resistance path."
+  },
+  {
+   "q": [
+    "how to read a multimeter",
+    "how to test a battery",
+    "how to jump start a dead car",
+    "how to change a light bulb safely"
+   ],
+   "a": "A multimeter measures voltage, current and resistance; a healthy AA battery reads about 1.5 volts, and changing a bulb safely means switching off the power at the consumer unit and letting the bulb cool."
+  },
+  {
+   "q": [
+    "what is a broadband connection",
+    "difference between wifi and ethernet",
+    "what does a router do",
+    "how does a home network work"
+   ],
+   "a": "Broadband is the high-speed internet link arriving at a home; a router directs traffic between the local network and the internet, and devices can connect over Wi-Fi or an Ethernet cable for a steadier, faster link."
+  },
+  {
+   "q": [
+    "what is a cloud drive",
+    "what is one drive",
+    "what is the difference between local and cloud storage",
+    "what is a sync folder"
+   ],
+   "a": "Cloud storage keeps files on remote servers you reach over the internet and can access from several devices; local storage keeps them on a physical drive, and syncing keeps copies in step between the two."
+  }
+ ]
+}
