@@ -1121,6 +1121,9 @@ class Aggregator:
             "progress": {
                 "step": self.step,
                 "total_steps": self.total_steps,
+                "steps_done": self.step,
+                "steps_left": (max(0, self.total_steps - self.step)
+                               if self.total_steps else None),
                 "pct": (round(100.0 * self.step / self.total_steps, 2)
                         if self.total_steps else None),
                 "epoch": self.epoch,

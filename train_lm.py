@@ -520,6 +520,8 @@ def main():
                         grad_norm_post=(min(pre, 1.0) if pre is not None else None),
                         clipped=bool(pre is not None and pre > 1.0),
                         total_steps=schedule_steps,
+                        progress_pct=round(100.0 * step / schedule_steps, 2),
+                        steps_left=max(0, schedule_steps - step),
                         epoch=round(step / max(1, steps_per_epoch), 3),
                         eta_s=round((schedule_steps - step) * step_seconds, 1),
                         tokens_per_sec=round(batch_math / step_seconds, 1),
