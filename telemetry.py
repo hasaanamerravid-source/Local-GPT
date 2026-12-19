@@ -42,7 +42,7 @@ import secrets
 import sys
 import threading
 import time
-from collections import deque
+from collections import Counter, deque
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_LOG_DIR = os.path.join(HERE, "logs")
@@ -553,6 +553,13 @@ class MetricsLogger:
                  estimate_cpu_power=False, model=None):
         self.path = path
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        # Keep the stream bounded on a long-lived server: rotate one generation
+        # once the file is large. Readers handle the truncation on their own.
+        try:
+            if os.path.exists(path) and os.path.getsize(path) > 64 * 1024 * 1024:
+                os.replace(path, path + ".1")
+        except OSError:
+            pass
         self.session = session or (time.strftime("%Y%m%d-%H%M%S")
                                    + "-" + secrets.token_hex(3))
         self._queue = queue.Queue(maxsize=max(1, int(max_queue)))
@@ -716,5 +723,430 @@ class MetricsLogger:
                 return None
             sample = self._sampler.sample()
         return self.log("system", **sample)
+
+
+# ---------------------------------------------------------------------------
+# The consumer: one rolling summary both dashboards render
+# ---------------------------------------------------------------------------
+
+
+class Aggregator:
+    """Consume telemetry events and keep the live summary the dashboards show.
+
+    It is incremental (each event updates counters, peaks and bounded
+    deques), so a long-running monitor stays cheap. `reset()` clears the
+    session counters - peaks, energy, token counts - without touching the
+    all-time totals loaded from disk.
+    """
+
+    HISTORY = 500
+
+    def __init__(self, all_time=None):
+        self.all_time = dict(all_time or {})
+        self.reset()
+
+    def reset(self):
+        """Clear the session counters (peaks, energy, token counts)."""
+        self.model = {}
+        self.pid = None
+        self.mode = None
+        # context window
+        self.ctx_prompt = self.ctx_generated = self.ctx_max = 0
+        self.ctx_used = 0
+        self.ctx_peak = 0
+        self.ctx_history = deque(maxlen=20)
+        self.truncations = 0
+        self.attention_pct = 0.0
+        # KV cache
+        self.kv_enabled = None
+        self.kv_current_mb = self.kv_max_mb = None
+        self.kv_bytes_per_token = None
+        self.kv_hits = self.kv_misses = self.kv_evictions = 0
+        # tokens
+        self.tok_prompt = self.tok_generated = 0
+        self.req_prompt = self.req_generated = 0
+        # throughput / latency
+        self.tps = self.train_tps = None
+        self.batches_per_sec = self.samples_per_sec = None
+        self.step_ms = self.forward_ms = self.backward_ms = None
+        self.optimizer_ms = self.data_wait_ms = None
+        self.ttft_ms = self.prefill_tps = self.decode_tps = None
+        self.inter_tokens = deque(maxlen=self.HISTORY)
+        # sampling diagnostics
+        self.temperature = self.top_k = self.top_p = None
+        self.repetition_penalty = None
+        self.gen_lengths = deque(maxlen=50)
+        self.stop_reasons = Counter()
+        self.unique_ratios = deque(maxlen=50)
+        # loss / optimisation
+        self.loss_train = self.loss_val = self.loss_prev = None
+        self.best_val = self.best_step = None
+        self.loss_history = deque(maxlen=self.HISTORY)
+        self.val_history = deque(maxlen=self.HISTORY)
+        self.lr = self.scheduled_lr = None
+        self.grad_norm_pre = self.grad_norm_post = None
+        self.clip_events = 0
+        self.weight_decay = None
+        self.effective_batch = None
+        self.step = self.total_steps = 0
+        self.epoch = None
+        self.eta_s = None
+        # health
+        self.nan_inf = 0
+        self.spike = False
+        # power / energy
+        self.power_w = self.power_limit_w = None
+        self.power_peak = 0.0
+        self.power_history = deque(maxlen=600)
+        self.energy_wh = self.energy_j = 0.0
+        self._last_power_ts = None
+        # system
+        self.system = {}
+        self.events = 0
+        self.last_ts = None
+
+    def feed(self, event):
+        """Apply one event. Unknown kinds are ignored."""
+        if not isinstance(event, dict):
+            return
+        self.events += 1
+        self.last_ts = event.get("ts")
+        kind = event.get("kind")
+        if kind == "session":
+            self.model.update(event.get("model") or {})
+            self.pid = event.get("pid")
+        elif kind == "train_step":
+            self._feed_train(event)
+        elif kind == "eval":
+            self._feed_eval(event)
+        elif kind == "generation":
+            self._feed_generation(event)
+        elif kind == "health":
+            self._feed_health(event)
+        elif kind == "system":
+            self._feed_system(event)
+
+    def feed_all(self, events):
+        for event in events or []:
+            self.feed(event)
+        return self
+
+    # -- per-kind updates --------------------------------------------------
+
+    def _feed_train(self, event):
+        self.mode = "train"
+        loss = event.get("loss")
+        if _finite(loss):
+            self.loss_prev = self.loss_train
+            self.loss_train = float(loss)
+            self.loss_history.append(self.loss_train)
+            if (self.loss_prev is not None
+                    and self.loss_train > self.loss_prev * 1.5 + 0.2):
+                self.spike = True
+        else:
+            self.nan_inf += 1
+        for key in ("lr", "scheduled_lr", "grad_norm_pre", "grad_norm_post",
+                    "weight_decay", "effective_batch", "epoch", "eta_s",
+                    "batches_per_sec", "samples_per_sec", "step_ms",
+                    "forward_ms", "backward_ms", "optimizer_ms", "data_wait_ms"):
+            value = event.get(key)
+            if value is not None:
+                setattr(self, key, value)
+        if event.get("clipped") or event.get("clip_events"):
+            self.clip_events += int(event.get("clip_events") or 1)
+        if event.get("nan_inf"):
+            self.nan_inf += int(event["nan_inf"])
+        self.step = int(event.get("step") or self.step)
+        self.total_steps = int(event.get("total_steps") or self.total_steps)
+        self.train_tps = event.get("tokens_per_sec", self.train_tps)
+        if self.train_tps:
+            self.tps = self.train_tps
+
+    def _feed_eval(self, event):
+        self.mode = self.mode or "train"
+        if _finite(event.get("train_loss")):
+            self.loss_train = float(event["train_loss"])
+            self.loss_history.append(self.loss_train)
+        if _finite(event.get("val_loss")):
+            self.loss_val = float(event["val_loss"])
+            self.val_history.append(self.loss_val)
+            if self.best_val is None or self.loss_val < self.best_val:
+                self.best_val = self.loss_val
+                self.best_step = int(event.get("step") or self.step)
+        self.step = int(event.get("step") or self.step)
+
+    def _feed_generation(self, event):
+        self.mode = "infer"
+        prompt = int(event.get("prompt_tokens") or 0)
+        generated = int(event.get("generated_tokens") or 0)
+        self.req_prompt, self.req_generated = prompt, generated
+        self.ctx_max = int(event.get("max_seq_len") or self.ctx_max or 0)
+        breakdown = context_breakdown(prompt, generated, self.ctx_max)
+        self.ctx_prompt = breakdown["prompt"]
+        self.ctx_generated = breakdown["generated"]
+        self.ctx_used = breakdown["used"]
+        self.attention_pct = breakdown["attention_pct"]
+        self.ctx_peak = max(self.ctx_peak, self.ctx_used)
+        if self.ctx_used:
+            self.ctx_history.append(self.ctx_used)
+
+        truncated = event.get("truncated_tokens") or event.get("context_truncated")
+        if truncated:
+            self.truncations += int(truncated) if isinstance(truncated, int) else 1
+
+        # KV cache: the producer may report the size, otherwise it is derived
+        # from the architecture metadata and the current context.
+        if event.get("kv_enabled") is not None:
+            self.kv_enabled = bool(event["kv_enabled"])
+        elif self.kv_enabled is None:
+            self.kv_enabled = True
+        bpt = event.get("kv_bytes_per_token")
+        if bpt is None:
+            model = self.model
+            head_dim = model.get("head_dim")
+            if head_dim is None and model.get("d_model") and model.get("n_heads"):
+                head_dim = int(model["d_model"]) // int(model["n_heads"])
+            bpt = kv_bytes_per_token(
+                model.get("n_layers"),
+                model.get("n_kv_heads") or model.get("n_heads"),
+                head_dim, model.get("dtype_bytes", 2))
+        if bpt:
+            self.kv_bytes_per_token = bpt
+        current = event.get("kv_cache_mb")
+        if current is None and self.kv_enabled:
+            current = kv_cache_mb(self.kv_bytes_per_token,
+                                  event.get("kv_seq_len", self.ctx_used))
+        if current is not None:
+            self.kv_current_mb = current
+        if self.kv_enabled and self.kv_bytes_per_token and self.ctx_max:
+            self.kv_max_mb = kv_cache_mb(self.kv_bytes_per_token, self.ctx_max)
+        self.kv_hits += int(event.get("kv_hits") or 0)
+        self.kv_misses += int(event.get("kv_misses") or 0)
+        self.kv_evictions += int(event.get("kv_evictions") or 0)
+
+        self.tok_prompt += prompt
+        self.tok_generated += generated
+        self.all_time["prompt_tokens"] = self.all_time.get("prompt_tokens", 0) + prompt
+        self.all_time["generated_tokens"] = self.all_time.get("generated_tokens", 0) + generated
+
+        for key in ("ttft_ms", "prefill_tps", "decode_tps", "step_ms"):
+            value = event.get(key)
+            if value is not None:
+                setattr(self, key, value)
+        if self.decode_tps:
+            self.tps = self.decode_tps
+        for value in event.get("inter_token_ms") or []:
+            self.inter_tokens.append(value)
+        for key in ("temperature", "top_k", "top_p", "repetition_penalty"):
+            if event.get(key) is not None:
+                setattr(self, key, event[key])
+        self.gen_lengths.append(generated)
+        reason = event.get("stop_reason")
+        if reason:
+            self.stop_reasons[str(reason)] += 1
+        ratio = event.get("unique_ratio")
+        if ratio is None and event.get("tokens"):
+            ratio = unique_ratio(event["tokens"])
+        if ratio is not None:
+            self.unique_ratios.append(float(ratio))
+
+    def _feed_health(self, event):
+        if event.get("nan_inf"):
+            self.nan_inf += int(event["nan_inf"])
+        if event.get("clip_events"):
+            self.clip_events += int(event["clip_events"])
+        if event.get("spike"):
+            self.spike = True
+        if event.get("plateau") is not None:
+            self.plateau = bool(event["plateau"])
+
+    def _feed_system(self, event):
+        # This monitor samples the hardware itself, but only the model process
+        # can see torch's allocator counters: keep the last known ones instead
+        # of letting the local sample overwrite them with None.
+        merged = dict(event)
+        for key in ("torch_allocated_mb", "torch_reserved_mb", "torch_max_allocated_mb"):
+            if merged.get(key) is None and (self.system or {}).get(key) is not None:
+                merged[key] = self.system[key]
+        self.system = merged
+        gpu = event.get("gpu") or {}
+        self.power_limit_w = gpu.get("power_limit_w") or self.power_limit_w
+        power = gpu.get("power_w")
+        ts = event.get("ts") or time.time()
+        if _finite(power):
+            power = float(power)
+            self.power_w = power
+            self.power_peak = max(self.power_peak, power)
+            self.power_history.append((ts, power))
+            if self._last_power_ts is not None:
+                dt = ts - self._last_power_ts
+                if 0 < dt <= 120:            # ignore gaps (paused dashboard)
+                    self.energy_wh += energy_wh(power, dt)
+                    self.energy_j += power * dt
+            self._last_power_ts = ts
+        else:
+            self.power_w = None
+
+    # -- derived views -----------------------------------------------------
+
+    def rolling_power(self, window=60.0):
+        if not self.power_history:
+            return None
+        now = self.power_history[-1][0]
+        values = [p for t, p in self.power_history if now - t <= window]
+        return round(sum(values) / len(values), 2) if values else None
+
+    def plateau(self):
+        """Loss has barely moved over the recent window (and it is non-trivial)."""
+        recent = list(self.loss_history)[-12:]
+        if len(recent) < 12:
+            return False
+        return (max(recent) - min(recent)) < 0.005 and recent[-1] > 0.05
+
+    def alerts(self):
+        """Active alert strip entries, most severe first."""
+        out = []
+        gpu = self.system.get("gpu") or {}
+        if _finite(gpu.get("vram_pct")) and gpu["vram_pct"] > 90:
+            out.append({"level": "crit", "text": f"VRAM {gpu['vram_pct']:.0f}% used"})
+        if self.ctx_max and self.ctx_used / self.ctx_max > 0.9:
+            out.append({"level": "crit",
+                        "text": f"Context {100.0 * self.ctx_used / self.ctx_max:.0f}% full"})
+        if _finite(gpu.get("temp_c")) and gpu["temp_c"] > 80:
+            out.append({"level": "crit", "text": f"GPU {gpu['temp_c']} °C"})
+        if self.nan_inf:
+            out.append({"level": "crit", "text": f"NaN/Inf loss x{self.nan_inf}"})
+        if self.spike:
+            out.append({"level": "warn", "text": "Loss spike detected"})
+        if self.plateau():
+            out.append({"level": "warn", "text": "Loss plateau"})
+        if self.kv_evictions:
+            out.append({"level": "warn", "text": f"KV-cache evictions x{self.kv_evictions}"})
+        return out
+
+    def summary(self):
+        """Everything a dashboard needs, as one JSON-able dict."""
+        ctx_pct = (100.0 * self.ctx_used / self.ctx_max) if self.ctx_max else 0.0
+        kv_pct = (100.0 * self.kv_current_mb / self.kv_max_mb
+                  if self.kv_current_mb is not None and self.kv_max_mb else None)
+        loss_delta = (self.loss_train - self.loss_prev
+                      if self.loss_train is not None and self.loss_prev is not None
+                      else None)
+        total_tokens = self.tok_prompt + self.tok_generated
+        all_time_tokens = (self.all_time.get("prompt_tokens", 0)
+                           + self.all_time.get("generated_tokens", 0)
+                           + self.all_time.get("tokens", 0))
+        return {
+            "ts": self.last_ts,
+            "mode": self.mode,
+            "events": self.events,
+            "context": {
+                "prompt": self.ctx_prompt,
+                "generated": self.ctx_generated,
+                "used": self.ctx_used,
+                "free": max(0, self.ctx_max - self.ctx_used) if self.ctx_max else 0,
+                "max": self.ctx_max,
+                "pct": round(ctx_pct, 2),
+                "peak": self.ctx_peak,
+                "recent_peaks": list(self.ctx_history)[-5:],
+                "truncations": self.truncations,
+                "attention_pct": self.attention_pct,
+            },
+            "kv": {
+                "enabled": self.kv_enabled,
+                "current_mb": (round(self.kv_current_mb, 3)
+                               if self.kv_current_mb is not None else None),
+                "max_mb": round(self.kv_max_mb, 3) if self.kv_max_mb is not None else None,
+                "pct": round(kv_pct, 2) if kv_pct is not None else None,
+                "bytes_per_token": self.kv_bytes_per_token,
+                "hits": self.kv_hits,
+                "misses": self.kv_misses,
+                "evictions": self.kv_evictions,
+            },
+            "tokens": {
+                "request_prompt": self.req_prompt,
+                "request_generated": self.req_generated,
+                "request_total": self.req_prompt + self.req_generated,
+                "session_prompt": self.tok_prompt,
+                "session_generated": self.tok_generated,
+                "session_total": total_tokens,
+                "all_time": int(all_time_tokens),
+            },
+            "throughput": {
+                "tokens_per_sec": self.tps,
+                "train_tokens_per_sec": self.train_tps,
+                "batches_per_sec": self.batches_per_sec,
+                "samples_per_sec": self.samples_per_sec,
+            },
+            "latency": {
+                "step_ms": self.step_ms,
+                "forward_ms": self.forward_ms,
+                "backward_ms": self.backward_ms,
+                "optimizer_ms": self.optimizer_ms,
+                "data_wait_ms": self.data_wait_ms,
+                "ttft_ms": self.ttft_ms,
+                "prefill_tps": self.prefill_tps,
+                "decode_tps": self.decode_tps,
+                "inter_token": inter_token_stats(self.inter_tokens),
+            },
+            "sampling": {
+                "temperature": self.temperature,
+                "top_k": self.top_k,
+                "top_p": self.top_p,
+                "repetition_penalty": self.repetition_penalty,
+                "avg_generation_len": (round(sum(self.gen_lengths) / len(self.gen_lengths), 1)
+                                       if self.gen_lengths else None),
+                "stop_reasons": dict(self.stop_reasons),
+                "unique_ratio": (round(sum(self.unique_ratios) / len(self.unique_ratios), 4)
+                                 if self.unique_ratios else None),
+            },
+            "loss": {
+                "train": self.loss_train,
+                "val": self.loss_val,
+                "train_ppl": perplexity(self.loss_train),
+                "val_ppl": perplexity(self.loss_val),
+                "delta": round(loss_delta, 4) if loss_delta is not None else None,
+                "best_val": self.best_val,
+                "best_step": self.best_step,
+            },
+            "optim": {
+                "lr": self.lr,
+                "scheduled_lr": self.scheduled_lr,
+                "grad_norm_pre": self.grad_norm_pre,
+                "grad_norm_post": self.grad_norm_post,
+                "clip_events": self.clip_events,
+                "weight_decay": self.weight_decay,
+                "effective_batch": self.effective_batch,
+            },
+            "progress": {
+                "step": self.step,
+                "total_steps": self.total_steps,
+                "pct": (round(100.0 * self.step / self.total_steps, 2)
+                        if self.total_steps else None),
+                "epoch": self.epoch,
+                "eta_s": self.eta_s,
+            },
+            "health": {
+                "nan_inf": self.nan_inf,
+                "spike": self.spike,
+                "plateau": self.plateau(),
+            },
+            "model": dict(self.model),
+            "system": self.system,
+            "power": {
+                "watts": self.power_w,
+                "limit_w": self.power_limit_w,
+                "pct_of_limit": (round(100.0 * self.power_w / self.power_limit_w, 1)
+                                 if self.power_w is not None and self.power_limit_w else None),
+                "session_peak_w": round(self.power_peak, 2) if self.power_peak else None,
+                "rolling_60s_w": self.rolling_power(60.0),
+                "energy_wh": round(self.energy_wh, 4),
+                "energy_j": round(self.energy_j, 1),
+                "tokens_per_wh": tokens_per_wh(total_tokens, self.energy_wh),
+                "joules_per_1k_tokens": joules_per_k_token(total_tokens, self.energy_j),
+            },
+            "alerts": self.alerts(),
+        }
+
 
 

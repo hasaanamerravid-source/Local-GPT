@@ -377,7 +377,7 @@ def main():
     parser.add_argument("--web", action=argparse.BooleanOptionalAction, default=True,
                         help="enable web lookups (on by default; use --no-web for offline only)")
     parser.add_argument("--web-provider", default="auto",
-                        choices=["auto", "duckduckgo", "wikipedia", "stackexchange"],
+                        choices=["auto", "duckduckgo", "wikipedia", "bing", "stackexchange"],
                         help="which online provider to prefer")
     parser.add_argument("--mode", default="balanced",
                         choices=["precise", "balanced", "creative"],
@@ -401,6 +401,7 @@ def main():
         best_of=args.best_of,
         allow_web=args.web,
         web_provider=args.web_provider,
+        telemetry_path=os.path.join(HERE, "logs", "telemetry.jsonl"),
     )
     BOT.set_mode(args.mode)
 
@@ -409,7 +410,10 @@ def main():
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        server.shutdown()
+        pass
+    finally:
+        BOT.close()
+        server.server_close()
 
 
 if __name__ == "__main__":

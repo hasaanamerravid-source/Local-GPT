@@ -347,7 +347,7 @@ rate-limited and slow. A query that was rewritten on its way in (an expanded
 abbreviation, say) goes to the general engine first, because Wikipedia often
 has no article for the exact term.
 
-Force one provider with `--web-provider duckduckgo|wikipedia`. The alias table
+Force one provider with `--web-provider duckduckgo|wikipedia|bing|stackexchange`. The alias table
 in `_ALIASES` also accepts `ddg`, `duck`, `g`, `goog`, `wiki`, `simple`, and
 `web_search.PROVIDERS` includes `google` for direct calls.
 

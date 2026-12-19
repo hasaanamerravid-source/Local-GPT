@@ -34,6 +34,7 @@ Two changes are on by default because they change speed only, never the maths:
 """
 
 import math
+import time
 from dataclasses import dataclass
 
 import torch
@@ -431,14 +432,16 @@ class GPT(nn.Module):
     @torch.no_grad()
     def generate(self, idx, max_new_tokens, temperature=1.0, top_k=None,
                  top_p=None, min_p=None, repetition_penalty=1.0,
-                 no_repeat_ngram_size=0, eos_id=None):
+                 no_repeat_ngram_size=0, eos_id=None, timings=None):
         """Autoregressively sample new tokens given a starting context `idx`.
 
         Uses a KV cache, so each step costs one new token instead of a full
         re-run of the sequence. Keeps the decoding controls that stop a small
         model from looping and running past the end of its answer: a repetition
         penalty, an optional no-repeat n-gram ban, nucleus (top-p) sampling and
-        an EOS stop.
+        an EOS stop. When `timings` is a list, one millisecond figure per
+        generated token is appended to it (used by the telemetry layer to
+        report TTFT and inter-token latency).
         """
         was_training = self.training
         self.eval()
@@ -448,6 +451,7 @@ class GPT(nn.Module):
 
         try:
             for _ in range(max_new_tokens):
+                step_started = time.perf_counter()
                 # Once the cache fills the window there is no room for another
                 # key, so drop it and re-prefill from the tail of the sequence.
                 # This keeps the old sliding-window behaviour: a request for more
@@ -500,6 +504,8 @@ class GPT(nn.Module):
                     next_id = torch.multinomial(probs, num_samples=1)
 
                 idx = torch.cat((idx, next_id), dim=1)
+                if timings is not None:
+                    timings.append(round((time.perf_counter() - step_started) * 1000, 3))
 
                 if eos_id is not None and (next_id == eos_id).all():
                     break

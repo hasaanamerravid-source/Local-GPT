@@ -298,57 +298,57 @@ block_size: 256 | batch: 12 | grad_accum: 3 | starting at step 0
 The effective batch is `batch_size × block_size × grad_accum` = 12 × 256 × 3
 = 9,216 tokens per optimizer step.
 
-### Use `--precision fp16`, not the default
+### Precision on Pascal: fp16, never bf16
 
-This is the important one.
+`torch.cuda.is_bf16_supported()` returns True on a Pascal GPU even though the
+hardware has no native bfloat16 support: it means "can run", not "runs fast".
+The trainer therefore checks the compute capability explicitly (bf16 needs
+8.0+, the Quadro P600 is 6.1), so `--precision auto` now resolves to **fp16**
+on this card, and an explicit `--precision bf16` is downgraded with a warning.
+On an Ampere or newer card, auto picks bf16.
 
-`--precision auto` resolves the dtype with:
+`--precision fp16` enables the `GradScaler`, which stops the small gradients a
+tiny model produces from underflowing to zero. **fp32 is a perfectly fine
+choice here too**: the P600 has no Tensor Cores, so fp16 buys only ~8% on this
+model (measured below), while fp32 removes any NaN/underflow risk.
 
-```python
-def resolve_precision(requested, device):
-    if requested != "auto":
-        return requested
-    if device == "cuda":
-        if torch.cuda.is_bf16_supported():
-            return "bf16"
-        return "fp16"
-    return "fp32"          # CPU autocast is not a reliable speed-up; stay exact
-```
+### Measured on the Quadro P600 (2 GB)
 
-`torch.cuda.is_bf16_supported()` defaults to `including_emulation=True`, so
-on a Pascal GPU it returns **True** even though the hardware has no native
-bfloat16 support. PyTorch then emulates bf16 in software, which on a Pascal
-card runs roughly **five times slower** than fp16.
+`python vram_probe.py` measures peak VRAM and throughput with the real model
+(micro-batch 4 x block 256 x accumulation 8 = 8,192 tokens per optimizer step,
+RMSNorm + RoPE + SwiGLU, tied embeddings):
 
-So on a Pascal GPU, pass `--precision fp16` explicitly:
+| config | params | peak reserved | tok/s |
+|---|---|---|---|
+| 6L / 6H / 384D, fp16 | 12,218,496 | 486 MB | 5,663 |
+| 6L / 6H / 384D, fp32 | 12,218,496 | 558 MB | 5,339 |
+| 6L / 8H / 320D, fp16 | 8,953,792 | 386 MB | 5,721 |
+| 8L / 8H / 512D, fp16 + `--grad-checkpoint` | 27,838,976 | 658 MB | 2,159 |
 
-```powershell
-python train_lm.py --minutes 45 --precision fp16
-```
+The desktop itself already uses ~680 MB of the 2 GB, leaving ~1.4 GB - so every
+configuration above fits, the 28M one thanks to gradient checkpointing. Rough
+runtime: 100M tokens at ~5,600 tok/s is about 5 hours; the 28M config takes
+about 13 hours for the same token count.
 
-On an Ampere or newer card (compute capability 8.0 and up) `--precision
-auto` picks bf16 correctly and there is nothing to change. On CPU,
-`--precision auto` resolves to `fp32`, because CPU autocast is not a
-reliable speed-up.
+### Windows 10 + 2 GB: troubleshooting
 
-`--precision fp16` also enables the `GradScaler`, which stops the small
-gradients a tiny model produces from underflowing to zero.
-
-### Measured throughput
-
-The 16-layer configuration on the Quadro P600 with `--precision fp16` runs at
-about **2,800 tokens per second**:
-
-```
-step      5 | loss 8.214 | lr 1.00e-05 | 2,820 tok/s |    16s
-step     10 | loss 7.984 | lr 2.00e-05 | 2,898 tok/s |    32s
-step     20 | loss 7.842 | lr 4.00e-05 | 2,788 tok/s |    65s
-step     30 | loss 7.671 | lr 6.00e-05 | 2,833 tok/s |    97s
-step     50 | loss 7.144 | lr 1.00e-04 | 2,803 tok/s |   163s
-```
-
-For comparison, the older 4-layer checkpoint runs at roughly 17,000 tokens
-per second on the same card.
+* **CUDA out of memory**: halve `--batch-size` and double `--grad-accum` (the
+  effective batch is unchanged), add `--grad-checkpoint`, or lower
+  `--block-size`. Check `nvidia-smi` first - a browser or video can be holding
+  hundreds of MB.
+* **Display overhead**: the card also drives the monitor, so 600-800 MB is
+  normal before any training. Close Chrome/game launchers for a long run.
+* **TDR / "display driver stopped responding"**: Windows resets the GPU if one
+  kernel runs for ~2 seconds. This training's kernels are short, but if you
+  raise `--block-size` far beyond the card's comfort, lower it; a machine-wide
+  `TdrDelay` registry increase is the last resort.
+* **8 GB RAM thrashing**: the token files are memory-mapped, so keep them on a
+  local disk, close other apps, and prefer smaller `*.bin` shards (the
+  `--train-mb` / `--wiki-mb` budgets in `prepare_data.py` control their size).
+* **NaN loss in fp16**: make sure the GradScaler path is active (it is with
+  `--precision fp16`), lower `--lr`, keep `--warmup`, and rely on gradient
+  clipping (already applied). Switching to `--precision fp32` costs ~8% here
+  and removes the whole class of problem.
 
 ### Keeping the effective batch the same
 

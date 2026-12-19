@@ -310,6 +310,36 @@ def test_attachment_summary_once_per_message():
     check("the summary is shown once", reply.count("I've read 1 attached file"), 1)
 
 
+def test_vision_optional():
+    print("optional vision api")
+    import vision
+
+    os.environ.pop("GOOGLE_VISION_API_KEY", None)
+    check("no key -> disabled", vision.enabled(), False)
+    check("no key -> no image text", vision.describe_image(b"fake png"), None)
+    check("an image is recognised", vision.is_image("cat.png", b"x"), True)
+    check("a text file is not an image", vision.is_image("notes.txt", b"x"), False)
+
+    body = {"responses": [{"labelAnnotations": [{"description": "cat"}],
+                           "fullTextAnnotation": {"text": "hello"}}]}
+    out = vision._format_response(body)
+    check_true("labels formatted", "cat" in out)
+    check_true("ocr text formatted", "hello" in out)
+    check("an empty response is None", vision._format_response({"responses": [{}]}), None)
+
+    # With a key, the HTTP call is stubbed out - nothing leaves the machine.
+    original_post = vision._post
+    vision._post = lambda payload, timeout=20.0: {
+        "responses": [{"labelAnnotations": [{"description": "dog"}]}]}
+    os.environ["GOOGLE_VISION_API_KEY"] = "test-key"
+    try:
+        check_true("with a key the image is described",
+                   "dog" in (vision.describe_image(b"img") or ""))
+    finally:
+        os.environ.pop("GOOGLE_VISION_API_KEY", None)
+        vision._post = original_post
+
+
 def test_export_session():
     print("export session")
     import io
@@ -355,6 +385,7 @@ if __name__ == "__main__":
     test_edge_case_attachments_no_crash()
     test_binary_attachment_no_summary()
     test_attachment_summary_once_per_message()
+    test_vision_optional()
     test_export_session()
     print()
     print(f"{PASS} passed, {FAIL} failed")

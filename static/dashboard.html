@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>local-gpt · monitor</title>
+<style>
+  :root {
+    --bg: #121211; --panel: #1b1b19; --panel-2: #232320; --border: rgba(255, 255, 255, .09);
+    --text: #eceae4; --muted: #a3a096; --dim: #74716a;
+    --accent: #f08a3c; --good: #6fbf73; --warn: #e3b341; --crit: #e5534b;
+    --prompt: #f08a3c; --gen: #c9a7f5; --free: #2b2b28;
+    --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(1200px 500px at 50% -20%, #221a12 0%, var(--bg) 60%);
+    color: var(--text); font: 14px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    padding: 18px 22px 40px;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.2px; }
+  .brand .mark { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(140deg, var(--accent), #b18cff); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); display: inline-block; }
+  .dot.on { background: var(--good); box-shadow: 0 0 8px 1px rgba(63,185,80,.55); }
+  .dot.off { background: var(--crit); }
+  #connLabel { color: var(--muted); font-size: 12.5px; font-weight: 400; }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .controls label { color: var(--muted); font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; }
+  select, button {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 12.5px; cursor: pointer;
+  }
+  select:hover, button:hover { border-color: #37404d; }
+  button:active { transform: translateY(1px); }
+  button.on { border-color: var(--accent); color: var(--accent); }
+  .alerts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; min-height: 4px; }
+  .alert { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid; }
+  .alert.warn { color: var(--warn); border-color: rgba(210,153,34,.45); background: rgba(210,153,34,.08); }
+  .alert.crit { color: var(--crit); border-color: rgba(248,81,73,.5); background: rgba(248,81,73,.08); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .kpi .k { color: var(--muted); font-size: 10.5px; letter-spacing: .5px; text-transform: uppercase; }
+  .kpi .v { font: 600 17px/1.35 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.2px; }
+  .kpi .s { color: var(--dim); font-size: 11px; font-family: var(--mono); }
+  .bars { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .bars { grid-template-columns: 1fr; } }
+  .system-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .card.mini { padding: 10px 12px; }
+  .cores { display: flex; gap: 3px; height: 18px; margin: 2px 0 4px; }
+  .core { flex: 1; background: var(--panel-2); border-radius: 2px; position: relative; overflow: hidden; }
+  .core i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); border-radius: 2px; transition: height .25s ease; }
+  .meter > div { transition: width .3s ease; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .bar-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .bar-head .name { font-weight: 600; font-size: 12.5px; }
+  .bar-head .val { color: var(--muted); font: 12px var(--mono); }
+  .segbar { display: flex; height: 18px; border-radius: 6px; overflow: hidden; background: var(--free); }
+  .segbar .seg { height: 100%; transition: width .3s ease; }
+  .segbar .prompt { background: var(--prompt); }
+  .segbar .gen { background: var(--gen); }
+  .segbar .free { background: var(--free); flex: 1; }
+  .segbar.ok { box-shadow: 0 0 0 1px rgba(63,185,80,.35); }
+  .segbar.warn { box-shadow: 0 0 0 1px rgba(210,153,34,.55); }
+  .segbar.crit { box-shadow: 0 0 0 1px rgba(248,81,73,.65); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 11.5px; margin-top: 7px; }
+  .legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+  .meter { height: 18px; border-radius: 6px; background: var(--free); overflow: hidden; }
+  .meter > div { height: 100%; background: linear-gradient(90deg, var(--accent), #b18cff); transition: width .3s ease; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 10px; }
+  .chart-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px 6px; }
+  .chart-card h3 { margin: 2px 0 6px; font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .chart-card h3 span { color: var(--dim); font-weight: 400; }
+  .chart-card canvas { width: 100%; height: 150px; display: block; }
+  .chart-card .legend { margin: 4px 0 2px; }
+  footer { color: var(--dim); font-size: 11.5px; margin-top: 18px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .mono { font-family: var(--mono); }
+  .na { color: var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark"></span> local-gpt monitor
+    <span class="dot" id="connDot"></span><span id="connLabel">connecting…</span>
+  </div>
+  <div class="controls">
+    <label>Refresh <select id="interval">
+      <option value="0.5">0.5 s</option><option value="1" selected>1 s</option>
+      <option value="2">2 s</option><option value="5">5 s</option></select></label>
+    <label>Points <select id="points">
+      <option value="60">60</option><option value="120" selected>120</option>
+      <option value="300">300</option></select></label>
+    <label>Mode <select id="modeFilter">
+      <option value="all">All</option><option value="train">Training</option>
+      <option value="infer">Inference</option></select></label>
+    <button id="pauseBtn" type="button">Pause</button>
+    <button id="resetBtn" type="button">Reset session</button>
+    <button id="exportCsv" type="button">Export CSV</button>
+    <button id="exportJson" type="button">Export JSON</button>
+  </div>
+</header>
+
+<div class="alerts" id="alerts"></div>
+<section class="kpis" id="kpis"></section>
+
+<section class="bars">
+  <div class="card">
+    <div class="bar-head"><span class="name">Context window</span><span class="val" id="ctxLabel">0 / 0 tokens</span></div>
+    <div class="segbar" id="ctxBar">
+      <span class="seg prompt" id="ctxPrompt" style="width:0%"></span>
+      <span class="seg gen" id="ctxGen" style="width:0%"></span>
+      <span class="seg free"></span>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--prompt)"></i>Prompt <b id="ctxPromptN">0</b></span>
+      <span><i style="background:var(--gen)"></i>Generated <b id="ctxGenN">0</b></span>
+      <span><i style="background:var(--free)"></i>Free <b id="ctxFreeN">0</b></span>
+      <span>Attention footprint <b id="ctxAttn">–</b></span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="bar-head"><span class="name">KV cache</span><span class="val" id="kvLabel">–</span></div>
+    <div class="meter"><div id="kvFill" style="width:0%"></div></div>
+    <div class="legend">
+      <span>Bytes/token <b id="kvBpt">–</b></span>
+      <span>Hits <b id="kvHits">0</b> · Misses <b id="kvMisses">0</b> · Evictions <b id="kvEvict">0</b></span>
+    </div>
+  </div>
+</section>
+
+<section class="system-row">
+  <div class="card mini">
+    <div class="bar-head"><span class="name">CPU</span><span class="val" id="cpuLabel">–</span></div>
+    <div class="cores" id="coreBars"></div>
+    <div class="legend"><span>Process <b id="procCpu">–</b> · RSS <b id="procRss">–</b></span></div>
+  </div>
+  <div class="card mini">
+    <div class="bar-head"><span class="name">System RAM</span><span class="val" id="ramLabel">–</span></div>
+    <div class="meter"><div id="ramFill" style="width:0%"></div></div>
+    <div class="legend"><span id="ramLegend">–</span></div>
+  </div>
+  <div class="card mini">
+    <div class="bar-head"><span class="name">VRAM</span><span class="val" id="vramLabel">–</span></div>
+    <div class="meter"><div id="vramFill" style="width:0%"></div></div>
+    <div class="legend"><span id="vramLegend">–</span></div>
+  </div>
+  <div class="card mini">
+    <div class="bar-head"><span class="name">Disk</span><span class="val" id="diskLabel">–</span></div>
+    <div class="meter"><div id="diskFill" style="width:0%"></div></div>
+    <div class="legend"><span id="diskLegend">–</span></div>
+  </div>
+</section>
+
+<section class="charts">
+  <div class="chart-card"><h3>Context window % <span>&amp; KV cache MB</span></h3>
+    <canvas id="chart-context"></canvas>
+    <div class="legend"><span><i style="background:#f08a3c"></i>Context %</span><span><i style="background:#c9a7f5"></i>KV MB</span></div></div>
+  <div class="chart-card"><h3>Power W <span>&amp; GPU temp °C</span></h3>
+    <canvas id="chart-power"></canvas>
+    <div class="legend"><span><i style="background:#e3b341"></i>Power W</span><span><i style="background:#e5534b"></i>Temp °C</span></div></div>
+  <div class="chart-card"><h3>Tokens/s <span>&amp; step / inter-token ms</span></h3>
+    <canvas id="chart-speed"></canvas>
+    <div class="legend"><span><i style="background:#6fbf73"></i>Tok/s</span><span><i style="background:#7cc7ff"></i>Step ms</span><span><i style="background:#c9a7f5"></i>ITL ms</span></div></div>
+  <div class="chart-card"><h3>Loss <span>&amp; learning rate</span></h3>
+    <canvas id="chart-loss"></canvas>
+    <div class="legend"><span><i style="background:#f08a3c"></i>Train</span><span><i style="background:#c9a7f5"></i>Val</span><span><i style="background:#e3b341"></i>LR ×1e4</span></div></div>
+  <div class="chart-card"><h3>VRAM MB <span>&amp; system RAM GB</span></h3>
+    <canvas id="chart-mem"></canvas>
+    <div class="legend"><span><i style="background:#6fbf73"></i>Allocated</span><span><i style="background:#7cc7ff"></i>Reserved</span><span><i style="background:#c9a7f5"></i>Total</span><span><i style="background:#e3b341"></i>RAM GB</span></div></div>
+</section>
+
+<footer>
+  <span class="mono" id="footLog">log: –</span>
+  <span class="mono" id="footModel">model: –</span>
+  <span class="mono" id="footUptime">uptime: –</span>
+  <span class="mono">chat UI (when hosted): <a href="http://localhost:8766" target="_blank" rel="noopener" style="color:var(--accent)">localhost:8766</a></span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ------------------------------------------------------------ helpers -- */
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function fmt(v, digits) {
+    if (!isNum(v)) return "–";
+    if (Math.abs(v) >= 1e6) return (v / 1e6).toFixed(2) + "M";
+    if (Math.abs(v) >= 1e4) return (v / 1e3).toFixed(1) + "k";
+    return digits === 0 ? Math.round(v).toLocaleString() : v.toFixed(digits);
+  }
+  function int(v) { return isNum(v) ? Math.round(v).toLocaleString() : "–"; }
+  function pct(v) { return isNum(v) ? v.toFixed(1) + "%" : "–"; }
+  function colorFor(p) { return p > 90 ? "var(--crit)" : p > 70 ? "var(--warn)" : "var(--good)"; }
+
+  /* --------------------------------------------------------------- charts -- */
+  function LineChart(canvas, specs) {
+    var self = this;
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.specs = specs;
+    this.data = {};
+    specs.forEach(function (s) { self.data[s.key] = []; });
+    this.maxPoints = 120;
+    this._resize();
+    window.addEventListener("resize", function () { self._resize(); self.draw(); });
+  }
+  LineChart.prototype._resize = function () {
+    var dpr = window.devicePixelRatio || 1;
+    var rect = this.canvas.getBoundingClientRect();
+    this.w = Math.max(120, rect.width || this.canvas.clientWidth || 400);
+    this.h = Math.max(80, rect.height || this.canvas.clientHeight || 150);
+    this.canvas.width = Math.round(this.w * dpr);
+    this.canvas.height = Math.round(this.h * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  LineChart.prototype.push = function (values) {
+    var self = this;
+    this.specs.forEach(function (s) {
+      var arr = self.data[s.key];
+      var v = values[s.key];
+      arr.push(isNum(v) ? v : null);
+      while (arr.length > self.maxPoints) arr.shift();
+    });
+  };
+  LineChart.prototype.setMaxPoints = function (n) {
+    var self = this;
+    this.maxPoints = n;
+    this.specs.forEach(function (s) {
+      while (self.data[s.key].length > n) self.data[s.key].shift();
+    });
+  };
+  LineChart.prototype.clear = function () {
+    var self = this;
+    this.specs.forEach(function (s) { self.data[s.key] = []; });
+    this.draw();
+  };
+  LineChart.prototype._range = function (axis) {
+    var self = this, min = Infinity, max = -Infinity;
+    this.specs.forEach(function (s) {
+      if ((s.axis || "left") !== axis) return;
+      self.data[s.key].forEach(function (v) {
+        if (!isNum(v)) return;
+        min = Math.min(min, v); max = Math.max(max, v);
+      });
+    });
+    if (min === Infinity) return [0, 1];
+    if (max - min < 1e-9) { var pad = Math.max(1, Math.abs(max) * 0.1); return [min - pad, max + pad]; }
+    return [min, max];
+  };
+  LineChart.prototype.draw = function () {
+    var ctx = this.ctx, W = this.w, H = this.h, self = this;
+    ctx.clearRect(0, 0, W, H);
+    var padL = 42, padR = 42, padT = 8, padB = 16;
+    var plotW = Math.max(10, W - padL - padR), plotH = Math.max(10, H - padT - padB);
+    var left = this._range("left"), right = this._range("right");
+    ctx.strokeStyle = "rgba(255,255,255,.06)";
+    ctx.fillStyle = "#74716a";
+    ctx.font = "10px ui-monospace, Consolas, monospace";
+    ctx.lineWidth = 1;
+    for (var g = 0; g <= 4; g++) {
+      var y = padT + plotH * g / 4;
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+      var lv = left[1] - (left[1] - left[0]) * g / 4;
+      var rv = right[1] - (right[1] - right[0]) * g / 4;
+      ctx.textAlign = "right"; ctx.fillText(fmt(lv, 1), padL - 5, y + 3);
+      var rightSpec = self.specs.filter(function (s) { return s.axis === "right"; })[0];
+      var sameRange = Math.abs(left[0] - right[0]) < 1e-9 && Math.abs(left[1] - right[1]) < 1e-9;
+      if (rightSpec && !sameRange) {
+        ctx.fillStyle = rightSpec.color; ctx.textAlign = "left";
+        ctx.fillText(fmt(rv, 1), padL + plotW + 5, y + 3);
+        ctx.fillStyle = "#74716a";
+      }
+    }
+    this.specs.forEach(function (spec) {
+      var arr = self.data[spec.key], axis = spec.axis || "left";
+      var range = axis === "right" ? right : left;
+      var span = Math.max(1e-9, range[1] - range[0]);
+      ctx.strokeStyle = spec.color; ctx.lineWidth = 1.6; ctx.beginPath();
+      var started = false;
+      for (var i = 0; i < arr.length; i++) {
+        var v = arr[i];
+        if (!isNum(v)) { started = false; continue; }
+        var x = padL + (arr.length <= 1 ? plotW : plotW * i / (arr.length - 1));
+        var y = padT + plotH * (1 - (v - range[0]) / span);
+        if (!started) { ctx.moveTo(x, y); started = true; } else { ctx.lineTo(x, y); }
+      }
+      ctx.stroke();
+    });
+  };
+
+  var charts = {
+    context: new LineChart($("chart-context"), [
+      { key: "ctx", color: "#f08a3c" }, { key: "kv", color: "#c9a7f5", axis: "right" }]),
+    power: new LineChart($("chart-power"), [
+      { key: "power", color: "#e3b341" }, { key: "temp", color: "#e5534b", axis: "right" }]),
+    speed: new LineChart($("chart-speed"), [
+      { key: "tps", color: "#6fbf73" }, { key: "step", color: "#7cc7ff", axis: "right" },
+      { key: "itl", color: "#c9a7f5", axis: "right" }]),
+    loss: new LineChart($("chart-loss"), [
+      { key: "train", color: "#f08a3c" }, { key: "val", color: "#c9a7f5" },
+      { key: "lr", color: "#e3b341", axis: "right" }]),
+    mem: new LineChart($("chart-mem"), [
+      { key: "alloc", color: "#6fbf73" }, { key: "reserved", color: "#7cc7ff" },
+      { key: "total", color: "#c9a7f5" }, { key: "ram", color: "#e3b341", axis: "right" }])
+  };
+  function allCharts(fn) { Object.keys(charts).forEach(function (k) { fn(charts[k]); }); }
+
+  /* --------------------------------------------------------------- state -- */
+  var summary = {};
+  var paused = false;
+  var source = null;
+  var lastPayload = null;
+
+  function connect() {
+    if (source) { source.close(); source = null; }
+    if (paused) return;
+    var interval = $("interval").value;
+    source = new EventSource("/events?interval=" + encodeURIComponent(interval));
+    source.onopen = function () { setConn(true); };
+    source.onerror = function () { setConn(false); };
+    source.onmessage = function (ev) {
+      try { handle(JSON.parse(ev.data)); } catch (e) { /* ignore one bad frame */ }
+    };
+  }
+  function setConn(ok) {
+    $("connDot").className = "dot " + (ok ? "on" : "off");
+    $("connLabel").textContent = ok ? "live" : (paused ? "paused" : "reconnecting…");
+  }
+
+  function handle(payload) {
+    if (!payload || !payload.summary) return;
+    lastPayload = payload;
+    summary = payload.summary;
+    if (payload.type === "hello" && payload.backfill) {
+      var bf = payload.backfill;
+      if (!charts.loss.data.train.length && bf.loss) {
+        bf.loss.forEach(function (v, i) {
+          charts.loss.data.train.push(v);
+          charts.loss.data.val.push(bf.val && isNum(bf.val[i]) ? bf.val[i] : null);
+          charts.loss.data.lr.push(null);
+        });
+      }
+    }
+    if ($("modeFilter").value !== "all" && summary.mode && summary.mode !== $("modeFilter").value) {
+      renderTop(); return;             // keep the KPI strip live, freeze the series
+    }
+    pushPoint();
+    renderAll();
+  }
+
+  function pushPoint() {
+    var c = summary.context || {}, kv = summary.kv || {}, p = summary.power || {},
+        l = summary.latency || {}, lo = summary.loss || {}, t = summary.tokens || {},
+        tr = summary.throughput || {}, sys = summary.system || {},
+        gpu = sys.gpu || {}, ram = sys.ram || {};
+    charts.context.push({ ctx: c.max ? 100 * (c.used || 0) / c.max : null, kv: kv.current_mb });
+    charts.power.push({ power: p.watts, temp: gpu.temp_c });
+    charts.speed.push({ tps: tr.tokens_per_sec, step: l.step_ms,
+                        itl: l.inter_token ? l.inter_token.mean : null });
+    charts.loss.push({ train: lo.train, val: lo.val,
+                       lr: isNum(summary.optim && summary.optim.lr) ? summary.optim.lr * 1e4 : null });
+    charts.mem.push({ alloc: gpu.torch_allocated_mb, reserved: gpu.torch_reserved_mb,
+                      total: gpu.vram_total_mb, ram: ram.used_gb });
+  }
+
+  /* ------------------------------------------------------------ rendering -- */
+  var KPIS = [
+    ["Tok/s", function (s) { return fmt((s.throughput || {}).tokens_per_sec, 1); },
+     function (s) { var t = s.throughput || {}; return t.train_tokens_per_sec ? "train " + fmt(t.train_tokens_per_sec, 1) : "decode"; }],
+    ["Context used", function (s) { var c = s.context || {}; return pct(c.pct); },
+     function (s) { var c = s.context || {}; return (c.used || 0) + " / " + (c.max || 0); }],
+    ["Total tokens", function (s) { var t = s.tokens || {}; return int(t.session_total); },
+     function (s) { var t = s.tokens || {}; return "all-time " + int(t.all_time); }],
+    ["TTFT / Step", function (s) { var l = s.latency || {}; return l.ttft_ms != null ? fmt(l.ttft_ms, 1) + " ms" : (l.step_ms != null ? fmt(l.step_ms, 1) + " ms" : "–"); },
+     function (s) { var l = s.latency || {}; return "step " + (l.step_ms != null ? fmt(l.step_ms, 1) : "–") + " ms"; }],
+    ["Power", function (s) { var p = s.power || {}; return p.watts != null ? fmt(p.watts, 1) + " W" : "N/A"; },
+     function (s) { var p = s.power || {}; return p.pct_of_limit != null ? p.pct_of_limit + "% of limit" : "no sensor"; }],
+    ["Energy", function (s) { var p = s.power || {}; return fmt(p.energy_wh, 3) + " Wh"; },
+     function (s) { var p = s.power || {}; return p.tokens_per_wh != null ? fmt(p.tokens_per_wh, 1) + " tok/Wh" : fmt(p.energy_j, 0) + " J"; }],
+    ["GPU util", function (s) { var g = (s.system || {}).gpu || {}; return pct(g.util_pct); },
+     function (s) { var g = (s.system || {}).gpu || {}; return g.name || g.reason || "N/A"; }],
+    ["VRAM used", function (s) { var g = (s.system || {}).gpu || {}; return g.vram_used_mb != null ? fmt(g.vram_used_mb, 0) + " MB" : "N/A"; },
+     function (s) { var g = (s.system || {}).gpu || {}; return g.vram_total_mb ? pct(g.vram_pct) + " of " + fmt(g.vram_total_mb, 0) + " MB" : ""; }],
+    ["GPU temp", function (s) { var g = (s.system || {}).gpu || {}; return g.temp_c != null ? g.temp_c + " °C" : "N/A"; },
+     function (s) { var g = (s.system || {}).gpu || {}; return g.sm_clock_mhz ? g.sm_clock_mhz + " MHz · P" + g.pstate : ""; }],
+    ["Loss / PPL", function (s) { var l = s.loss || {}; return l.train != null ? fmt(l.train, 3) : "–"; },
+     function (s) { var l = s.loss || {}; return "ppl " + (l.train_ppl != null ? fmt(l.train_ppl, 1) : "–") + (l.val != null ? " · val " + fmt(l.val, 3) : ""); }]
+  ];
+  function renderKpis() {
+    var root = $("kpis");
+    if (!root.children.length) {
+      KPIS.forEach(function (spec) {
+        var card = document.createElement("div"); card.className = "kpi";
+        card.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+        root.appendChild(card);
+      });
+    }
+    KPIS.forEach(function (spec, i) {
+      var card = root.children[i];
+      card.children[0].textContent = spec[0];
+      card.children[1].textContent = spec[1](summary);
+      card.children[2].textContent = spec[2](summary);
+    });
+  }
+  function renderSystem() {
+    var sys = summary.system || {}, gpu = sys.gpu || {}, cpu = sys.cpu || {},
+        ram = sys.ram || {}, disk = sys.disk || {};
+    $("cpuLabel").textContent = (isNum(cpu.pct) ? pct(cpu.pct) : "N/A") +
+      (isNum(cpu.freq_mhz) ? " · " + Math.round(cpu.freq_mhz) + " MHz" : "");
+    var cores = $("coreBars"), per = cpu.per_core || [];
+    if (cores.children.length !== per.length) {
+      cores.innerHTML = "";
+      per.forEach(function () {
+        var c = document.createElement("span"); c.className = "core";
+        c.innerHTML = "<i></i>"; cores.appendChild(c);
+      });
+    }
+    per.forEach(function (v, i) {
+      var bar = cores.children[i] && cores.children[i].firstChild;
+      if (bar) bar.style.height = Math.max(0, Math.min(100, v || 0)) + "%";
+    });
+    $("procCpu").textContent = isNum(cpu.process_cpu_pct) ? pct(cpu.process_cpu_pct) : "–";
+    $("procRss").textContent = isNum(ram.process_rss_mb) ? fmt(ram.process_rss_mb, 0) + " MB" : "–";
+
+    $("ramLabel").textContent = isNum(ram.used_gb)
+      ? ram.used_gb.toFixed(1) + " / " + ram.total_gb.toFixed(1) + " GB" : "N/A";
+    $("ramFill").style.width = Math.min(100, ram.pct || 0) + "%";
+    $("ramLegend").textContent = "swap " + (isNum(ram.swap_used_mb) ? fmt(ram.swap_used_mb, 0) + " MB" : "N/A");
+
+    var vramPct = gpu.vram_pct || 0;
+    $("vramLabel").textContent = isNum(gpu.vram_used_mb)
+      ? fmt(gpu.vram_used_mb, 0) + " / " + fmt(gpu.vram_total_mb, 0) + " MB" : "N/A";
+    $("vramFill").style.width = Math.min(100, vramPct) + "%";
+    $("vramFill").style.background = vramPct > 90 ? "var(--crit)" : "";
+    $("vramLegend").textContent = isNum(gpu.torch_allocated_mb)
+      ? "torch " + fmt(gpu.torch_allocated_mb, 0) + " MB · reserved " + fmt(gpu.torch_reserved_mb, 0)
+      : "util " + pct(gpu.util_pct) + " · " + (gpu.name || "N/A");
+
+    var used = disk.used_gb || 0, free = disk.free_gb || 0, total = used + free;
+    $("diskLabel").textContent = isNum(disk.free_gb) ? disk.free_gb.toFixed(1) + " GB free" : "N/A";
+    $("diskFill").style.width = total ? Math.min(100, 100 * used / total) + "%" : "0%";
+    $("diskLegend").textContent = "read " + (isNum(disk.read_mb_s) ? disk.read_mb_s.toFixed(1) : "–") +
+      " · write " + (isNum(disk.write_mb_s) ? disk.write_mb_s.toFixed(1) : "–") + " MB/s";
+  }
+  function renderTop() { renderKpis(); renderContext(); renderKv(); renderSystem(); renderAlerts(); renderFooter(); }
+
+  function renderContext() {
+    var c = summary.context || {}, max = c.max || 0, used = c.used || 0;
+    var p = max ? 100 * (c.prompt || 0) / max : 0, g = max ? 100 * (c.generated || 0) / max : 0;
+    $("ctxPrompt").style.width = p + "%";
+    $("ctxGen").style.width = g + "%";
+    var bar = $("ctxBar"), pctUsed = max ? 100 * used / max : 0;
+    bar.className = "segbar " + (pctUsed > 90 ? "crit" : pctUsed > 70 ? "warn" : "ok");
+    $("ctxLabel").textContent = used + " / " + max + " tokens (" + pctUsed.toFixed(1) + "%)";
+    $("ctxPromptN").textContent = int(c.prompt);
+    $("ctxGenN").textContent = int(c.generated);
+    $("ctxFreeN").textContent = int(c.free);
+    $("ctxAttn").textContent = pct(c.attention_pct);
+  }
+  function renderKv() {
+    var kv = summary.kv || {};
+    $("kvLabel").textContent = kv.enabled === false ? "disabled"
+      : (kv.current_mb != null ? kv.current_mb.toFixed(3) + " / " + (kv.max_mb != null ? kv.max_mb.toFixed(3) : "–") + " MB (" + pct(kv.pct) + ")" : "–");
+    $("kvFill").style.width = Math.min(100, kv.pct || 0) + "%";
+    $("kvBpt").textContent = kv.bytes_per_token != null ? int(kv.bytes_per_token) + " B" : "–";
+    $("kvHits").textContent = int(kv.hits || 0);
+    $("kvMisses").textContent = int(kv.misses || 0);
+    $("kvEvict").textContent = int(kv.evictions || 0);
+  }
+  function renderAlerts() {
+    var root = $("alerts");
+    root.innerHTML = "";
+    (summary.alerts || []).forEach(function (a) {
+      var el = document.createElement("span");
+      el.className = "alert " + (a.level === "crit" ? "crit" : "warn");
+      el.textContent = a.text;
+      root.appendChild(el);
+    });
+  }
+  function renderFooter() {
+    var m = summary.model || {};
+    $("footLog").textContent = "log: " + (lastPayload && lastPayload.log ? lastPayload.log : "–");
+    $("footModel").textContent = "model: " + (m.name || "–") + (m.n_layers ? " · " + m.n_layers + "L/" + m.d_model + "d/" + m.n_heads + "h" : "") + (m.dtype ? " · " + m.dtype : "");
+    $("footUptime").textContent = "uptime: " + (lastPayload && isNum(lastPayload.uptime_s) ? lastPayload.uptime_s + " s" : "–");
+  }
+  function renderAll() {
+    renderTop();
+    allCharts(function (chart) { chart.draw(); });
+  }
+
+  /* -------------------------------------------------------------- controls -- */
+  $("interval").addEventListener("change", connect);
+  $("points").addEventListener("change", function () {
+    var n = parseInt($("points").value, 10) || 120;
+    allCharts(function (chart) { chart.setMaxPoints(n); chart.draw(); });
+  });
+  $("modeFilter").addEventListener("change", function () { renderAll(); });
+  $("pauseBtn").addEventListener("click", function () {
+    paused = !paused;
+    this.textContent = paused ? "Resume" : "Pause";
+    this.classList.toggle("on", paused);
+    if (paused) { if (source) source.close(); source = null; setConn(false); }
+    else connect();
+  });
+  $("resetBtn").addEventListener("click", function () {
+    fetch("/api/reset", { method: "POST" }).catch(function () {});
+    allCharts(function (chart) { chart.clear(); });
+    summary = {};
+    renderAll();
+  });
+  $("exportCsv").addEventListener("click", function () { window.location = "/api/export?format=csv"; });
+  $("exportJson").addEventListener("click", function () { window.location = "/api/export?format=json"; });
+
+  renderAll();
+  connect();
+})();
+</script>
+</body>
+</html>

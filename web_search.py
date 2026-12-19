@@ -22,18 +22,21 @@ Provider chain (`provider="auto"`):
   programming questions, which it answers with real voted content even while
   the scraped engines throttle this machine.
 * Google is tried last with browser-like headers. It can answer with a consent
-  or JavaScript page, so it degrades gracefully to nothing - and because it is
-  the slowest of the providers, it should not stand between the user and an
-  answer.
+  or JavaScript page, so it degrades gracefully to nothing.
+* Bing is available on request (`--web-provider bing`) but is deliberately not
+  in the automatic chain: its scraped SERP is personalised and can return
+  confidently irrelevant results from some networks.
 
 All providers return a list of ``{"title", "url", "snippet", "provider"}` dicts.
 `search()` never raises: on total failure it returns an empty list and
 `last_error()` explains what happened.
 """
 
+import base64
 import html
 import json
 import re
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -44,6 +47,18 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 )
+
+# Wikipedia's API checks the user agent: a *spoofed browser* UA from an
+# automated client is answered with HTTP 429 ("we suspect this request is
+# automated"), while an honest client UA is served normally. So the API calls
+# identify the project instead of pretending to be Chrome.
+WIKI_USER_AGENT = "local-gpt/1.0 (offline assistant; python-urllib)"
+# ...and it rate-limits by volume too, so requests are spaced out and a 429
+# parks the provider for a while instead of hammering it.
+WIKI_MIN_INTERVAL = 0.5
+WIKI_COOLDOWN = 120.0
+_WIKI = {"blocked_until": 0.0, "last_call": 0.0}
+_WIKI_LOCK = threading.Lock()
 
 # A fully browser-like header set for Google, which is picky about them.
 _GOOGLE_HEADERS = {
@@ -78,6 +93,8 @@ def last_error():
 
 def clear_cache():
     _CACHE.clear()
+    _WIKI["blocked_until"] = 0.0
+    _WIKI["last_call"] = 0.0
 
 
 # ---------------------------------------------------------------------------
@@ -590,14 +607,111 @@ def _google(query, limit, timeout):
 
 
 # ---------------------------------------------------------------------------
+# provider: Bing
+# ---------------------------------------------------------------------------
+
+_BING_BLOCK_RE = re.compile(r'<li class="b_algo"', re.I)
+_BING_LINK_RE = re.compile(r'<h2[^>]*>\s*<a\b([^>]*)>(.*?)</a>', re.S | re.I)
+_BING_HREF_RE = re.compile(r'href="([^"]+)"', re.I)
+
+
+def _bing_target(href):
+    """Resolve a Bing result href to a real URL, or "" for plumbing.
+
+    Bing wraps every result in ``https://www.bing.com/ck/a?...&u=a1<base64>``;
+    the target is the urlsafe-base64 of the real URL after the ``a1`` prefix.
+    """
+    href = html.unescape(href or "").strip()
+    if not href:
+        return ""
+    absolute = href if href.startswith(("http://", "https://")) else "https://www.bing.com" + href
+    host = _host_of(absolute)
+    if host.endswith("bing.com") and "/ck/a" in absolute:
+        params = urllib.parse.parse_qs(urllib.parse.urlparse(absolute).query)
+        encoded = (params.get("u") or [""])[0]
+        if not encoded.startswith("a1"):
+            return ""
+        encoded = encoded[2:]
+        padded = encoded + "=" * (-len(encoded) % 4)
+        try:
+            target = base64.urlsafe_b64decode(padded.encode()).decode("utf-8", "replace")
+        except Exception:
+            return ""
+        return target if target.lower().startswith(("http://", "https://")) else ""
+    if host.endswith("bing.com") or _is_google_host(host):
+        return ""
+    if not href.lower().startswith(("http://", "https://")):
+        return ""
+    return href.split("#", 1)[0].strip()
+
+
+def _parse_bing(body):
+    """Best-effort parse of a Bing SERP into title/url/snippet records."""
+    results = []
+    for block in _BING_BLOCK_RE.split(body or "")[1:]:
+        link = _BING_LINK_RE.search(block)
+        if not link:
+            continue
+        href = _BING_HREF_RE.search(link.group(1))
+        if not href:
+            continue
+        title = _clean_snippet(link.group(2), 200)
+        url = _bing_target(href.group(1))
+        if not title or not url:
+            continue
+        snippet = ""
+        sm = re.search(r"<p[^>]*>(.*?)</p>", block, re.S | re.I)
+        if sm:
+            snippet = _clean_snippet(sm.group(1))
+        results.append({"title": title, "url": url, "snippet": snippet,
+                        "provider": "bing"})
+    return results
+
+
+def _bing(query, limit, timeout):
+    params = urllib.parse.urlencode({"q": query, "count": str(max(10, int(limit) * 3)),
+                                    "setlang": "en"})
+    status, body = _http("https://www.bing.com/search?" + params,
+                         timeout=timeout, headers=_GOOGLE_HEADERS)
+    if status != 200:
+        raise RuntimeError("bing returned HTTP %s" % status)
+    results = [r for r in _parse_bing(body) if not _is_junk(r)]
+    if not results:
+        raise RuntimeError("bing returned no parseable results")
+    return results[:limit]
+
+
+# ---------------------------------------------------------------------------
 # provider: Wikipedia
 # ---------------------------------------------------------------------------
+
+
+def _wiki_request(url, timeout):
+    """One Wikipedia API request: spaced out, with an honest UA and a cooldown.
+
+    Returns (status, body) like `_http`. Raises while the provider is cooling
+    down after a 429, so the provider chain moves on instead of hammering it.
+    """
+    with _WIKI_LOCK:
+        now = time.time()
+        if now < _WIKI["blocked_until"]:
+            raise RuntimeError("wikipedia cooling down after a rate limit")
+        wait = WIKI_MIN_INTERVAL - (now - _WIKI["last_call"])
+        # Reserve this slot now; the lock is not held during the request.
+        _WIKI["last_call"] = now + max(0.0, wait)
+    if wait > 0:
+        time.sleep(wait)
+    status, body = _http(url, timeout=timeout,
+                         headers={"User-Agent": WIKI_USER_AGENT})
+    if status == 429:
+        _WIKI["blocked_until"] = time.time() + WIKI_COOLDOWN
+    return status, body
 
 
 def _wiki_summary(title, timeout):
     url = ("https://en.wikipedia.org/api/rest_v1/page/summary/"
            + urllib.parse.quote(title.replace(" ", "_")))
-    status, body = _http(url, timeout=timeout)
+    status, body = _wiki_request(url, timeout)
     if status != 200:
         return {}
     try:
@@ -629,7 +743,7 @@ def _wikipedia(query, limit, timeout, strict=False):
     api = ("https://en.wikipedia.org/w/api.php?action=query&list=search"
            "&format=json&srlimit=" + str(max(1, limit, 8)) + "&srsearch="
            + urllib.parse.quote(query))
-    status, body = _http(api, timeout=timeout)
+    status, body = _wiki_request(api, timeout)
     if status != 200:
         raise RuntimeError("wikipedia search returned HTTP %s" % status)
     try:
@@ -810,12 +924,14 @@ def _wikipedia(query, limit, timeout, strict=False):
 PROVIDERS = {
     "duckduckgo": _duckduckgo,
     "google": _google,
+    "bing": _bing,
     "wikipedia": _wikipedia,
     "stackexchange": _stackexchange,
 }
 _ALIASES = {
     "ddg": "duckduckgo", "duck": "duckduckgo", "duckduckgo": "duckduckgo",
     "g": "google", "goog": "google", "google": "google",
+    "b": "bing", "bing": "bing", "ms": "bing",
     "wiki": "wikipedia", "wikipedia": "wikipedia", "simple": "wikipedia",
     "so": "stackexchange", "stackexchange": "stackexchange",
     "stack": "stackexchange", "stackoverflow": "stackexchange",

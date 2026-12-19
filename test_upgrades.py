@@ -189,6 +189,27 @@ def test_beam_search():
                score(beam4) >= score(ref) - 1e-4)
 
 
+def test_long_context():
+    print("long context (RoPE)")
+    # The preset ships with a 1024-token context; a tiny model proves the
+    # forward pass and the attention mask handle it without a position table.
+    cfg = _tiny(block_size=1024, pos="rope")
+    model = GPT(cfg)
+    idx = torch.randint(0, 64, (1, 1024))
+    with torch.no_grad():
+        logits, _ = model(idx, idx)
+    check("a 1024-token pass keeps its shape", tuple(logits.shape), (1, 1024, 64))
+    # And with the KV cache, one token at a time stays equivalent.
+    with torch.no_grad():
+        cached, past = [], None
+        for t in range(0, 6):
+            token = idx[:, :t + 1] if past is None else idx[:, t:t + 1]
+            out, _, past = model(token, past_key_values=past, use_cache=True)
+            cached.append(out[:, -1, :])
+    check_true("the cache handles the long window",
+               all(torch.isfinite(c).all() for c in cached))
+
+
 def test_default_model_config():
     print("default model (~4M, modern blocks)")
     from train_lm import default_config
@@ -205,6 +226,27 @@ def test_default_model_config():
           model.transformer.wte.weight is model.lm_head.weight, True)
     check("no learned position table with RoPE",
           "transformer.wpe.weight" in model.state_dict(), False)
+
+
+def test_scale_presets():
+    print("size presets (meta device, no memory)")
+    from train_lm import config_for_preset
+
+    targets = {"4m": 4.27e6, "12m": 12.22e6, "15m": 15.77e6, "28m": 27.8e6,
+               "88m": 88.2e6, "308m": 308e6, "1b": 1.026e9}
+    previous = 0
+    for name, target in targets.items():
+        cfg = config_for_preset(name)
+        with torch.device("meta"):
+            model = GPT(cfg)
+        params = model.num_params()
+        check_true(f"{name}: {params:,} is within 5% of {target:,.0f}",
+                   abs(params - target) / target < 0.05)
+        check_true(f"{name} grows with the preset", params > previous)
+        previous = params
+    cfg = config_for_preset("1b")
+    check("1b keeps the modern blocks",
+          (cfg.norm, cfg.pos, cfg.mlp), ("rmsnorm", "rope", "swiglu"))
 
 
 def test_brain_tools():
@@ -275,6 +317,8 @@ if __name__ == "__main__":
     test_generate_uses_cache()
     test_beam_search()
     test_default_model_config()
+    test_scale_presets()
+    test_long_context()
     test_brain_tools()
     test_brain_routing()
     print(f"\n{PASS} passed, {FAIL} failed")

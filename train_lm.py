@@ -39,6 +39,11 @@ import torch
 
 from model import GPT, GPTConfig
 
+try:                      # telemetry is optional; training must never depend on it
+    from telemetry import MetricsLogger
+except Exception:         # pragma: no cover - only if the module is broken
+    MetricsLogger = None
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 
@@ -72,6 +77,27 @@ def default_config():
         pos="rope",
         mlp="swiglu",
     )
+
+
+# Named sizes for fresh runs. The modern blocks (RMSNorm, RoPE, SwiGLU, tied
+# embeddings) are already the default; a preset only changes the three shape
+# knobs. Only the first fits this machine - see `--estimate` and the README.
+PRESETS = {
+    "4m": {"n_layer": 4, "n_head": 8, "n_embd": 256},
+    "12m": {"n_layer": 6, "n_head": 6, "n_embd": 384},
+    "15m": {"n_layer": 8, "n_head": 8, "n_embd": 384},
+    "28m": {"n_layer": 8, "n_head": 8, "n_embd": 512},
+    "88m": {"n_layer": 12, "n_head": 12, "n_embd": 768},
+    "308m": {"n_layer": 24, "n_head": 16, "n_embd": 1024},
+    "1b": {"n_layer": 36, "n_head": 16, "n_embd": 1536},
+}
+
+
+def config_for_preset(name):
+    """The default config with one of the PRESETS applied."""
+    data = dict(default_config().__dict__)
+    data.update(n_kv_head=0, **PRESETS[name])   # 0 -> post_init sets it to n_head
+    return GPTConfig(**data)
 
 
 def get_batch(data, batch_size, block_size, device, pin=False):
@@ -121,14 +147,26 @@ def lr_at(step, warmup, max_steps, lr, min_lr):
 
 
 def resolve_precision(requested, device):
-    """Turn 'auto' into the best dtype this device supports."""
+    """Turn 'auto' into the best dtype this device supports.
+
+    bf16 needs Ampere or newer (compute capability 8.0+). On Pascal (the
+    Quadro P600 is 6.1) `torch.cuda.is_bf16_supported()` still returns True -
+    it means "can run", not "runs well" - so the capability is checked
+    explicitly and fp16 (with GradScaler) is chosen instead.
+    """
+    if device != "cuda":
+        return "fp32" if requested in ("auto", "bf16", "fp16") else requested
+    try:
+        capability = torch.cuda.get_device_capability()[0]
+    except Exception:
+        capability = 0
+    native_bf16 = capability >= 8 and torch.cuda.is_bf16_supported()
+    if requested == "bf16" and not native_bf16:
+        print("(bf16 is not native on this GPU; using fp16 with GradScaler)")
+        return "fp16"
     if requested != "auto":
         return requested
-    if device == "cuda":
-        if torch.cuda.is_bf16_supported():
-            return "bf16"
-        return "fp16"
-    return "fp32"          # CPU autocast is not a reliable speed-up; stay exact
+    return "bf16" if native_bf16 else "fp16"
 
 
 def make_autocast(precision, device):
@@ -185,6 +223,12 @@ def main():
     parser.add_argument("--n-layer", type=int, default=4)
     parser.add_argument("--n-head", type=int, default=8)
     parser.add_argument("--n-embd", type=int, default=256)
+    parser.add_argument("--preset", choices=sorted(PRESETS), default=None,
+                        help="model size preset for a fresh run (overrides "
+                             "--n-layer/--n-head/--n-embd)")
+    parser.add_argument("--estimate", action="store_true",
+                        help="print the parameter count and memory needs of the "
+                             "config, then exit (builds on the meta device, no RAM)")
     parser.add_argument("--rmsnorm", action="store_true",
                         help="use RMSNorm instead of LayerNorm (new models only)")
     parser.add_argument("--rope", action="store_true",
@@ -201,6 +245,9 @@ def main():
     parser.add_argument("--compile", action="store_true",
                         help="torch.compile the model (needs PyTorch 2.x)")
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
+    parser.add_argument("--telemetry", default=None,
+                        help="write live JSONL telemetry for the monitors to this path "
+                             "(e.g. logs/telemetry.jsonl)")
     args = parser.parse_args()
 
     device = args.device
@@ -211,7 +258,11 @@ def main():
     autocast = make_autocast(precision, device)
     # GradScaler is a no-op unless we are in float16, where it prevents the small
     # gradients that occur with a tiny model underflowing to zero.
-    scaler = torch.cuda.amp.GradScaler(enabled=(precision == "fp16" and device == "cuda"))
+    scaler_enabled = precision == "fp16" and device == "cuda"
+    try:
+        scaler = torch.amp.GradScaler("cuda", enabled=scaler_enabled)
+    except (AttributeError, TypeError):      # older PyTorch
+        scaler = torch.cuda.amp.GradScaler(enabled=scaler_enabled)
     pin = device.startswith("cuda")
 
     train_data = load_tokens(os.path.join(args.data_dir, "train.bin"))
@@ -252,6 +303,11 @@ def main():
         config.n_layer = args.n_layer
         config.n_head = args.n_head
         config.n_embd = args.n_embd
+        if args.preset:
+            # A preset is a whole size, so it overrides the three shape flags.
+            data = dict(config.__dict__)
+            data.update(n_kv_head=0, **PRESETS[args.preset])
+            config = GPTConfig(**data)
         # Modern architecture choices are opt-in and only take effect on a fresh
         # model: a resumed run is defined by the config saved in its checkpoint.
         if args.rmsnorm:
@@ -261,17 +317,41 @@ def main():
         if args.swiglu:
             config.mlp = "swiglu"
         if args.n_kv_head:
-            assert args.n_head % args.n_kv_head == 0, \
+            assert config.n_head % args.n_kv_head == 0, \
                 "--n-head must be a multiple of --n-kv-head"
             config.n_kv_head = args.n_kv_head
         if args.block_size:
             config.block_size = args.block_size
         config.vocab_size = current_vocab
+        if args.preset:
+            print(f"preset: {args.preset}")
+
+    if ckpt is not None and args.preset:
+        print("(resuming: --preset is ignored; the checkpoint's architecture is used)")
 
     # Gradient checkpointing is a property of the model, so it must be set before
     # the graph is built (and it is stored with the config on save).
     if args.grad_checkpoint:
         config.gradient_checkpointing = True
+
+    if args.estimate:
+        # Count the parameters on the meta device: exact shapes, zero memory,
+        # so a 1B estimate is as cheap as a 4M one on this machine.
+        with torch.device("meta"):
+            estimate_model = GPT(config)
+        params = estimate_model.num_params()
+        print(f"config:     {config.n_layer} layers · {config.n_head} heads · "
+              f"d_model {config.n_embd} · vocab {config.vocab_size} · "
+              f"context {config.block_size}")
+        print(f"blocks:     norm {config.norm} · pos {config.pos} · "
+              f"mlp {config.mlp} · kv heads {config.n_kv_head} · "
+              f"tied embeddings")
+        print(f"parameters: {params:,}")
+        print(f"weights:    {params * 4 / 1e9:.2f} GB fp32 / "
+              f"{params * 2 / 1e9:.2f} GB fp16-bf16")
+        print(f"training:   ~{params * 16 / 1e9:.1f} GB for weights + grads + "
+              f"Adam moments (mixed precision), plus activations")
+        return
 
     raw_model = GPT(config).to(device)
     optimizer = build_optimizer(raw_model, args.lr, args.weight_decay)
@@ -317,6 +397,35 @@ def main():
 
     print(f"device: {device} | precision: {precision} | params: {raw_model.num_params():,} "
           f"| vocab: {config.vocab_size}")
+
+    # Optional telemetry: an async JSONL writer the two monitor processes read.
+    # It only records CPU-side numbers and pynvml/psutil samples - no GPU
+    # memory - and a failure here never stops training.
+    metrics = None
+    if args.telemetry and MetricsLogger is not None:
+        try:
+            metrics = MetricsLogger(
+                args.telemetry, sample_system=True, model={
+                    "name": os.path.basename(args.out),
+                    "n_layers": config.n_layer, "n_heads": config.n_head,
+                    "n_kv_heads": config.n_kv_head,
+                    "head_dim": config.n_embd // config.n_head,
+                    "d_model": config.n_embd, "vocab_size": config.vocab_size,
+                    "max_seq_len": config.block_size, "norm": config.norm,
+                    "pos": config.pos, "mlp": config.mlp,
+                    "tied_embeddings": True, "params": raw_model.num_params(),
+                    "device": device, "dtype": precision, "dtype_bytes": 2,
+                    "checkpoint_mb": (round(os.path.getsize(args.out) / 1e6, 1)
+                                      if os.path.exists(args.out) else None),
+                    "checkpoint_at": (time.strftime(
+                        "%Y-%m-%d %H:%M",
+                        time.localtime(os.path.getmtime(args.out)))
+                        if os.path.exists(args.out) else None),
+                })
+            print(f"telemetry -> {args.telemetry}", flush=True)
+        except Exception as exc:
+            metrics = None
+            print(f"(telemetry unavailable: {exc})", flush=True)
     print(f"block_size: {config.block_size} | batch: {args.batch_size} | "
           f"grad_accum: {args.grad_accum} | starting at step {step}")
 
@@ -338,7 +447,7 @@ def main():
 
     start = time.time()
 
-    def save(reason):
+    def save(reason, path=None):
         # Save the unwrapped model so the state_dict keys never gain a
         # torch.compile "_orig_mod." prefix and stay resumable.
         torch.save({
@@ -355,7 +464,7 @@ def main():
             "rng_state_cuda": (torch.cuda.get_rng_state_all()
                                if torch.cuda.is_available() else None),
             "reason": reason,
-        }, args.out)
+        }, path or args.out)
         print(f"  checkpoint saved ({reason}) at step {step}", flush=True)
 
     budget = args.minutes * 60 if args.minutes > 0 else float("inf")
@@ -367,11 +476,22 @@ def main():
     model.train()
     try:
         while not stopped:
+            step_started = time.time()
+            data_wait = forward_t = backward_t = 0.0
             for _ in range(args.grad_accum):
+                mark = time.time()
                 x, y = get_batch(train_data, args.batch_size, config.block_size, device, pin)
+                if metrics is not None:
+                    data_wait += time.time() - mark
+                    mark = time.time()
                 with autocast():
                     _, loss = model(x, y)
+                if metrics is not None:
+                    forward_t += time.time() - mark
+                    mark = time.time()
                 scaler.scale(loss / args.grad_accum).backward()
+                if metrics is not None:
+                    backward_t += time.time() - mark
 
             lr = lr_at(step, args.warmup, schedule_steps, args.lr, args.min_lr)
             for group in optimizer.param_groups:
@@ -379,13 +499,46 @@ def main():
             # Unscale before clipping so the clip threshold is in real gradient
             # units (no-op when the scaler is disabled).
             scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
+            grad_norm = torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0)
             scaler.step(optimizer)
             scaler.update()
             optimizer.zero_grad(set_to_none=True)
 
             step += 1
             tokens_seen += batch_math
+            step_seconds = max(1e-6, time.time() - step_started)
+
+            if metrics is not None:
+                # Optional telemetry: a few CPU-side numbers per step, queued
+                # asynchronously. It never allocates GPU memory or blocks.
+                try:
+                    loss_value = float(loss.item())
+                    pre = float(grad_norm) if grad_norm is not None else None
+                    metrics.log_train(
+                        step, loss_value, lr=lr, scheduled_lr=lr,
+                        grad_norm_pre=pre,
+                        grad_norm_post=(min(pre, 1.0) if pre is not None else None),
+                        clipped=bool(pre is not None and pre > 1.0),
+                        total_steps=schedule_steps,
+                        epoch=round(step / max(1, steps_per_epoch), 3),
+                        eta_s=round((schedule_steps - step) * step_seconds, 1),
+                        tokens_per_sec=round(batch_math / step_seconds, 1),
+                        batches_per_sec=round(1.0 / step_seconds, 3),
+                        samples_per_sec=round(args.batch_size / step_seconds, 2),
+                        step_ms=round(step_seconds * 1000, 2),
+                        forward_ms=round(forward_t * 1000, 2),
+                        backward_ms=round(backward_t * 1000, 2),
+                        optimizer_ms=round(max(0.0, step_seconds - forward_t
+                                               - backward_t - data_wait) * 1000, 2),
+                        data_wait_ms=round(data_wait * 1000, 2),
+                        effective_batch=batch_math,
+                        weight_decay=args.weight_decay,
+                    )
+                    metrics.update_totals(tokens=batch_math, steps=1)
+                    if not math.isfinite(loss_value):
+                        metrics.log_health(nan_inf=1)
+                except Exception:
+                    pass
 
             now = time.time()
             if now - last_log >= 15:
@@ -401,7 +554,17 @@ def main():
                                        device, args.eval_iters, autocast, pin)
                 print(f"  [eval] step {step} | train {losses['train']:.3f} | "
                       f"val {losses['val']:.3f}", flush=True)
-                best_val = min(best_val, losses["val"])
+                if losses["val"] < best_val:
+                    # Keep the best weights: the shipped checkpoint once ended
+                    # at val 2.92 when it had been 2.46 earlier, and the better
+                    # model was lost because only the last one was saved.
+                    best_val = losses["val"]
+                    save("best-val", args.out + ".best")
+                if metrics is not None:
+                    try:
+                        metrics.log_eval(step, losses["train"], losses["val"])
+                    except Exception:
+                        pass
 
             if args.save_every > 0 and step % args.save_every == 0:
                 save("interval")
@@ -423,10 +586,24 @@ def main():
     losses = estimate_loss(model, splits, args.batch_size, config.block_size, device,
                           args.eval_iters, autocast, pin)
     print(f"final eval: train {losses['train']:.3f} | val {losses['val']:.3f}")
-    best_val = min(best_val, losses["val"])
+    if losses["val"] < best_val:
+        best_val = losses["val"]
+        save("best-val", args.out + ".best")
+    if metrics is not None:
+        try:
+            metrics.log_eval(step, losses["train"], losses["val"])
+        except Exception:
+            pass
     # `save` adds this session's wall time itself; adding it to total_time here
     # too would count the session twice in the final checkpoint.
     save(reason)
+    if metrics is not None:
+        try:
+            metrics.log("final", step=step, reason=reason,
+                        best_val=None if best_val == float("inf") else best_val)
+            metrics.close()
+        except Exception:
+            pass
     print(f"session tokens: {tokens_seen:,} total | wall time this session: "
           f"{(time.time() - start) / 60:.1f} min")
 

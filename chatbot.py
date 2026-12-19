@@ -360,6 +360,14 @@ def _extract_text(name, data, max_chars=2_000_000):
     size = len(data) or 0
     ext = os.path.splitext(name or "")[1].lower()
     if ext in _BINARY_EXTENSIONS:
+        try:
+            from vision import describe_image, is_image
+            if is_image(name, data):
+                # Opt-in only: without GOOGLE_VISION_API_KEY this returns None
+                # immediately and no network call is made.
+                return describe_image(data), size
+        except Exception:
+            pass
         return None, size
     # Try UTF-8 first, fall back to latin-1 (which decodes any byte stream).
     try:
@@ -846,7 +854,7 @@ _SPLIT_RE = re.compile(
     r"|;\s+"
     r"|\s+and also\s+"
     r"|\s+also,?\s+(?=(?:what|how|who|when|where|which|why|calculate|convert|define|is|are|do|does)\b)"
-    r"|\s+and\s+(?=(?:what|how many|how much|who|when|where|which|why|calculate|convert)\b)",
+    r"|\s+and\s+(?:then\s+)?(?=(?:what|how many|how much|who|when|where|which|why|calculate|convert|tell)\b)",
     re.IGNORECASE,
 )
 _QUESTION_WORDS = ("what", "how", "who", "when", "where", "which", "why",
@@ -1050,6 +1058,8 @@ class TokenLMFallback:
         self.model.eval()
         self.tokenizer = BPETokenizer.load(tokenizer_path)
         self.eos = self.tokenizer.eos_id
+        # Optional MetricsLogger, attached by the Chatbot when telemetry is on.
+        self.logger = None
 
     def candidates(self, prompt, count=1, max_tokens=96, temperature=0.8,
                    top_k=40, top_p=0.95, repetition_penalty=1.15,
@@ -1060,8 +1070,9 @@ class TokenLMFallback:
         own selection - e.g. majority voting across the samples.
         """
         ids = self.tokenizer.encode(prompt)
-        # Never let the prompt itself exceed the model's context window.
-        limit = self.model.config.block_size - max_tokens
+        # Never let the prompt itself exceed the model's context window. The
+        # floor keeps this sane when max_tokens is larger than the window.
+        limit = max(1, self.model.config.block_size - max_tokens)
         if len(ids) > limit:
             ids = ids[-limit:]
         out = []
@@ -1095,15 +1106,20 @@ class TokenLMFallback:
                 repetition_penalty, no_repeat_ngram_size):
         torch = self.torch
         idx = torch.tensor([ids], dtype=torch.long, device=self.device)
+        timings = []
         with torch.no_grad():
             out = self.model.generate(
                 idx, max_new_tokens=max_tokens, temperature=temperature,
                 top_k=top_k, top_p=top_p, repetition_penalty=repetition_penalty,
                 no_repeat_ngram_size=no_repeat_ngram_size, eos_id=self.eos,
+                timings=timings,
             )
         generated = out[0].tolist()[len(ids):]
-        if self.eos in generated:
+        stopped_eos = self.eos in generated
+        if stopped_eos:
             generated = generated[:generated.index(self.eos)]
+        self._log_generation(ids, generated, timings, stopped_eos, max_tokens,
+                             temperature, top_k, top_p, repetition_penalty)
         text = self.tokenizer.decode(generated)
         text = strip_reply(text)              # stop at the next role marker
         # A blank line usually means the model drifted into a new document.
@@ -1112,6 +1128,41 @@ class TokenLMFallback:
         # rather than show (or crash printing) them.
         text = text.replace("\ufffd", "").strip()
         return text or None
+
+    def _log_generation(self, ids, generated, timings, stopped_eos, max_tokens,
+                        temperature, top_k, top_p, repetition_penalty):
+        """Record this generation for the live monitor (never breaks chat)."""
+        if self.logger is None:
+            return
+        try:
+            cfg = self.model.config
+            head_dim = cfg.n_embd // cfg.n_head
+            # fp32 at inference; K and V, per layer, per kv head, per element.
+            bytes_per_token = 2 * cfg.n_layer * cfg.n_kv_head * head_dim * 4
+            seq_len = len(ids) + len(generated)
+            decode_ms = sum(timings[1:])
+            self.logger.log_generation(
+                prompt_tokens=len(ids),
+                generated_tokens=len(generated),
+                max_seq_len=cfg.block_size,
+                kv_enabled=True,
+                kv_bytes_per_token=bytes_per_token,
+                kv_cache_mb=round(bytes_per_token * seq_len / 1e6, 3),
+                kv_seq_len=seq_len,
+                ttft_ms=round(timings[0], 2) if timings else None,
+                inter_token_ms=[round(t, 2) for t in timings[1:]],
+                prefill_tps=(round(1000.0 * len(ids) / timings[0], 1)
+                             if timings and timings[0] > 0 else None),
+                decode_tps=(round(1000.0 * max(1, len(generated) - 1) / decode_ms, 1)
+                            if decode_ms > 0 else None),
+                stop_reason="eos" if stopped_eos else "max_new_tokens",
+                temperature=temperature, top_k=top_k, top_p=top_p,
+                repetition_penalty=repetition_penalty,
+                unique_ratio=(round(len(set(generated)) / len(generated), 4)
+                              if generated else None),
+            )
+        except Exception:
+            pass
 
 
 # ----------------------------------------------------------------------------
@@ -1142,9 +1193,10 @@ minutes temperature preheat degrees medium high low rest stove taste warm
 def fold_typos(text, known):
     """Fold a misspelled word to its single close known neighbour.
 
-    Only single-character deletions are considered ('biscuuit' -> 'biscuit'),
-    and it only fires when exactly one known word of at least 4 letters is
-    reachable - so proper nouns and correctly-spelled words are never touched.
+    Only single-character edits are considered - one deletion or one adjacent
+    transposition ("biscuuit" -> "biscuit", "teh" -> "the") - and it only fires
+    when exactly one known word is reachable, so proper nouns and
+    correctly-spelled words are never touched.
     Returns (corrected_text, was_changed).
 
     The word pattern is case-insensitive on purpose. With a lower-case-only
@@ -1156,10 +1208,15 @@ def fold_typos(text, known):
     def fix(m):
         word = m.group(0)
         low = word.lower()
-        if len(low) <= 3 or low in known:
+        if len(low) < 3 or low in known:
             return word
-        hits = {c for c in (low[:i] + low[i + 1:] for i in range(len(low)))
-                if c in known and len(c) >= 4}
+        variants = {low[:i] + low[i + 1:] for i in range(len(low))}
+        variants |= {low[:i] + low[i + 1] + low[i] + low[i + 2:]
+                     for i in range(len(low) - 1) if low[i] != low[i + 1]}
+        # Never fold a 4+ letter word down to three letters ("then" must not
+        # become "the"); a three-letter word may still be fixed to three.
+        floor = min(4, len(low))
+        hits = {c for c in variants if c in known and len(c) >= floor}
         if len(hits) == 1:
             cand = next(iter(hits))
             if word.isupper():
@@ -1195,6 +1252,7 @@ class Chatbot:
         allow_web=False,
         web_provider="auto",
         consistency=True,
+        telemetry_path=None,
     ):
         entries = load_knowledge(knowledge_path)
         self.retriever = TfidfRetriever(entries)
@@ -1280,6 +1338,45 @@ class Chatbot:
                 self.token_fallback = TokenLMFallback(token_ckpt, token_tok, device=device)
             except Exception as exc:
                 print(f"(token model unavailable: {exc})")
+
+        # Optional live telemetry for the monitor dashboards. The writer is
+        # asynchronous and the event carries only CPU-side numbers, so this
+        # never slows a reply and never allocates GPU memory.
+        self.metrics = None
+        if telemetry_path:
+            try:
+                from telemetry import MetricsLogger
+
+                meta = {}
+                if self.token_fallback is not None:
+                    cfg = self.token_fallback.model.config
+                    meta = {
+                        "name": "local-gpt",
+                        "n_layers": cfg.n_layer, "n_heads": cfg.n_head,
+                        "n_kv_heads": cfg.n_kv_head,
+                        "head_dim": cfg.n_embd // cfg.n_head,
+                        "d_model": cfg.n_embd, "vocab_size": cfg.vocab_size,
+                        "max_seq_len": cfg.block_size,
+                        "params": self.token_fallback.model.num_params(),
+                        "device": str(self.token_fallback.device),
+                        "dtype": "fp32", "dtype_bytes": 4,
+                        "tied_embeddings": True,
+                    }
+                self.metrics = MetricsLogger(telemetry_path, model=meta)
+                if self.token_fallback is not None:
+                    self.token_fallback.logger = self.metrics
+            except Exception as exc:
+                self.metrics = None
+                print(f"(telemetry unavailable: {exc})")
+
+    def close(self):
+        """Flush and stop the telemetry writer (call on shutdown)."""
+        if self.metrics is not None:
+            try:
+                self.metrics.close()
+            except Exception:
+                pass
+            self.metrics = None
 
     # Intents where the brain's answer should beat the knowledge base, because
     # only the brain can do them (memory, grammar, maths, multi-hop reasoning).
@@ -1576,7 +1673,6 @@ class Chatbot:
         details = []
         crashes = self._BOOT_CRASH_RE.findall(text)
         ok_marks = self._BOOT_OK_RE.findall(text)
-        stuck = self._BOOT_STUCK_RE.findall(text)
 
         if crashes:
             details.append(f"{len(crashes)} crash/fatal line(s)")
@@ -2123,7 +2219,7 @@ def parse_args():
     p.add_argument("--web", action=argparse.BooleanOptionalAction, default=True,
                    help="enable web lookups (on by default; pass --no-web for fully offline)")
     p.add_argument("--web-provider", default="auto",
-                   choices=["auto", "duckduckgo", "wikipedia", "stackexchange"],
+                   choices=["auto", "duckduckgo", "wikipedia", "bing", "stackexchange"],
                    help="which online provider to prefer")
     p.add_argument("--no-consistency", action="store_true",
                    help="disable decomposition, majority voting and the verifier")

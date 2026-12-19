@@ -73,6 +73,13 @@ class Memory:
         (r"\bi am learning ([a-z][\w'\- ]{0,30}?)(?:[.!?,]|$)", "learning", "learning {0}"),
         (r"\bi have (?:a |an )?(dog|cat|bird|fish|pet)\b", "pet", "has a {0}"),
         (r"\bi (?:work|study) (?:on|about) ([a-z][\w'\- ]{0,40}?)(?:[.!?,]|$)", "topic", "studies {0}"),
+        # Favourite things and dates: the kind carries the subject, so liking
+        # blue and liking pizza are two memories, not one that keeps replacing
+        # the other.
+        (r"\bmy favou?rite ([a-z]+) is ([a-z][\w'\- ]{0,30}?)(?:[.!?,]|$)",
+         "favorite:{0}", "favorite {0} is {1}"),
+        (r"\bmy birthday is ([a-z0-9][\w'\- /]{0,30}?)(?:[.!?,]|$)",
+         "birthday", "birthday is {0}"),
     ]
 
     def __init__(self, path=MEMORY_PATH):
@@ -165,18 +172,26 @@ class Memory:
         return value.strip(" .,!?")
 
     def extract(self, text, save=True):
-        """Pull structured facts out of a natural sentence."""
+        """Pull structured facts out of a natural sentence.
+
+        A rule may capture several groups; every captured value is cleaned and
+        the template is filled with all of them. The fact *kind* may also be a
+        template (``"favorite:{0}"``), so "my favorite colour is blue" and "my
+        favorite food is pizza" are stored independently instead of replacing
+        each other.
+        """
         found = []
         low = text.lower()
         for pattern, kind, template in self.FACT_PATTERNS:
             for match in re.finditer(pattern, low):
-                value = self._clean_value(match.group(1))
-                if not value:
+                values = [self._clean_value(g) for g in match.groups() if g is not None]
+                if not values or not all(values):
                     continue
-                entry = {"kind": kind, "value": value, "text": template.format(value),
-                         "ts": time.time()}
+                entry_kind = kind.format(*values) if "{" in kind else kind
+                entry = {"kind": entry_kind, "value": values[-1],
+                         "text": template.format(*values), "ts": time.time()}
                 # Replace an older fact of the same kind rather than piling up.
-                self.facts = [f for f in self.facts if f.get("kind") != kind]
+                self.facts = [f for f in self.facts if f.get("kind") != entry_kind]
                 self.facts.append(entry)
                 found.append(entry)
         if found:
@@ -295,7 +310,7 @@ class Calculator:
         r"\s*(?:"
         r"(?P<number>\d+\.?\d*|\.\d+)"
         r"|(?P<name>[a-zA-Z_]+)"
-        r"|(?P<op>[+\-*/^%])"
+        r"|(?P<op>\*\*|[+\-*/^%])"
         r"|(?P<lparen>\()"
         r"|(?P<rparen>\))"
         r"|(?P<comma>,)"
@@ -370,7 +385,7 @@ class Calculator:
             value = self._factor()
             return -value if sign == "-" else value
         base = self._primary()
-        if self._peek()[1] == "^":          # right-associative
+        if self._peek()[1] in ("^", "**"):   # right-associative
             self._take()
             exponent = self._factor()
             return self._power(base, exponent)
@@ -498,6 +513,10 @@ class Calculator:
     def _prettify(self, text):
         """Turn a spoken calculation into an expression."""
         low = text.lower()
+        # Thousands separators: "1,000 + 2" is arithmetic, not a comma-separated
+        # argument list. Only a comma between a digit and exactly three digits
+        # is removed, so "3, 7, 10" keeps its list commas.
+        low = re.sub(r"(?<=\d),(?=\d{3}\b)", "", low)
         low = re.sub(r"\bplus\b", "+", low)
         low = re.sub(r"\bminus\b", "-", low)
         low = re.sub(r"\btimes\b", "*", low)
@@ -879,6 +898,17 @@ class UnitConverter:
         "mb": ("data", 1024.0 ** 2), "megabyte": ("data", 1024.0 ** 2), "megabytes": ("data", 1024.0 ** 2),
         "gb": ("data", 1024.0 ** 3), "gigabyte": ("data", 1024.0 ** 3), "gigabytes": ("data", 1024.0 ** 3),
         "tb": ("data", 1024.0 ** 4), "terabyte": ("data", 1024.0 ** 4), "terabytes": ("data", 1024.0 ** 4),
+        # time (base: second)
+        "ms": ("time", 0.001), "millisecond": ("time", 0.001), "milliseconds": ("time", 0.001),
+        "s": ("time", 1.0), "sec": ("time", 1.0), "second": ("time", 1.0), "seconds": ("time", 1.0),
+        "min": ("time", 60.0), "minute": ("time", 60.0), "minutes": ("time", 60.0),
+        "h": ("time", 3600.0), "hr": ("time", 3600.0), "hour": ("time", 3600.0), "hours": ("time", 3600.0),
+        "day": ("time", 86400.0), "days": ("time", 86400.0),
+        "week": ("time", 604800.0), "weeks": ("time", 604800.0),
+        # speed (base: metre per second)
+        "mps": ("speed", 1.0), "kph": ("speed", 1000.0 / 3600.0),
+        "kmh": ("speed", 1000.0 / 3600.0), "mph": ("speed", 1609.344 / 3600.0),
+        "knot": ("speed", 1852.0 / 3600.0), "knots": ("speed", 1852.0 / 3600.0),
     }
     TEMPS = {"c": "c", "celsius": "c", "centigrade": "c",
              "f": "f", "fahrenheit": "f",
@@ -909,6 +939,9 @@ class UnitConverter:
         low = re.sub(r"degrees?\s+celsius", "c", low)
         low = re.sub(r"degrees?\s+fahrenheit", "f", low)
         low = re.sub(r"degrees?\s+kelvin", "k", low)
+        # "km/h" and "m/s" are written with a slash the unit reader cannot
+        # parse; normalise them to their short single-token forms first.
+        low = low.replace("km/h", "kmh").replace("m/s", "mps").replace("mi/h", "mph")
         match = self.CONV_RE.search(low)
         if not match:
             return None
@@ -1274,6 +1307,7 @@ class KnowledgeGraph:
             for _, obj in edges:
                 names.add(obj)
         self._names = sorted(names, key=len, reverse=True)
+        self._name_set = set(self._names)
         adjacency = defaultdict(list)
         for subject, edges in self.edges.items():
             for relation, obj in edges:
@@ -1315,6 +1349,12 @@ class KnowledgeGraph:
             self._rebuild()
         return self._names
 
+    def has_entity(self, name):
+        """True when `name` (in any plural/case form) is an entity in the graph."""
+        if self._dirty:
+            self._rebuild()
+        return self._norm(name) in self._name_set
+
     def path(self, start, target, max_hops=4):
         """BFS for the shortest chain of relations linking two entities.
 
@@ -1344,9 +1384,9 @@ class KnowledgeGraph:
     def _norm(self, word):
         """Lower-case an entity name and fold a plural into its singular."""
         name = re.sub(r"\s+", " ", str(word).lower().strip())
-        if name in self._names:
+        if name in self._name_set:
             return name
-        if name.endswith("s") and name[:-1] in self._names:
+        if name.endswith("s") and name[:-1] in self._name_set:
             return name[:-1]
         return name
 
@@ -1828,10 +1868,11 @@ class Brain:
             # think() already pulled structured facts out of this sentence.
             # The note is still offered to remember(): it may carry content the
             # fact extraction truncated ("...and my favorite planet is Mars"),
-            # and remember() itself skips anything already covered.
+            # and remember() itself skips anything already covered. The reply
+            # always acknowledges the memory - the fact was just stored.
             trace.append("memory: fact extracted; note deduplicated against it")
-            stored = self.memory.remember(content, save=False)
-            return "I will remember that." if stored else "I already know that."
+            self.memory.remember(content, save=False)
+            return "I will remember that."
         stored = self.memory.remember(content)
         if not stored:
             return f"I already know: {content}"
@@ -2074,7 +2115,7 @@ class Brain:
             return None
         subject = self.kg._norm(subject)
         category = self.kg._norm(category)
-        if subject not in self.kg._names or category not in self.kg._names:
+        if not self.kg.has_entity(subject) or not self.kg.has_entity(category):
             return None
         ok, chain = self.kg.is_a(subject, category)
         if ok:

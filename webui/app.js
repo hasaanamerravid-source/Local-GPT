@@ -139,6 +139,7 @@
   var searchTerm = "";
   var webAvailable = false;
   var attachments = [];   // {file, name, size} picked for the next message
+  var inflight = null;    // AbortController for the request in flight
 
   var _saveWarned = false;
   function save() {
@@ -423,8 +424,10 @@
       }
       var um = document.createElement("div"); um.className = "meta";
       if (on("timestamps")) um.appendChild(timeSpan(m.ts));
-      var ucopy = iconBtn("copy-msg", "i-copy", "Copy");
-      um.appendChild(ucopy); row.appendChild(um);
+      um.appendChild(iconBtn("copy-msg", "i-copy", "Copy"));
+      um.appendChild(iconBtn("edit-msg", "i-pencil", "Edit and resend"));
+      um.appendChild(iconBtn("del-msg", "i-trash", "Delete from here"));
+      row.appendChild(um);
       return row;
     }
 
@@ -446,6 +449,7 @@
     var actions = document.createElement("div"); actions.className = "actions";
     actions.appendChild(iconBtn("copy-msg", "i-copy", "Copy"));
     actions.appendChild(iconBtn("regen-msg", "i-refresh", "Regenerate"));
+    actions.appendChild(iconBtn("del-msg", "i-trash", "Delete from here"));
     actions.appendChild(rateButtons(m));
     row.appendChild(actions);
 
@@ -963,7 +967,9 @@
     renderSidebar(); scrollDown(true, true);
     box.value = ""; autoGrow();
 
-    busy = true; sendBtn.disabled = true; form.classList.add("sending");
+    busy = true; form.classList.add("sending"); sendBtn.title = "Stop";
+    inflight = window.AbortController ? new AbortController() : null;
+    var signal = inflight ? inflight.signal : undefined;
     var pending = typingEl(); stream.appendChild(pending); scrollDown(true, true);
 
     var promise;
@@ -974,10 +980,11 @@
       fd.append("web", on("web") ? "1" : "0");
       fd.append("mode", SET.mode);
       attachments.forEach(function (a) { fd.append("files[]", a.file); });
-      promise = fetch("/api/chat", { method: "POST", body: fd });
+      promise = fetch("/api/chat", { method: "POST", body: fd, signal: signal });
     } else {
       promise = fetch("/api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
+        signal: signal,
         body: JSON.stringify({ message: text, session: conv.session, web: on("web"), mode: SET.mode })
       });
     }
@@ -986,6 +993,7 @@
         finish(data && data.reply ? data.reply : "(no reply)", (data && data.source) || "model", (data && data.thinking) || [], true);
       })
       .catch(function (err) {
+        if (err && err.name === "AbortError") { finish("Stopped.", "stopped", [], false); return; }
         finish("I couldn't reach the local server (" + err + ").", "error", [], false);
       });
 
@@ -1000,7 +1008,8 @@
         renderThreadSubtitle(); scrollDown(true, true);
       }
       renderSidebar();
-      busy = false; sendBtn.disabled = false; form.classList.remove("sending"); box.focus();
+      busy = false; inflight = null; sendBtn.title = "Send";
+      form.classList.remove("sending"); box.focus();
     }
   }
 
@@ -1013,6 +1022,28 @@
     var text = current.msgs[j].text;
     current.msgs = current.msgs.slice(0, j); save(); renderThread();
     box.value = text; autoGrow(); ask();
+  }
+
+  function trimFrom(idx) {
+    if (!current) return false;
+    current.msgs = current.msgs.slice(0, idx);
+    save();
+    // The server keeps its own copy of the conversation; reset it so the next
+    // reply does not continue from messages the user just removed.
+    resetSession(current.session);
+    renderThread(); renderSidebar();
+    return true;
+  }
+  function deleteFrom(idx) {
+    if (busy) { toast("Wait for the reply first", "#i-info"); return; }
+    if (trimFrom(idx)) toast("Messages deleted", "#i-trash");
+  }
+  function editFrom(idx) {
+    if (busy) { toast("Wait for the reply first", "#i-info"); return; }
+    var msg = current && current.msgs[idx];
+    if (!msg || msg.role !== "user") return;
+    var text = msg.text;
+    if (trimFrom(idx)) { box.value = text; autoGrow(); box.focus(); }
   }
 
   /* ----------------------------------------------------------------- init -- */
@@ -1040,6 +1071,17 @@
     renderSidebar(); renderThread();
 
     form.addEventListener("submit", function (e) { e.preventDefault(); ask(); });
+    sendBtn.addEventListener("click", function (e) {
+      // While a reply is pending the same button stops it.
+      if (busy && inflight) { e.preventDefault(); inflight.abort(); }
+    });
+    titleEl.addEventListener("dblclick", function () {
+      if (!current) return;
+      var name = window.prompt("Rename this chat", current.title || "New chat");
+      if (name === null) return;
+      current.title = name.trim().slice(0, 80) || "New chat";
+      save(); titleEl.textContent = current.title; renderSidebar();
+    });
     box.addEventListener("input", autoGrow);
     attachBtn.addEventListener("click", function () { attachInput.click(); });
     attachInput.addEventListener("change", function () {
@@ -1126,6 +1168,20 @@
         var m = (current && !isNaN(idx) && current.msgs[idx]) ? current.msgs[idx] : null;
         copyText(m ? m.text : "", function () { flashCopied(copyBtn, false); });
       }
+      var delBtn = e.target.closest(".del-msg");
+      if (delBtn) {
+        var drow = delBtn.closest(".msg");
+        var didx = parseInt(drow && drow.getAttribute("data-idx"), 10);
+        if (!isNaN(didx)) deleteFrom(didx);
+        return;
+      }
+      var editBtn = e.target.closest(".edit-msg");
+      if (editBtn) {
+        var erow = editBtn.closest(".msg");
+        var eidx = parseInt(erow && erow.getAttribute("data-idx"), 10);
+        if (!isNaN(eidx)) editFrom(eidx);
+        return;
+      }
       // The buttons inside every code block (they used to have no handler).
       var codeBtn = e.target.closest(".code-wrap .copy-btn, .code-wrap .wrap-btn");
       if (codeBtn) {
@@ -1161,6 +1217,8 @@
       if ((e.ctrlKey || e.metaKey) && k === "k") {
         e.preventDefault(); document.body.classList.remove("nav");
         if (palettePanel.classList.contains("open")) closePalette(); else openPalette();
+      } else if ((e.ctrlKey || e.metaKey) && k === ",") {
+        e.preventDefault(); openSettings();
       } else if (e.key === "Escape") {
         if (palettePanel.classList.contains("open")) closePalette();
       }

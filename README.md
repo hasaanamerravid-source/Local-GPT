@@ -324,7 +324,10 @@ What you get:
   locally (nothing is uploaded anywhere) and stored for that chat. The bot answers
   questions straight from the attached files (e.g. "what did the report say about
   revenue?"), and when it generates freely the files' text is fed into the
-  prompt as context so follow-ups can reference them.
+  prompt as context so follow-ups can reference them. Images can be labelled and
+  OCR'd too, but only when you opt in by setting `GOOGLE_VISION_API_KEY` (the
+  Google Cloud Vision API has a free tier; see `vision.py`) - that is the one
+  path that sends content off the machine.
 - **Export as ZIP** - in Settings → Data, click **Export current chat as ZIP**
   (also in the command palette, `Ctrl/Cmd+K`) to download the whole conversation
   — every message plus any attached files — as a `.zip` (or `.tar`) built by the
@@ -380,7 +383,7 @@ How it behaves:
   html/lite endpoints are tried first (free, keyless, but it rate-limits after a
   few queries and is then backed off), then the Wikipedia API (reliable and
   openly licensed, so it is the usual fallback). Force one with
-  `--web-provider duckduckgo|wikipedia`. The implementation is `web_search.py`,
+  `--web-provider duckduckgo|wikipedia|bing|stackexchange`. The implementation is `web_search.py`,
   standard library only.
 - **The right article is chosen.** For an encyclopedic question the Wikipedia
   API is asked for several candidates, their introductions are read (in
@@ -423,6 +426,49 @@ needed. Example:
 ```json
 { "q": ["what is your mascot"], "a": "A small offline otter, of course." }
 ```
+
+## Live monitoring (training & inference)
+
+A separate, read-only monitoring system for the model: an async JSONL telemetry
+stream (`telemetry.py`), a web dashboard and a terminal dashboard. Neither
+monitor imports torch or allocates GPU memory - they are separate processes
+that only read the stream and query the NVIDIA driver / OS through
+`nvidia-ml-py` and `psutil` (every unsupported sensor - e.g. board power on a
+Quadro P600 - renders as `N/A` instead of crashing).
+
+```powershell
+pip install psutil nvidia-ml-py rich
+python monitor_web.py                 # http://localhost:8765 (static/dashboard.html)
+python monitor_cli.py                 # rich.live terminal dashboard
+```
+
+Both read `logs/telemetry.jsonl` by default (`--log <path>`); the CLI also
+takes `--interval 1.0`, `--mode train|infer|all` and `--once` (one frame, for
+scripts). The web page offers a 0.5/1/2/5 s refresh selector, pause/resume,
+session reset, CSV/JSON export and a training/inference mode filter. The web
+monitor and the chat server both default to port 8765, so run one of them with
+`--port 8766` when using both - or start both at once with the launcher:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File run_local.ps1
+# chat    http://localhost:8766
+# monitor http://localhost:8765
+```
+
+To feed the monitors from a real run:
+
+```powershell
+python train_lm.py --telemetry logs/telemetry.jsonl
+```
+
+The chat server writes generation telemetry automatically (context window,
+KV-cache size, TTFT, inter-token latency, tokens/s, sampling settings) to
+`logs/telemetry.jsonl`, so the dashboard shows live numbers while you chat
+too. Inference code can log the same events with
+`MetricsLogger.log_generation(...)`. Without any
+producer both dashboards still show GPU/CPU/RAM live, and
+`python test_telemetry.py` emits a simulated training + inference session
+(including a rising context window) so they can be tried immediately.
 
 ## Grammar and basic conversation
 
@@ -700,9 +746,23 @@ python train_lm.py --n-layer 6 --n-embd 384       # bigger model (first run only
 python train_lm.py --precision auto               # bf16/fp16 autocast (auto by default)
 python train_lm.py --grad-checkpoint             # trade compute for VRAM
 python train_lm.py --compile                     # torch.compile the model (PyTorch 2.x)
-python train_lm.py --rmsnorm --rope --swiglu     # modern blocks (first run only)
+python train_lm.py --rmsnorm --rope --swiglu     # modern blocks (already the default)
 python train_lm.py --n-head 8 --n-kv-head 2      # grouped-query attention (first run only)
+python train_lm.py --preset 1b --estimate         # exact params + memory, allocates nothing
 ```
+
+**Model sizes.** `--preset 4m|15m|28m|88m|308m|1b` sets the three shape knobs
+for a fresh run (the modern blocks stay on). `--estimate` builds the config on
+the meta device and prints the exact parameter count and memory needs without
+allocating a single tensor. The 15M preset is the largest one measured as
+trainable on this GPU (~250 MB for a mixed-precision Adam step, plus
+activations); the larger presets are for real hardware. The context window is a
+separate flag (`--block-size`, default 256): RoPE has no position-table limit, so
+1024 works, but attention is quadratic - the 15M model at 1024 tokens measured
+~400 tok/s on the Quadro P600 versus ~4,500 tok/s for the 4M model at 256. The
+1B preset has ~2 GB of fp16 weights and needs ~16 GB for a training step, so it
+cannot be loaded or trained here, and the bundled corpus is far too small for it
+anyway.
 
 With `--minutes 0` there is no time limit; the run stops on its own once the
 learning-rate schedule has fully annealed (`schedule-complete`) and saves. Add

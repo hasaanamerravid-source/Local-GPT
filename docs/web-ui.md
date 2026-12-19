@@ -330,7 +330,7 @@ is cached for four seconds.
 | `--best-of` | 2 | Samples the language layer draws before keeping the best |
 | `--device` | `auto` | `auto`, `cpu` or `cuda`. Use `cpu` while a training run has the GPU |
 | `--web` / `--no-web` | web on | Enable or disable web lookups. `--no-web` hides the toggle in the interface and makes the server exactly the offline assistant |
-| `--web-provider` | `auto` | `auto`, `duckduckgo` or `wikipedia` |
+| `--web-provider` | `auto` | `auto`, `duckduckgo`, `wikipedia`, `bing` or `stackexchange` |
 | `--mode` | `balanced` | The default generation mode; the interface can override it per message |
 
 ---

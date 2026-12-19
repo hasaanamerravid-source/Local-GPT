@@ -55,7 +55,7 @@ import re
 PLUGIN = {
     "name": "dice",
     "description": "roll dice, e.g. 'roll 2d6'",
-    "triggers": ("roll", "dice"),          # simple substring checks
+    "triggers": ("roll", "dice"),          # whole-word checks
     "match": lambda text: bool(re.search(r"\d+d\d+", text)),   # optional, lowercased text
     "handle": handle,
 }
@@ -82,11 +82,16 @@ def handle(text, brain, trace):   # required
 ```
 
 - `match(text)` receives the **lowercased** message; return truthy to claim it.
-  If you omit `match`, the `triggers` substrings are used.
+  If you omit `match`, a trigger is used when it appears as a whole word.
 - `handle(text, brain, trace)` receives the raw message, the `Brain` (so you can
   use `brain.calculator`, `brain.memory`, and so on) and a `trace` list you may
   append a step to. Return a string to answer, or `None` to fall through to the
   next tool. Raising is safe — the plugin is treated as declining.
+
+> **Trust:** a plugin is ordinary Python executed inside the assistant's own
+> process (it can import anything, read files and use the network). Only load
+> plugins you wrote or have read. The loader catches crashes, but it is not a
+> sandbox.
 
 Order of priority: the built-in brain tools run first, then plugins, then
 skills. That means a plugin or skill can never shadow arithmetic, grammar,

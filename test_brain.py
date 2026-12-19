@@ -55,6 +55,12 @@ def test_calculator():
           (752570449931290416026, "843282472874 * 892429849"))
     check("big ints stay exact", calc.try_solve("99999999999 * 99999999999")[0],
           99999999999 * 99999999999)
+    check("the ** power operator", calc.try_solve("what is 2 ** 10"),
+          (1024, "2 ** 10"))
+    check("thousands separators", calc.try_solve("what is 1,000 + 250"),
+          (1250, "1000 + 250"))
+    check("a list of numbers keeps its commas",
+          calc.try_solve("min(3, 4, 5)"), (3, "min ( 3 , 4 , 5 )"))
 
 
 def test_grammar():
@@ -99,6 +105,20 @@ def test_brain():
     check_in("recall mentions tea", "tea", answer.lower())
     check_in("recall mentions mars", "mars", answer.lower())
 
+    brain.think("remember that my favorite color is blue")
+    brain.think("remember that my favorite food is pizza")
+    check("the first favorite is kept", brain.memory.fact("favorite:color"), "blue")
+    check("a second favorite is stored separately",
+          brain.memory.fact("favorite:food"), "pizza")
+    check_in("a favorite is recalled", "blue",
+             brain.think("what is my favorite color")[0].lower())
+
+    brain.think("my birthday is june 5")
+    check("birthday stored", brain.memory.fact("birthday"), "june 5")
+    check_in("birthday recalled", "june 5", brain.think("what is my birthday")[0].lower())
+    check("the knowledge graph knows its entities", brain.kg.has_entity("Dogs"), True)
+    check("the knowledge graph rejects strangers", brain.kg.has_entity("vibranium"), False)
+
     check("calculate", brain.think("what is 12 plus 30 times 2")[0], "12 + 30 * 2 = 72")
 
     answer, _ = brain.think("correct this: he go to school every day")
@@ -129,6 +149,10 @@ def test_tools():
           "5 km = 3.10686 miles.")
     check("convert temperature", brain.think("convert 100 f to c")[0],
           "100 degrees F = 37.7778 degrees C.")
+    check("convert time", brain.think("convert 2 hours to minutes")[0],
+          "2 hours = 120 minutes.")
+    check("convert speed", brain.think("convert 60 mph to km/h")[0],
+          "60 mph = 96.5606 kmh.")
     check("prime yes", brain.think("is 17 a prime number")[0], "17 is a prime number.")
     check("nth prime", brain.think("what is the 10th prime")[0],
           "The 10th prime number is 29.")

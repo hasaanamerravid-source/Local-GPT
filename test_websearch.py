@@ -485,6 +485,75 @@ def test_http_client_error_not_retried():
         ws.urllib.request.urlopen = orig_open
 
 
+def test_bing_target():
+    print("bing url unwrapping")
+    import base64
+
+    target = "https://en.wikipedia.org/wiki/Canberra"
+    encoded = base64.urlsafe_b64encode(target.encode()).decode().rstrip("=")
+    redirect = "https://www.bing.com/ck/a?!&&p=abc&u=a1" + encoded + "&ntb=1"
+    check("ck/a redirect decoded", ws._bing_target(redirect), target)
+    check("plain url kept", ws._bing_target("https://example.org/x#frag"),
+          "https://example.org/x")
+    check("bing plumbing dropped", ws._bing_target("https://www.bing.com/images"), "")
+    check("relative junk dropped", ws._bing_target("/search?q=x"), "")
+
+
+def test_bing_parser():
+    print("bing parser")
+    import base64
+
+    target = "https://en.wikipedia.org/wiki/Canberra"
+    encoded = base64.urlsafe_b64encode(target.encode()).decode().rstrip("=")
+    markup = (
+        '<ol id="b_results">'
+        '<li class="b_algo"><h2><a href="https://www.bing.com/ck/a?!&&u=a1'
+        + encoded + '&ntb=1">Canberra - Wikipedia</a></h2>'
+        '<p>Canberra is the capital city of Australia.</p></li>'
+        '<li class="b_algo"><h2><a href="https://example.com/page">Example</a></h2>'
+        '<p>An example snippet.</p></li>'
+        '<li class="b_algo"><h2><a href="https://www.bing.com/search?q=more">More</a></h2></li>'
+        "</ol>")
+    parsed = ws._parse_bing(markup)
+    check("two real results", len(parsed), 2)
+    check("redirect resolved", parsed[0]["url"], target)
+    check("provider tagged", parsed[0]["provider"], "bing")
+    check("snippet kept", parsed[0]["snippet"],
+          "Canberra is the capital city of Australia.")
+    check("plain link kept", parsed[1]["url"], "https://example.com/page")
+    check("a consent page parses to nothing",
+          ws._parse_bing("<html><body>before you continue</body></html>"), [])
+
+
+def test_bing_provider():
+    print("bing provider (stubbed HTTP)")
+    original = ws._http
+    calls = []
+
+    def fake_http(url, data=None, timeout=15.0, headers=None, attempts=2):
+        calls.append((url, data, headers))
+        return 200, ('<li class="b_algo"><h2><a href="https://example.org/a">A</a></h2>'
+                     "<p>snippet a</p></li>")
+
+    ws._http = fake_http
+    ws.clear_cache()
+    try:
+        res = ws.search("canberra", limit=3, provider="bing")
+        check("provider=bing works", res[0]["provider"], "bing")
+        check_true("bing request used the browser headers",
+                   calls and calls[0][2] and "Mozilla" in calls[0][2].get("User-Agent", ""))
+        check_true("bing request hit bing.com/search", "bing.com/search" in calls[0][0])
+
+        ws.clear_cache()
+        ws._http = lambda *a, **k: (500, "oops")
+        res = ws.search("canberra", provider="bing")
+        check("HTTP 500 -> empty", res, [])
+        check_true("error mentions bing", "bing" in ws.last_error())
+    finally:
+        ws._http = original
+        ws.clear_cache()
+
+
 if __name__ == "__main__":
     test_clean_snippet()
     test_refine_query()
@@ -499,7 +568,9 @@ if __name__ == "__main__":
     test_stackexchange_provider()
     test_programming_queries_prefer_stackexchange()
     test_provider_chain_resilience()
-    test_google_provider()
+    test_bing_target()
+    test_bing_parser()
+    test_bing_provider()
     test_http_retry()
     test_http_client_error_not_retried()
     print(f"\n{PASS} passed, {FAIL} failed")

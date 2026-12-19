@@ -28,6 +28,9 @@ train.log
 corpora/
 *.part
 
+# Live telemetry written by MetricsLogger
+logs/
+
 __pycache__/
 *.py[cod]
 *.pt
@@ -35,3 +38,5 @@ __pycache__/
 *.safetensors
 *.jsonl
 *.sqlite*
+
+data/*.bin
