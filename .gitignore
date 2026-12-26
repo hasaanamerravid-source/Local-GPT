@@ -34,6 +34,8 @@ logs/
 __pycache__/
 *.py[cod]
 *.pt
+*.pt.best
+*.pt.corrupt
 *.pth
 *.safetensors
 *.jsonl

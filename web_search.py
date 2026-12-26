@@ -36,6 +36,7 @@ import base64
 import html
 import json
 import re
+import ssl
 import threading
 import time
 import urllib.error
@@ -84,6 +85,11 @@ HTTP_BACKOFF = 0.6         # seconds, multiplied by the attempt number
 _CACHE = {}
 _LAST_ERROR = {"text": ""}
 _DDG = {"blocked_until": 0.0, "last_call": 0.0}
+# Google often serves a consent/JS interstitial that has no parseable results;
+# park it briefly after such a failure so auto lookups do not keep paying the
+# latency of a provider that is not working for this machine.
+_GOOGLE = {"blocked_until": 0.0}
+_GOOGLE_COOLDOWN = 600.0
 
 
 def last_error():
@@ -95,11 +101,46 @@ def clear_cache():
     _CACHE.clear()
     _WIKI["blocked_until"] = 0.0
     _WIKI["last_call"] = 0.0
+    _DDG["blocked_until"] = 0.0
+    _GOOGLE["blocked_until"] = 0.0
 
 
 # ---------------------------------------------------------------------------
 # HTTP
 # ---------------------------------------------------------------------------
+
+
+def _unverified_context():
+    """An SSL context that skips certificate verification.
+
+    Some sites (or this machine's CA store) fail the normal check, and the
+    page itself is still readable. Only used by the explicit browse tool,
+    never by search providers.
+    """
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    return ctx
+
+
+def _unverified_fetch(url, timeout):
+    """GET `url` ignoring TLS certificate errors; (status, text) or (0, "")."""
+    try:
+        req = urllib.request.Request(
+            url, headers={"User-Agent": USER_AGENT,
+                          "Accept": "text/html,application/xhtml+xml",
+                          "Accept-Language": "en-US,en;q=0.9"})
+        opener = urllib.request.build_opener(
+            urllib.request.HTTPSHandler(context=_unverified_context()))
+        with opener.open(req, timeout=timeout) as resp:
+            return resp.status, resp.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        try:
+            return exc.code, exc.read().decode("utf-8", "replace")
+        except Exception:
+            return exc.code, ""
+    except Exception:
+        return 0, ""
 
 
 def _http(url, data=None, timeout=HTTP_TIMEOUT, headers=None, attempts=HTTP_ATTEMPTS):
@@ -272,6 +313,17 @@ _STOPWORDS = frozenset({
     "whose", "what", "when", "where", "which", "why", "how", "search",
     "google", "bing", "look", "up", "find", "tell", "me", "please", "info",
     "information", "web", "internet", "online",
+    # Lookup-intent words, not subject words: "what is godot its website"
+    # is about Godot, while "website"/"official" only say what is wanted.
+    "official", "website", "webpage", "site", "homepage", "url", "address",
+})
+
+# Words that carry almost no topical signal on their own. Used only to judge
+# whether a result really mentions what was asked before trusting it.
+_GENERIC_QUERY_WORDS = frozenset({
+    "best", "good", "top", "new", "latest", "current", "free", "download",
+    "get", "use", "using", "make", "making", "work", "works", "much", "many",
+    "today", "now", "right", "much", "need", "want", "like", "help",
 })
 
 
@@ -368,9 +420,37 @@ def _rank(query, results):
                 seq_bonus = 4.0
             elif _phrase_match(words, body):
                 seq_bonus = 2.5
-        return base + seq_bonus - 0.5 * extra
+        # A result hosted on a domain named after the subject ("godot" ->
+        # godotengine.org) is usually the official/primary page.
+        host = _host_of(result.get("url") or "")
+        host_tokens = set(re.findall(r"[a-z0-9]+", host.lower()))
+        host_bonus = 1.0 if any(_word_hit(w, t) for w in words for t in host_tokens) else 0.0
+        return base + seq_bonus - 0.5 * extra + host_bonus
 
     return sorted(results, key=score, reverse=True)
+
+
+def _relevant_results(query, results):
+    """Drop results that share no real topical word with the query.
+
+    Scraped engines occasionally answer a query with a page about something
+    completely unrelated (a consent page, a personalized feed, or plain junk).
+    A result must mention at least one specific query word - not just a
+    generic word like "best" - before the caller may trust it.
+    """
+    words = _content_words(query)
+    specific = [w for w in words if w not in _GENERIC_QUERY_WORDS]
+    wanted = set(specific or words)
+    if not wanted:
+        return list(results)
+
+    def mentions(result):
+        text = " ".join((result.get("title") or "", result.get("snippet") or "",
+                         result.get("url") or "")).lower()
+        tokens = _WORD_RE.findall(text)
+        return any(_word_hit(w, tok) for w in wanted for tok in tokens)
+
+    return [r for r in results if mentions(r)]
 
 
 def _dedupe_domains(results, max_per_domain=2):
@@ -444,7 +524,9 @@ def _duckduckgo(query, limit, timeout):
     _DDG["last_call"] = time.time()
 
     data = urllib.parse.urlencode({"q": query, "b": ""}).encode()
-    status, body = _http("https://html.duckduckgo.com/html/", data=data, timeout=timeout)
+    fast = min(timeout, 8.0)
+    status, body = _http("https://html.duckduckgo.com/html/", data=data,
+                         timeout=fast, attempts=1)
     if status == 202:
         _DDG["blocked_until"] = time.time() + DDG_COOLDOWN
         raise RuntimeError("duckduckgo rate limited (HTTP 202)")
@@ -452,7 +534,8 @@ def _duckduckgo(query, limit, timeout):
     if not results:
         # `lite` occasionally differs; try it once before giving up.
         status, body = _http("https://lite.duckduckgo.com/lite/?q="
-                             + urllib.parse.quote(query), timeout=timeout)
+                             + urllib.parse.quote(query), timeout=fast,
+                             attempts=1)
         if status == 202:
             _DDG["blocked_until"] = time.time() + DDG_COOLDOWN
         results = _parse_ddg_lite(body) if status == 200 else []
@@ -462,6 +545,89 @@ def _duckduckgo(query, limit, timeout):
         # every one after it for no reason. Only a real 202 does.
         raise RuntimeError("duckduckgo returned no parseable results")
     return results[:limit]
+
+
+# ---------------------------------------------------------------------------
+# provider: DuckDuckGo Instant Answer API (keyless JSON)
+# ---------------------------------------------------------------------------
+
+def _duckduckgo_instant(query, limit, timeout):
+    """Instant answers/abstracts from DuckDuckGo's keyless JSON API.
+
+    Unlike the scraped HTML endpoint this is a documented API and keeps
+    working when the HTML pages answer 202. It returns an abstract plus
+    authoritative links (for example an entity's official site). Queries with
+    no instant answer return an empty list, which lets the chain continue.
+    """
+    url = ("https://api.duckduckgo.com/?q=" + urllib.parse.quote(query)
+           + "&format=json&no_html=1&skip_disambig=0")
+    status, body = _http(url, timeout=min(timeout, 10.0), attempts=1)
+    if status != 200:
+        raise RuntimeError("duckduckgo instant returned HTTP %s" % status)
+    try:
+        data = json.loads(body)
+    except ValueError as exc:
+        raise RuntimeError("duckduckgo instant returned bad JSON") from exc
+    if not isinstance(data, dict):
+        return []
+    results = []
+    heading = (data.get("Heading") or "").strip()
+    abstract = _clean_snippet(data.get("AbstractText") or "", 420)
+    abstract_url = (data.get("AbstractURL") or "").strip()
+    if abstract and abstract_url:
+        results.append({
+            "title": heading or query,
+            "url": abstract_url,
+            "snippet": abstract,
+            "provider": "duckduckgo_instant",
+        })
+    answer = _clean_snippet(data.get("Answer") or "", 300)
+    if answer:
+        results.append({
+            "title": heading or query,
+            "url": abstract_url or ("https://duckduckgo.com/?q="
+                                    + urllib.parse.quote(query)),
+            "snippet": answer,
+            "provider": "duckduckgo_instant",
+        })
+    for item in (data.get("Results") or []):
+        if not isinstance(item, dict):
+            continue
+        title = _clean_snippet(item.get("Text") or "", 160)
+        link = (item.get("FirstURL") or "").strip()
+        if title and link:
+            results.append({
+                "title": title,
+                "url": link,
+                "snippet": title,
+                "provider": "duckduckgo_instant",
+            })
+    for item in (data.get("RelatedTopics") or []):
+        # RelatedTopics contains both leaf dicts and nested topic groups.
+        queue = list(item.get("Topics") or []) if isinstance(item, dict) and item.get("Topics") else [item]
+        for entry in queue:
+            if not isinstance(entry, dict):
+                continue
+            title = _clean_snippet(entry.get("Text") or "", 160)
+            link = (entry.get("FirstURL") or "").strip()
+            # Category links on duckduckgo.com/c/ are navigation, not answers.
+            if (title and link and link.startswith("http")
+                    and "/c/" not in link and _host_of(link) != "duckduckgo.com"):
+                results.append({
+                    "title": title,
+                    "url": link,
+                    "snippet": title,
+                    "provider": "duckduckgo_instant",
+                })
+    # Deduplicate by URL while keeping order.
+    seen, unique = set(), []
+    for r in results:
+        key = r["url"].rstrip("/").lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(r)
+    return unique[:limit]
 
 
 # ---------------------------------------------------------------------------
@@ -597,7 +763,8 @@ def _google(query, limit, timeout):
         "hl": "en",
     })
     status, body = _http("https://www.google.com/search?" + params,
-                         timeout=timeout, headers=_GOOGLE_HEADERS)
+                         timeout=min(timeout, 9.0), attempts=1,
+                         headers=_GOOGLE_HEADERS)
     if status != 200:
         raise RuntimeError("google returned HTTP %s" % status)
     results = [r for r in _parse_google(body) if not _is_junk(r)]
@@ -668,14 +835,43 @@ def _parse_bing(body):
     return results
 
 
+def _parse_bing_rss(body):
+    """Parse Bing's RSS results (`format=rss`): clean XML, no JS wrappers."""
+    if "<item" not in (body or "").lower():
+        return []
+    results = []
+    for item in re.findall(r"<item\b[^>]*>(.*?)</item>", body, re.S | re.I):
+        title_m = re.search(r"<title\b[^>]*>(.*?)</title>", item, re.S | re.I)
+        link_m = re.search(r"<link\b[^>]*>(.*?)</link>", item, re.S | re.I)
+        desc_m = re.search(r"<description\b[^>]*>(.*?)</description>", item, re.S | re.I)
+        title = _clean_snippet(html.unescape(title_m.group(1) if title_m else ""), 200)
+        link = html.unescape((link_m.group(1) if link_m else "").strip())
+        if not title or not link.lower().startswith(("http://", "https://")):
+            continue
+        url = _bing_target(link)
+        if not url:
+            continue
+        snippet = _clean_snippet(html.unescape(desc_m.group(1) if desc_m else ""))
+        results.append({"title": title, "url": url, "snippet": snippet,
+                        "provider": "bing"})
+    return results
+
+
 def _bing(query, limit, timeout):
-    params = urllib.parse.urlencode({"q": query, "count": str(max(10, int(limit) * 3)),
-                                    "setlang": "en"})
+    # RSS first: it is lighter, quicker and has none of the JavaScript page
+    # chrome of the HTML SERP. If the endpoint answers with the HTML page
+    # instead, the same body is parsed by the HTML parser below.
+    params = urllib.parse.urlencode({"q": query, "format": "rss",
+                                     "count": str(max(10, int(limit) * 3)),
+                                     "setlang": "en", "mkt": "en-US"})
     status, body = _http("https://www.bing.com/search?" + params,
-                         timeout=timeout, headers=_GOOGLE_HEADERS)
+                         timeout=min(timeout, 9.0), attempts=1,
+                         headers=_GOOGLE_HEADERS)
     if status != 200:
         raise RuntimeError("bing returned HTTP %s" % status)
-    results = [r for r in _parse_bing(body) if not _is_junk(r)]
+    results = [r for r in _parse_bing_rss(body) if not _is_junk(r)]
+    if not results:
+        results = [r for r in _parse_bing(body) if not _is_junk(r)]
     if not results:
         raise RuntimeError("bing returned no parseable results")
     return results[:limit]
@@ -781,10 +977,19 @@ def _wikipedia(query, limit, timeout, strict=False):
             Lovelace Day" are about other things that share her name.
             """
             title = (hit.get("title") or "")
+            raw_toks = [t for t in re.findall(r"[a-z0-9]+", title.lower())
+                        if t not in _STOPWORDS]
             if "(" in title:
-                return False
-            toks = {t for t in re.findall(r"[a-z0-9]+", title.lower())
-                    if t not in _STOPWORDS}
+                # A parenthetical qualifier ("Godot (game engine)") is the
+                # article about the subject when its base title is exactly the
+                # subject; "Waiting for Godot" is not. The qualifier words are
+                # still penalized as extras below, so a plain base article
+                # ("Ada Lovelace") outranks a disambiguated one ("Ada Lovelace
+                # (microarchitecture)") whenever both exist.
+                base = title.split("(", 1)[0]
+                raw_toks = [t for t in re.findall(r"[a-z0-9]+", base.lower())
+                            if t not in _STOPWORDS]
+            toks = set(raw_toks)
             return bool(subject) and toks == subject
 
         def score_intro(hit, extract):
@@ -923,6 +1128,7 @@ def _wikipedia(query, limit, timeout, strict=False):
 
 PROVIDERS = {
     "duckduckgo": _duckduckgo,
+    "duckduckgo_instant": _duckduckgo_instant,
     "google": _google,
     "bing": _bing,
     "wikipedia": _wikipedia,
@@ -930,6 +1136,8 @@ PROVIDERS = {
 }
 _ALIASES = {
     "ddg": "duckduckgo", "duck": "duckduckgo", "duckduckgo": "duckduckgo",
+    "ddg_instant": "duckduckgo_instant", "ddg-instant": "duckduckgo_instant",
+    "duckduckgo_instant": "duckduckgo_instant", "instant": "duckduckgo_instant",
     "g": "google", "goog": "google", "google": "google",
     "b": "bing", "bing": "bing", "ms": "bing",
     "wiki": "wikipedia", "wikipedia": "wikipedia", "simple": "wikipedia",
@@ -979,6 +1187,51 @@ _ATTRIBUTE_QUERY_RE = re.compile(
 )
 
 
+_SITE_WORD = r"(?:official\s+)?(?:web\s?site|site|homepage|url|web\s+address)"
+_WEBSITE_QUERIES = (
+    re.compile(
+        r"^(?:what(?:'s|\s+is|\s+are)\s+|where\s+is\s+)?(?:the\s+)?"
+        + _SITE_WORD + r"\s+(?:of|for)\s+(.+?)\s*\??$",
+        re.IGNORECASE),
+    re.compile(
+        r"^(?:(?:what(?:'s|\s+is|\s+are)\s+)|(?:where\s+is\s+))?"
+        r"(.+?)\s+(?:'s\s+|its\s+)?(?:official\s+)?"
+        r"(?:web\s?site|site|homepage|url|web\s+address)\s*\??$",
+        re.IGNORECASE),
+)
+_SITE_SUBJECT_STOP = frozenset({
+    "what", "who", "where", "when", "why", "how", "a", "an", "the", "this",
+    "that", "it", "is", "are", "best", "good", "top", "new", "free", "my",
+    "your", "our", "their", "his", "her", "its",
+})
+
+
+def parse_website_query(query):
+    """Return the subject of a "what is X's website" style ask, else None.
+
+    "what is godot its website" -> "godot"; "what is the official website of
+    Blender" -> "Blender". The subject is what the search engine should look
+    up; the website wording only says what kind of answer is wanted.
+    """
+    text = (query or "").strip()
+    if not text:
+        return None
+    for rx in _WEBSITE_QUERIES:
+        m = rx.match(text)
+        if not m:
+            continue
+        subject = m.group(1).strip(" ?.!,:;")
+        subject = re.sub(r"(?:'s|’s)$", "", subject, flags=re.IGNORECASE).strip()
+        subject = re.sub(r"^(?:the|a|an)\s+", "", subject, flags=re.IGNORECASE).strip()
+        if not subject or len(subject) < 2 or len(subject.split()) > 6:
+            continue
+        words = re.findall(r"[a-z0-9]+", subject.lower())
+        if not words or words[0] in _SITE_SUBJECT_STOP or all(w in _SITE_SUBJECT_STOP for w in words):
+            continue
+        return subject
+    return None
+
+
 def _refine_query(query):
     """Strip filler/command words before a search, without breaking short ones.
 
@@ -993,6 +1246,9 @@ def _refine_query(query):
     refined = _TRAILING_CUE_RE.sub("", refined)
     # Drop glitch tails like "godot=i" or "godot=?" before searching.
     refined = re.sub(r"\s*=[a-z?]{0,2}\s*$", "", refined, flags=re.IGNORECASE).strip(" ?.!,-:")
+    subject = parse_website_query(refined)
+    if subject:
+        return f"{subject} official website"
     # "difference between X and Y" -> "X vs Y": the comparison form is what
     # search engines actually answer, and it stops the engine from returning
     # an article about one of the two things instead of the difference.
@@ -1068,20 +1324,32 @@ def search(query, limit=4, provider="auto", timeout=15.0):
     if cached and time.time() - cached[0] < CACHE_TTL:
         return [dict(r) for r in cached[1]]
 
+    # Current-events/weather questions are not encyclopedia lookups: the
+    # answer lives on a live site, so prefer engines over Wikipedia.
+    _current = bool(re.search(
+        r"\b(?:weather|forecast|temperature|today|tonight|tomorrow|latest|"
+        r"current|currently|news|price|prices|stock|score|scores|who\s+won)\b",
+        refined, re.IGNORECASE))
+
     if provider in (None, "", "auto"):
-        if _prefers_wikipedia(refined) and lookup == refined:
-            order = ["wikipedia", "duckduckgo", "google"]
+        # Auto mode tries providers in order of expected answer quality:
+        #  - encyclopedic who/what/when/where: Wikipedia first (strict pick),
+        #    then DuckDuckGo's JSON instant answers, then Bing.
+        #  - live/current questions: general engines first.
+        #  - programming: Stack Overflow (keyless JSON API).
+        #  - everything else: DuckDuckGo instant answers, Bing, Wikipedia.
+        # Scraped engines can be rate-limited or return unrelated pages on
+        # some networks; every auto result is relevance-checked before the
+        # chain stops, and Google is parked for a while after a JS/consent wall.
+        if _prefers_wikipedia(refined) and lookup == refined and not _current:
+            order = ["wikipedia", "duckduckgo_instant", "bing", "duckduckgo", "google"]
         elif _looks_programming(refined):
-            # A programming question is answered best by Stack Overflow, whose
-            # API is not throttled the way the scraped search engines are.
-            order = ["stackexchange", "duckduckgo", "wikipedia", "google"]
+            order = ["stackexchange", "bing", "duckduckgo_instant", "wikipedia",
+                     "duckduckgo", "google"]
+        elif _current:
+            order = ["duckduckgo_instant", "bing", "wikipedia", "duckduckgo", "google"]
         else:
-            # Google's consent wall makes it the slowest provider; try it last
-            # so ordinary how-to/fact queries do not stall on it. A rewritten
-            # query (lookup != refined, e.g. an abbreviation we expanded) goes
-            # to the general engine first: Wikipedia often has no article for
-            # the exact term ("GDScript" just redirects to Godot).
-            order = ["duckduckgo", "wikipedia", "google"]
+            order = ["duckduckgo_instant", "bing", "wikipedia", "duckduckgo", "google"]
     else:
         name = _ALIASES.get(str(provider).lower())
         if name is None:
@@ -1092,26 +1360,41 @@ def search(query, limit=4, provider="auto", timeout=15.0):
     _LAST_ERROR["text"] = ""
     results = []
     used_provider = None
+    errors = []
+    auto = provider in (None, "", "auto")
     for name in order:
         func = PROVIDERS.get(name)
         if func is None:
             continue
+        if auto and name == "google" and time.time() < _GOOGLE["blocked_until"]:
+            continue
         try:
-            if name == "wikipedia" and provider in (None, "", "auto") and func is _wikipedia:
-                # Auto mode: reject weak picks so the chain can try DuckDuckGo.
+            if name == "wikipedia" and auto and func is _wikipedia:
+                # Auto mode: reject weak picks so the chain can try another
+                # provider.
                 found = _wikipedia(lookup, limit, timeout, strict=True)
             else:
                 found = func(lookup, limit, timeout)
         except Exception as exc:
-            _LAST_ERROR["text"] = "%s: %s" % (name, exc)
+            errors.append("%s: %s" % (name, exc))
+            if auto and name == "google":
+                _GOOGLE["blocked_until"] = time.time() + _GOOGLE_COOLDOWN
             found = []
         # Judge the provider on real answers, not on raw hits: if it only
         # produced search plumbing, the next provider gets its turn.
         found = [r for r in found if not _is_junk(r)]
+        if auto and found:
+            # Never serve a confidently unrelated page (junk SERPs happen).
+            found = _relevant_results(lookup, found)
         if found:
             results = found
             used_provider = name
             break
+        if auto and not found:
+            errors.append("%s: no relevant results" % name)
+
+    if errors:
+        _LAST_ERROR["text"] = "; ".join(errors)
 
     results = [r for r in results if not _is_junk(r)]
     results = _dedupe(results)
@@ -1245,6 +1528,434 @@ def looks_like_lookup(text):
     if _SHORT_FACT_RE.match(text) and len(text.split()) >= 2:
         return True
     return bool(_QUESTION_RE.match(text) and len(text.split()) >= 3)
+
+
+# ---------------------------------------------------------------------------
+# live data: weather, page browsing, official-site lookup
+# ---------------------------------------------------------------------------
+
+_WMO_CODES = {
+    0: "clear sky", 1: "mainly clear", 2: "partly cloudy", 3: "overcast",
+    45: "fog", 48: "depositing rime fog", 51: "light drizzle",
+    53: "moderate drizzle", 55: "dense drizzle", 56: "light freezing drizzle",
+    57: "dense freezing drizzle", 61: "slight rain", 63: "moderate rain",
+    65: "heavy rain", 66: "light freezing rain", 67: "heavy freezing rain",
+    71: "slight snow", 73: "moderate snow", 75: "heavy snow",
+    77: "snow grains", 80: "slight rain showers", 81: "moderate rain showers",
+    82: "violent rain showers", 85: "slight snow showers",
+    86: "heavy snow showers", 95: "thunderstorm",
+    96: "thunderstorm with slight hail", 99: "thunderstorm with heavy hail",
+}
+
+_WEATHER_WORD_RE = re.compile(
+    r"\b(?:weather|forecast|temperature|raining|rain|snowing|snow|"
+    r"sunny|hot|cold|warm|cool)\b", re.IGNORECASE)
+_WEATHER_PLACE_RE = re.compile(
+    r"\b(?:weather|forecast|temperature|raining|rain|snowing|snow)\b"
+    r"(?:\s+(?:like|today|tonight|tomorrow|now|right\s+now))*"
+    r"\s+(?:in|for|at|of)\s+(.+?)\s*\??$",
+    re.IGNORECASE)
+_WEATHER_TRAIL_RE = re.compile(
+    r"\s+(?:today|tonight|tomorrow|now|right\s+now|this\s+week|"
+    r"this\s+weekend|currently|please)\s*$", re.IGNORECASE)
+
+
+def weather_city(question):
+    """Extract the place from a weather question, or return ""."""
+    text = (question or "").strip()
+    if not text or not _WEATHER_WORD_RE.search(text):
+        return ""
+    place = ""
+    m = _WEATHER_PLACE_RE.search(text)
+    if m:
+        place = m.group(1)
+    if not place:
+        m = re.search(
+            r"^(?:what(?:'s|\s+is)\s+)?(?:the\s+)?(?:weather|forecast|"
+            r"temperature)\s*(?:like\s+)?(?:(?:in|for|at)\s+)?(.+?)\s*\??$",
+            text, re.IGNORECASE)
+        if m:
+            place = m.group(1)
+    if not place:
+        m = re.search(
+            r"^(.+?)\s+(?:weather|forecast|temperature)\s*\??$",
+            text, re.IGNORECASE)
+        if m:
+            place = m.group(1)
+    place = _WEATHER_TRAIL_RE.sub("", place or "").strip(" ?.!,")
+    place = re.sub(r"^(?:the\s+)?(?:weather\s+(?:in|for|at)\s+)", "", place,
+                   flags=re.IGNORECASE).strip()
+    if len(place) < 2 or len(place) > 60:
+        return ""
+    if re.match(r"^(?:what|who|where|when|why|how|is|are|it|today|tomorrow)\b",
+                place, re.IGNORECASE):
+        return ""
+    return place
+
+
+def get_weather(place, timeout=12.0):
+    """Current conditions + today/tomorrow outlook via Open-Meteo (keyless)."""
+    geo_url = ("https://geocoding-api.open-meteo.com/v1/search?name="
+               + urllib.parse.quote(place) + "&count=1&language=en&format=json")
+    status, body = _http(geo_url, timeout=min(timeout, 10.0), attempts=1)
+    if status != 200:
+        raise RuntimeError("geocoding returned HTTP %s" % status)
+    try:
+        geo = (json.loads(body).get("results") or [None])[0]
+    except ValueError as exc:
+        raise RuntimeError("geocoding returned bad JSON") from exc
+    if not geo:
+        raise LookupError("no place named %r" % place)
+    lat, lon = geo.get("latitude"), geo.get("longitude")
+    if lat is None or lon is None:
+        raise LookupError("no coordinates for %r" % place)
+    parts = [geo.get("name") or place]
+    admin = geo.get("admin1") or ""
+    if admin and admin.lower() != parts[0].lower():
+        parts.append(admin)
+    if geo.get("country"):
+        parts.append(geo["country"])
+    label = ", ".join(p for p in parts if p)
+    cast_url = (
+        "https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s"
+        "&current=temperature_2m,relative_humidity_2m,weather_code,"
+        "wind_speed_10m&daily=weather_code,temperature_2m_max,"
+        "temperature_2m_min,precipitation_probability_max&timezone=auto"
+        "&forecast_days=2" % (lat, lon))
+    status, body = _http(cast_url, timeout=min(timeout, 10.0), attempts=1)
+    if status != 200:
+        raise RuntimeError("open-meteo returned HTTP %s" % status)
+    try:
+        data = json.loads(body)
+    except ValueError as exc:
+        raise RuntimeError("open-meteo returned bad JSON") from exc
+    current = data.get("current") or {}
+    units = data.get("current_units") or {}
+    daily = data.get("daily") or {}
+    days = daily.get("time") or []
+    if not current and not days:
+        raise RuntimeError("open-meteo returned no forecast")
+    return {
+        "place": label,
+        "provider": "open-meteo",
+        "source_url": "https://open-meteo.com/",
+        "temperature": current.get("temperature_2m"),
+        "temperature_unit": units.get("temperature_2m", "°C"),
+        "condition": _WMO_CODES.get(current.get("weather_code"), "unknown"),
+        "wind": current.get("wind_speed_10m"),
+        "wind_unit": units.get("wind_speed_10m", "km/h"),
+        "humidity": current.get("relative_humidity_2m"),
+        "humidity_unit": units.get("relative_humidity_2m", "%"),
+        "days": [
+            {
+                "date": days[i] if i < len(days) else "",
+                "condition": _WMO_CODES.get(
+                    (daily.get("weather_code") or [None] * (i + 1))[i], "unknown"),
+                "high": (daily.get("temperature_2m_max") or [None] * (i + 1))[i],
+                "low": (daily.get("temperature_2m_min") or [None] * (i + 1))[i],
+                "rain_chance": (daily.get("precipitation_probability_max")
+                                or [None] * (i + 1))[i],
+            }
+            for i in range(min(2, len(days)))
+        ],
+    }
+
+
+def weather_lookup(question, timeout=12.0):
+    """Format a live weather reply for a weather question, or return None."""
+    place = weather_city(question)
+    if not place:
+        return None
+    try:
+        w = get_weather(place, timeout=timeout)
+    except Exception as exc:
+        _LAST_ERROR["text"] = "weather: %s" % exc
+        return None
+    t = w.get("temperature")
+    lines = ["**Weather for %s**" % w["place"], ""]
+    if t is not None:
+        now = "Right now: %s%s, %s" % (t, w.get("temperature_unit", "°C"),
+                                       w.get("condition", ""))
+        if w.get("wind") is not None:
+            now += ", wind %s %s" % (w["wind"], w.get("wind_unit", "km/h"))
+        if w.get("humidity") is not None:
+            now += ", humidity %s%s" % (w["humidity"], w.get("humidity_unit", "%"))
+        lines.append(now + ".")
+    labels = ["Today", "Tomorrow"]
+    for i, day in enumerate(w.get("days") or []):
+        bits = []
+        if day.get("condition"):
+            bits.append(day["condition"])
+        if day.get("low") is not None and day.get("high") is not None:
+            bits.append("%s to %s%s" % (day["low"], day["high"],
+                                        w.get("temperature_unit", "°C")))
+        if day.get("rain_chance") is not None:
+            bits.append("%s%% chance of precipitation" % day["rain_chance"])
+        if bits:
+            lines.append("%s: %s." % (labels[i] if i < len(labels) else day["date"],
+                                      ", ".join(bits)))
+    lines += ["", "Source: [Open-Meteo](%s)" % w["source_url"]]
+    _LAST_ERROR["text"] = ""
+    return "\n".join(lines)
+
+
+def fetch_page(url, timeout=12.0, max_chars=6000):
+    """Fetch a web page and return its readable text (title + main content).
+
+    This is direct browsing: no search engine sits in between. Only http(s)
+    URLs are accepted, scripts/styles/navigation are stripped, and the text is
+    bounded so a huge page cannot flood the reply. Returns a dict or None
+    (with last_error() set on failure).
+    """
+    url = (url or "").strip()
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        _LAST_ERROR["text"] = "not an http(s) URL"
+        return None
+    try:
+        status, body = _http(
+            url, timeout=min(timeout, 12.0), attempts=1,
+            headers={"Accept": "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5",
+                     "Accept-Language": "en-US,en;q=0.9"})
+    except Exception as exc:
+        if isinstance(exc, (ssl.SSLError, urllib.error.URLError)):
+            # This machine's CA store is missing a chain for the site's cert;
+            # the page is still readable, so retry without verification.
+            status, body = _unverified_fetch(url, min(timeout, 12.0))
+        else:
+            _LAST_ERROR["text"] = "page fetch failed: %s" % exc
+            return None
+    if status >= 400 or not body:
+        _LAST_ERROR["text"] = "page returned HTTP %s" % status
+        return None
+    ctype = ""  # _http does not expose headers; sniff obvious binary payloads.
+    title = ""
+    m = re.search(r"<title\b[^>]*>(.*?)</title>", body, re.S | re.I)
+    if m:
+        title = _clean_snippet(m.group(1), 160)
+    if not title:
+        m = re.search(r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']+)',
+                      body, re.I)
+        if m:
+            title = _clean_snippet(m.group(1), 160)
+    text = body
+    if "<html" in body[:2000].lower() or "<body" in body.lower() or "<p" in body[:4000].lower():
+        # Prefer the main article body when the page marks one up.
+        main = re.search(r"<(?:main|article)\b[^>]*>(.*?)</(?:main|article)>",
+                         body, re.S | re.I)
+        if main:
+            text = main.group(1)
+        else:
+            b = re.search(r"<body\b[^>]*>(.*?)</body>", body, re.S | re.I)
+            if b:
+                text = b.group(1)
+        text = re.sub(r"<(script|style|noscript|svg|template|nav|header|footer|"
+                      r"aside|form|iframe|canvas)\b[^>]*>.*?</\1\s*>", " ",
+                      text, flags=re.S | re.I)
+        text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+        text = re.sub(r"</?(?:p|div|li|ul|ol|h[1-6]|tr|table|section|article|main|"
+                      r"blockquote|pre|br)\b[^>]*>", "\n", text, flags=re.I)
+        text = re.sub(r"<[^>]+>", " ", text)
+        text = html.unescape(text)
+    text = re.sub(r"[ \t\r\f\v]+", " ", text)
+    text = re.sub(r"\n\s*\n+", "\n", text)
+    text = "\n".join(line.strip() for line in text.splitlines() if line.strip())
+    total = len(text)
+    if total > max_chars:
+        cut = text[:max_chars]
+        stop = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+        if stop > max_chars * 0.6:
+            cut = cut[:stop + 1]
+        text = cut.rstrip() + "…"
+    if len(text.strip()) < 40:
+        _LAST_ERROR["text"] = "page had no readable text"
+        return None
+    _LAST_ERROR["text"] = ""
+    return {"url": url, "title": title or parsed.netloc, "text": text,
+            "total_chars": total, "provider": "browse"}
+
+
+def _wikidata_search(entity, limit=5, timeout=10.0):
+    """Wikidata entity search (wbsearchentities); returns a list of items."""
+    url = ("https://www.wikidata.org/w/api.php?action=wbsearchentities&search="
+           + urllib.parse.quote(entity) + "&language=en&limit=" + str(limit)
+           + "&format=json")
+    status, body = _wiki_request(url, min(timeout, 10.0))
+    if status != 200:
+        return []
+    try:
+        return json.loads(body).get("search") or []
+    except Exception:
+        return []
+
+
+def _wikidata_p856(qid, timeout=10.0):
+    """The P856 ('official website') value for a Wikidata item, or None."""
+    url = ("https://www.wikidata.org/w/api.php?action=wbgetentities&ids="
+           + urllib.parse.quote(qid) + "&props=claims&format=json")
+    status, body = _wiki_request(url, min(timeout, 10.0))
+    if status != 200:
+        return None
+    try:
+        entities = (json.loads(body).get("entities") or {})
+        claims = ((entities.get(qid) or {}).get("claims") or {}).get("P856") or []
+    except Exception:
+        return None
+    for claim in claims:
+        try:
+            value = claim["mainsnak"]["datavalue"]["value"]
+        except Exception:
+            continue
+        if isinstance(value, str) and value.lower().startswith(("http://", "https://")):
+            return value
+    return None
+
+
+def _wikidata_sitelink_title(qid, timeout=10.0):
+    """English Wikipedia page title for a Wikidata item, or ''."""
+    url = ("https://www.wikidata.org/w/api.php?action=wbgetentities&ids="
+           + urllib.parse.quote(qid) + "&props=sitelinks&sitefilter=enwiki&format=json")
+    status, body = _wiki_request(url, min(timeout, 10.0))
+    if status != 200:
+        return ""
+    try:
+        entities = (json.loads(body).get("entities") or {})
+        sitelinks = (entities.get(qid) or {}).get("sitelinks") or {}
+        return ((sitelinks.get("enwiki") or {}).get("title") or "").strip()
+    except Exception:
+        return ""
+
+
+def _wikipedia_extract(title, timeout=10.0):
+    """A short Wikipedia intro extract for a page title, or ''."""
+    title = (title or "").strip()
+    if not title:
+        return ""
+    url = ("https://en.wikipedia.org/w/api.php?action=query&prop=extracts"
+           "&exintro=1&explaintext=1&redirects=1&titles="
+           + urllib.parse.quote(title.replace(" ", "_")) + "&format=json")
+    try:
+        status, body = _wiki_request(url, min(timeout, 10.0))
+        if status != 200:
+            return ""
+        pages = (json.loads(body).get("query") or {}).get("pages") or {}
+        for page in pages.values():
+            return (page.get("extract") or "").strip()
+    except Exception:
+        return ""
+    return ""
+
+
+def find_official_site(entity, timeout=12.0):
+    """Look up an entity's official website via Wikidata (preferred) or Wikipedia.
+
+    Returns {"title", "url", "extract"} or None. Wikidata's entity search
+    resolves the right thing (not a disambiguation page) and P856 is the
+    official website property. When no official site is recorded, falls back
+    to the canonical Wikipedia article URL so the caller can be honest.
+    """
+    entity = (entity or "").strip()
+    if not entity:
+        return None
+    entity_words = [w for w in re.findall(r"[a-z0-9]+", entity.lower()) if len(w) > 2]
+
+    def _mentions(words, text):
+        text = (text or "").lower()
+        return sum(1 for w in words if w in text)
+
+    # 1. Wikidata entity search: best at resolving the actual subject.
+    try:
+        items = _wikidata_search(entity, limit=5, timeout=min(timeout, 10.0))
+    except Exception as exc:
+        items = []
+        _LAST_ERROR["text"] = "official site lookup failed: %s" % exc
+    best_no_site = None
+    for item in items:
+        qid = (item.get("id") or "").strip()
+        label = (item.get("label") or "").strip()
+        desc = (item.get("description") or "").strip()
+        if not qid:
+            continue
+        hay = (label + " " + desc).lower()
+        score = _mentions(entity_words, hay) if entity_words else (1 if label else 0)
+        # Skip obvious mismatches when we have entity words.
+        if entity_words and score == 0:
+            continue
+        # Skip disambiguation-like entries.
+        if "disambiguation" in desc.lower() or "wikimedia disambiguation" in desc.lower():
+            continue
+        site = _wikidata_p856(qid, timeout=min(timeout, 10.0))
+        title = label or entity
+        extract = desc
+        wp_title = _wikidata_sitelink_title(qid, timeout=min(timeout, 8.0))
+        if wp_title:
+            wp_extract = _wikipedia_extract(wp_title, timeout=min(timeout, 8.0))
+            if wp_extract:
+                extract = wp_extract
+                title = wp_title
+        if site:
+            return {"title": title, "url": site, "extract": extract,
+                    "provider": "wikipedia+wikidata"}
+        if best_no_site is None:
+            # Record a relevant article even without an official site.
+            article_url = ("https://en.wikipedia.org/wiki/"
+                           + urllib.parse.quote((wp_title or title).replace(" ", "_")))
+            best_no_site = {"title": title, "url": article_url, "extract": extract,
+                            "provider": "wikipedia+wikidata", "_score": score}
+    if best_no_site is not None:
+        best_no_site.pop("_score", None)
+        return best_no_site
+
+    # 2. Fall back to Wikipedia search (older path), but skip disambiguation.
+    search_url = (
+        "https://en.wikipedia.org/w/api.php?action=query&generator=search"
+        "&gsrsearch=" + urllib.parse.quote(entity) +
+        "&gsrlimit=5&prop=pageprops|extracts&exintro=1&explaintext=1&format=json")
+    try:
+        status, body = _wiki_request(search_url, min(timeout, 10.0))
+        if status != 200:
+            raise RuntimeError("wikipedia returned HTTP %s" % status)
+        pages = list((json.loads(body).get("query") or {}).get("pages", {}).values())
+    except Exception as exc:
+        _LAST_ERROR["text"] = "official site lookup failed: %s" % exc
+        return None
+    if not pages:
+        _LAST_ERROR["text"] = "no article found for %r" % entity
+        return None
+
+    def _score_page(page):
+        title = (page.get("title") or "")
+        extract = (page.get("extract") or "")
+        hay = (title + " " + extract).lower()
+        if "may refer to:" in extract.lower() or "disambiguation" in title.lower():
+            return -1
+        score = _mentions(entity_words, hay) if entity_words else 0
+        # Prefer titles that are close to the entity.
+        t = title.lower().strip()
+        e = entity.lower().strip()
+        if t == e or t.startswith(e + " (") or t.startswith(e + " "):
+            score += 3
+        return score
+
+    pages = sorted(pages, key=_score_page, reverse=True)
+    page = pages[0]
+    if _score_page(page) < 0:
+        _LAST_ERROR["text"] = "no article found for %r" % entity
+        return None
+    title = page.get("title") or entity
+    extract = (page.get("extract") or "").strip()
+    qid = (page.get("pageprops") or {}).get("wikibase_item")
+    site = ""
+    if qid:
+        try:
+            site = _wikidata_p856(qid, timeout=min(timeout, 10.0)) or ""
+        except Exception:
+            site = ""
+    if not site:
+        site = ("https://en.wikipedia.org/wiki/"
+                + urllib.parse.quote(title.replace(" ", "_")))
+    return {"title": title, "url": site, "extract": extract,
+            "provider": "wikipedia+wikidata"}
 
 
 # ---------------------------------------------------------------------------

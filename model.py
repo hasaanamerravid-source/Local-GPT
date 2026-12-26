@@ -432,7 +432,8 @@ class GPT(nn.Module):
     @torch.no_grad()
     def generate(self, idx, max_new_tokens, temperature=1.0, top_k=None,
                  top_p=None, min_p=None, repetition_penalty=1.0,
-                 no_repeat_ngram_size=0, eos_id=None, timings=None):
+                 no_repeat_ngram_size=0, eos_id=None, timings=None,
+                 on_token=None, should_stop=None):
         """Autoregressively sample new tokens given a starting context `idx`.
 
         Uses a KV cache, so each step costs one new token instead of a full
@@ -442,6 +443,11 @@ class GPT(nn.Module):
         an EOS stop. When `timings` is a list, one millisecond figure per
         generated token is appended to it (used by the telemetry layer to
         report TTFT and inter-token latency).
+
+        `on_token` (optional) is called with each newly sampled token id, and
+        `should_stop` (optional) is polled before every step; both power live
+        streaming and the web UI's STOP button without changing the return
+        shape (the full generated sequence).
         """
         was_training = self.training
         self.eval()
@@ -451,6 +457,8 @@ class GPT(nn.Module):
 
         try:
             for _ in range(max_new_tokens):
+                if should_stop is not None and should_stop():
+                    break
                 step_started = time.perf_counter()
                 # Once the cache fills the window there is no room for another
                 # key, so drop it and re-prefill from the tail of the sequence.
@@ -509,6 +517,8 @@ class GPT(nn.Module):
 
                 if eos_id is not None and (next_id == eos_id).all():
                     break
+                if on_token is not None:
+                    on_token(int(next_id.item()))
         finally:
             if was_training:
                 self.train()

@@ -1,5 +1,293 @@
 # Local-GPT Status
 
+## v3: from-scratch tools, expanded knowledge, online tool wiring, calm web UI
+
+- **New `tools.py` (stdlib only)** with deterministic, exact helpers:
+  URL extraction (`extract_url`), unit conversion (`convert_units` for
+  temperatures, lengths, weight, volume, speed and data, e.g.
+  "100 f to c", "how many miles is 10 km"), local clock/date
+  (`answer_datetime`, exact shapes only: "what time is it", "what's the
+  date"), and `summarize_text` (extractive page summaries: lead sentence
+  plus top word-overlap sentences, with the question as context).
+- **Wired into the chatbot** as routing steps before the statistical
+  layers: clock → units (offline, source `tool: clock` / `tool: units`),
+  and, when web is enabled, a pasted URL is fetched via
+  `web_search.fetch_page` + `tools.summarize_text` (source `web (browse)`),
+  "what is X's website" resolves the official site via Wikidata/Wikipedia
+  then falls back to a "<subject> official website" search (source
+  `web (website)`), and a weather question gets live conditions from
+  Open-Meteo (source `web (weather)`). A pasted URL no longer falls through
+  to code generation. All online tools degrade to None and fall through.
+- **`web_search.py`**: `find_official_site` now uses a strict limit and
+  picks the page whose title/extract mentions the entity's words
+  (fixes "godot" -> "Waiting for Godot"); `fetch_page` retries without
+  TLS verification when the machine's CA store is missing a chain
+  (common on Windows), so pasted-URL browsing works.
+- **New knowledge files**: `knowledge_games.json` (game engine, Godot,
+  Unity, Unreal Engine, game development, Minecraft, Roblox, Steam,
+  consoles, esports, GDScript, sprites, pixel art, physics/rendering/FPS,
+  DRM, RPG, modding, game loop, 3D modeling/Blender) and `knowledge_tech.json`
+  (LLM, ChatGPT/OpenAI, Nvidia/Jensen Huang/GPU/CPU/RAM, Microsoft,
+  Apple, Amazon/AWS, Google/Alphabet, Meta/Facebook, Tesla, SpaceX,
+  climate change, VR/AR, 3D printing, OSes, C++/Rust/Go/TypeScript,
+  neural net/deep learning/training data, GitHub, IP/router/firewall,
+  phishing/2FA/CAPTCHA/QR/NFT/deepfake/IoT/5G/Bluetooth/USB/SSD,
+  algorithm/cloud, Wikipedia/YouTube/Netflix/Spotify/TikTok/Instagram/
+  WhatsApp/Twitter/Reddit, computer history, electric car, smart TV,
+  password manager). `knowledge.json` entries 6/7/17/85/219 were
+  rewritten to reflect the optional web.
+- **Web UI redesign (calm, trustworthy)**: removed the ASCII banner,
+  terminal glow, scanlines (off by default) and the "RUN ↵" prompt; the
+  chat UI is now quiet cards with **Send** / **Stop**, muted neutrals
+  and dark/light themes. All element IDs and JS hooks used by
+  `webui/app.js` are preserved.
+- **Tests**: new `test_tools.py` (25 checks: extract_url,
+  convert_units, answer_datetime, summarize_text), `test_online_tools.py`
+  (9 checks: pasted-URL browse, official-website lookup and weather with
+  stubbed `fetch_page`/`find_official_site`/`weather_city`/
+  `weather_lookup`), `test_knowledge_v3.py` (game engine/Godot/Unity/
+  Unreal/Minecraft/nvidia CEO/neural net/planet count/password manager
+  all hit the knowledge base). Provider-order expectations in
+  `test_websearch.py` / `test_web.py` were updated for the new chain.
+
+## Latest round: final from-scratch stage, visible reasoning + terminal streaming
+
+- **Final training stage** (`run_v2_final.ps1`): fine-tunes from
+  `ckpt_v2_think.pt.best` on `data/v2_final.bin` (10,935,096 tokens, 109,985
+  docs: 30,801 thinking, 55,341 synthetic verified tool Q/A from 18,447 unique
+  questions ×3, 12,000 chat, 9,263 verified code-reasoning, 2,580 everyday
+  docs) for 2,100 steps at LR 8e-5 → 8e-6, warmup 50, wd 0.01, batch 16 ×
+  grad-accum 2, eval every 500, save every 250.
+- **Everyday-life guides now answer directly.** `build_everyday_knowledge.py`
+  publishes `everyday_life.json` + `everyday_life_extra.json` +
+  `everyday_life_more.json` (43 new guides closing gaps from a 62-question
+  probe) + `everyday_life_more2.json` (25 more guides from a 47-question
+  follow-up probe) + `everyday_life_more3.json` (39 guides from a 53-question
+  cooking/food-storage/home/study/work/health probe, including fixing wrong
+  matches for "how to be happy", "how to get a job" and "how to keep salad
+  fresh") + `everyday_life_more3.json` (39 guides from a 53-question
+  cooking/food-storage/home/study/work/health probe, including fixing wrong
+  matches for "how to be happy", "how to get a job" and "how to keep salad
+  fresh"; 14 of its `think` notes upgraded from keyword lists into real
+  cause-and-effect reasoning) + `everyday_life_more4.json` (28 more guides
+  with explicit reasoning notes: oatmeal, smoothies, fresh herbs, soup,
+  pasta, grilling fish, router reboot, freeing disk space, speeding up a
+  phone, photo transfer, tyre pressure, fire extinguisher PASS, car interior,
+  wax/pet-hair removal, speech practice, interview nerves, rude email,
+  workplace apology, APR/loans, autopay, vacation plant care, jet lag,
+  exercise warm-up, first aid kit, fake reviews, interview follow-up,
+  prescription labels) + `everyday_life_chat.json` (11 friendly conversational
+  replies: kind words, bad day, encouragement, dinner/lunch/breakfast ideas,
+  a short story, study motivation, feeling overwhelmed) as
+  `knowledge_everyday.json` (426 entries, optional `think` notes), auto-loaded
+  by `knowledge_files.py` (retrieval corpus now 1,718 entries).
+  The first probe went from 19/62 to 62/62 deterministic answers; the second
+  went from 28/47 to 47/47; the third reached 53/53, closing gaps on waking
+  early, overthinking, rust, squeaky doors, folding shirts, cutting onions,
+  storing coffee beans, reheating rice, colds/coughs, bee stings, home
+  exercise, confidence, social comparison, study memory, interview prep/outfit,
+  networking, small talk, ties/bow ties, tyre changes, jump starts, wrinkles,
+  laundry, cast iron, fried rice, roast vegetables, storing eggs/cheese,
+  period cramps, stomach aches, hiccups, nosebleeds, breakups, guilt and
+  difficult bosses/customers.
+- **Actual reasoning process is now visible.** For every deterministic
+  retrieval answer, `chatbot.py` adds `route:` (how-to vs lookup), `match:`
+  (word/coverage scores), `guide:` (real cause-and-effect reasoning notes on
+  upgraded guides) and verbatim `step 1/2/3:` clauses from the guide to the
+  reasoning trace. For generated answers, `chat_format.py` now tolerates
+  malformed closings like `</think,`, `TokenLMFallback.reply()` keeps the raw
+  reasoning even when scoring rejects it, and `_answer_core` moves real
+  `think:` steps into the trace before hiding unfinished markup; if the model
+  only reasoned and produced no usable answer, it declines honestly with the
+  reasoning still shown. Inference decoding was tuned (`NO_REPEAT_NGRAM = 0`,
+  lower temperatures, `max_tokens = 160`) because 3-gram blocking was
+  corrupting the model's `</think>` tag, `looks_reasonable()` now rejects
+  single-word prose loops, and the legacy 4M character model is skipped when
+  the reasoning model is loaded so it cannot answer after the token model
+  declines. `looks_relevant()` now also requires topic overlap on creative
+  asks ("a story about a robot exploring the ocean"), so unrelated story
+  continuations are discarded with the reasoning trace kept. `webui/app.js` fixed streaming `<think>` detection
+  (`indexOf("<think>")`, not `" thinking"`) and renders incomplete thinking
+  blocks without leaking raw markup.
+- **Tool routing precision.** `brain.py` no longer routes every sentence
+  containing "fix" to the grammar checker or every sentence containing
+  "remember" to the memory tool: `how to fix a squeaky door` and `how to
+  remember what I study` now reach their retrieval guides, while `correct
+  this: ...`, `remember that ...`, recall and grammar checks still work.
+  `test_retrieval.py`'s unknown-how-to canary moved from "tie a bow tie"
+  (now a real guide) to "rewire a kiln".
+- **Offline how-to honesty gate.** When web lookups are off and no retrieval
+  guide, skill, tool or code snippet matches a how-to question, `chatbot.py`
+  now declines honestly ("That one's still beyond me locally...") instead of
+  handing the ask to the tiny model to invent steps. With web enabled the
+  existing web-lookup / honest-fallback path already handled these.
+- **Safety gate false positives fixed.** `_DANGEROUS_RE` matched bare words
+  like `credit card`, `virus`, `kill`, `crack` and `poison`, so "how to pay
+  off credit card debt", "how to remove a virus from my computer" or "how to
+  kill weeds" were wrongly refused. The pattern now targets actual harmful
+  intent (making a bomb/poison/virus, hacking an account, card fraud, stealing
+  a card, killing a person, self-harm) and still refuses all dangerous probes
+  in testing.
+- **"what is orange?" fixed.** Added the entry to `knowledge.json` (240
+  entries); live `POST /api/chat` returns the colour/fruit answer from
+  retrieval (words 1.00, cov 1.00) instead of `no-match`.
+- **Terminal session names fixed.** `webui/app.js` migrates old random session
+  ids to `CHAT 01`, `CHAT 02`, …, `+ NEW` picks the first unused `CHAT NN`,
+  switching sessions is local-only (no longer resets server history), and only
+  new/delete reset the server session.
+- **Streaming replies + working STOP.** `model.generate(..., on_token=,
+  should_stop=)` feeds `TokenLMFallback.candidates/reply/_sample`,
+  `Chatbot.respond/_answer_core`, and the new `POST /api/stream` (NDJSON
+  `chunk` events then one `final` event). The browser renders partial
+  thinking/markdown in place; while busy `RUN ↵` becomes `STOP ■` and
+  `POST /api/stop` aborts the fetch and stops sampling at the next token.
+  Streaming uses one candidate; `/api/chat` keeps consensus for attachments
+  and API callers. Live probe: 103 chunks streamed in 3.14s, partial `<think>`
+  shown in the thinking panel, and STOP returned source `stopped` /
+  `(stopped)` in 0.17s.
+- **Skill trigger precision.** `skills/calm.md` no longer matches any sentence
+  containing "calm", so "how to calm nerves before an interview" reaches its
+  retrieval guide while "can you help me calm down" still opens the breathing
+  skill.
+- **Crash/checkpoint hardening.** A mid-write restart corrupted
+  `ckpt_v2_think.pt` (moved to `ckpt_v2_think.pt.corrupt`); `train_lm.py` now
+  saves atomically (`<target>.tmp` then `os.replace`), checkpoints recover
+  from their last healthy tier, and `TokenLMFallback.reply()` returns `""`
+  rather than `None` when every candidate is rejected.
+- **Fixed NameError on every web chat.** `chatbot.py` used `extract_thinking`
+  without importing it, so `/api/chat` returned HTTP 500; imported alongside
+  `strip_thinking`.
+- **Tests**: `test_stream.py` (2/2: `on_token` order and `should_stop`
+  pre/post-token behaviour), `test_safety_and_guides.py` (74/74: harmful asks
+  refused, benign finance/health questions allowed, crisis language gets a
+  supportive reply, orange + 19 everyday guides route to retrieval with
+  route/match/reasoning/step trace notes, unmatched offline how-to questions
+  decline honestly), `test_v2.py` 7/7, and all 20 `test_*.py` files pass;
+  `node --check webui/app.js` clean. `evaluate.py` offline: **403/426
+  (94.6%)**, i.e. 403/407 (99.0%) of offline-answerable questions; the 19
+  misses are all web-category questions with web lookups disabled, plus 1
+  memory and 3 text edge cases. Browser-verified earlier this round: session
+  migration `s_old_*` → `CHAT 01/02/03`, `+ NEW` → `CHAT 04`, switching back
+  to `CHAT 01`, `what is orange?` rendered with expanded trace, and a long
+  generated reply streamed partially with `STOP ■` cancelling and restoring
+  `RUN ↵` with zero console errors.
+- **Final eval and selected checkpoint** (`eval_v2.py` + `eval_model.py`):
+  `ckpt_v2_final.pt.best` (step 1000) — val 3.1615 (chat 2.4755, prose
+  3.2747), eval_v2 held-out exact 38/100 (units 28/28, percent 10/25),
+  eval_model exact 5/100, code **35/40 (87.5%)**, everyday **14/40 (35%)**,
+  thinking **100/100**. `ckpt_v2_final.pt` (step 2100) — val 3.1745, exact
+  39/100, eval_model exact 7/100, code 33/40 (82.5%), everyday 14/40,
+  thinking 100/100. Prior tiers: SFT exact 34/100, code 3/40, everyday 5/40;
+  `think.best` exact 7/100, code 19/40, everyday 6/40, thinking 96/100.
+  Selected **`ckpt_v2_final.pt.best`** (lowest val, best code, tied everyday,
+  near-identical exact) and updated auto-load order in `chatbot.py`,
+  `generate.py` and `train_report.py` to prefer `.best`. Note: eval_model's
+  exact score requires a closed `</think>` inside 64 tokens; runtime exact
+  answers are carried by the deterministic brain/tools, while eval_v2's
+  substring metric is 38/100. Free-form creative generation remains weak on
+  this 15.8M from-scratch model.
+- **Docs updated**: `README.md`, `SHOWCASE.md`, `docs/v2.md`,
+  `docs/web-ui.md`, this file.
+
+## v2 from-scratch model (this round)
+
+Chosen direction: **strictly from scratch, no downloaded weights**, trained
+bigger and on much higher-signal data, within the 2 GB Quadro P600 / 8 GB RAM
+hardware budget (Python 3.11 + torch 2.5.1+cu121 in `py -3.11`; Triton
+`torch.compile` is unsupported on sm_61).
+
+### Diagnosis
+- The model the chatbot used, `ckpt_lm.pt`, was a 4-layer 5.3M old-architecture
+  model that emitted gibberish on held-out arithmetic/unit questions (3/100).
+- The modern 15.8M model (`ckpt_15m.pt`) had been abandoned at step 1,200 /
+  9.8M tokens (val 3.585).
+- `data/train.bin` (219M tokens) is dominated by short Wikipedia fragments and
+  markup; only 18.6M tokens (8.5%) are chat-template dialogues.
+
+### What was built
+- `build_v2_data.py` — filters the local stream into `data/v2_train.bin`
+  (~96.5M tokens: chat dialogues ×3, 40M clean prose, 6.3k deterministic
+  tool-distilled Q/A) plus `eval/v2_heldout.json` (100 fresh tool-verified
+  questions). `data/val.bin` stays untouched for comparable validation.
+- `build_sft_data.py` — stage-2 chat-only SFT stream (`data/v2_sft.bin`, 37.8M
+  tokens) for sharpening instruction following after the broad pass.
+- `train_lm.py` — added `--train-bin`, `--val-bin`, `--fused-adam` (auto-disabled
+  under GradScaler, whose `grad_scale`/`found_inf` the fused kernel rejects).
+- `eval_v2.py` — measures val cross-entropy and held-out exact-answer accuracy
+  of the model itself, independent of the tool stack.
+- `chatbot.py`, `generate.py`, `webchat.py` — auto-select `ckpt_v2.pt` when
+  present, `--token-ckpt` override, `/api/health` reports the active model,
+  and the token generation cap rose from 32 to 64 tokens (`max_tokens` arg).
+- `docs/v2.md`, `README.md`, `test_v2.py` — recipe, docs and regression tests.
+
+### Verification
+- Full existing suite on Python 3.11: all 17 test files pass (0 failures).
+- `test_v2.py`: 4/4.
+- Baseline `eval_v2.py --ckpt ckpt_lm.pt`: val 2.8908, held-out 3/100.
+- v2 training launched from `ckpt_15m.pt` into `ckpt_v2.pt` with a 96.5M-token
+  cosine schedule (`--max-steps 11777`, lr 8e-4 → 8e-5), resumable in windows.
+  Stage 1 finished `schedule-complete` at step 11,777 (96.48M tokens): val
+  2.847 (from ckpt_15m.pt's 3.581), chat-doc val 2.435 (vs v1's 2.728),
+  prose val 3.012 (v1: 3.003), held-out exact-answer accuracy 9/100 (v1: 3/100,
+  ckpt_15m: 0/100). A 426-question offline end-to-end `evaluate.py` run scored
+  403/426 (94.6%; 100% across chat/code/datetime/grammar/knowledge/list/math/
+  number/unit, with 19 web questions excluded offline and 4 pre-existing
+  brain/memory quirks).
+- Stage-2 SFT (`build_sft_data.py`, `run_v2_sft.ps1`): 21.5M tokens of chat
+  ×1 plus 18,396 unique exact tool Q/A ×4 at low LR (1.5e-4 → 1.5e-5),
+  auto-selected as `ckpt_v2_sft.pt`. Windows power plan set to High Performance
+  to avoid the Quadro P600 downclocking to P5 (696 MHz) during long runs.
+
+## Brand-new terminal interface (this round)
+
+- Replaced the Gemini-style `webui/` completely with **LOCAL-GPT // TERMINAL**:
+  monospace console workspace, session log pane, live trainer readout, `❯`
+  prompt, `[source]` badges with timing, collapsible reasoning trace,
+  offline markdown + syntax-highlighted code blocks (copy/wrap), slash
+  commands, `Ctrl+K` palette, `Ctrl+,` config modal, drag-and-drop text
+  attachments, four phosphor accents, dark/light themes, reduced-motion support.
+- Added `term_ui.py`: matching ANSI/box-drawing CLI front end for
+  `chatbot.py` interactive mode (`/help`, `/source`, `/trace`, `/mode`,
+  `/web`, `/history`, `/clear`, `/quit`), stdlib only.
+- Fixed bugs caught in a real browser session: array loading in `load()`,
+  narrow-window session pane overlap, double-escaped quotes in code blocks,
+  `*` multiplication signs eaten by italic markdown, web chip syncing with
+  server `--no-web`.
+- Updated `README.md` and `docs/web-ui.md` to document the terminal identity.
+- Reasoning traces are now **expanded by default** in both the browser terminal
+  (`<details class="trace" open>`) and the CLI (`--show-thinking` defaults on),
+  so the brain's actual steps are visible on every answer without clicking.
+
+## Chain-of-thought ("thinking") distillation (this round)
+
+- `build_think_data.py` generates 8,154 unique exact `<think> steps </think>
+  answer` examples from deterministic arithmetic, percentage, unit, sequence,
+  list, number-theory and calendar logic, mixed with all chat dialogues into
+  `data/v2_think.bin` (20.5M tokens).
+- `chat_format.extract_thinking()` splits the block; `chatbot.py` routes the
+  steps into the reasoning trace before the sanity gates; the browser terminal
+  renders an expanded `┌─ thinking` panel and the CLI prints a boxed thinking
+  block. Auto-selection order is now think > SFT > v2 > v1.
+- `run_v2_think.ps1` trains `ckpt_v2_think.pt` from the best SFT weights
+  (2,504 steps, LR 1.2e-4 → 1.2e-5).
+- `test_v2.py` 7/7, `node --check webui/app.js` clean; live browser verified
+  the expanded reasoning trace with zero console errors.
+- Stage-2 SFT at step 1,000 reached **34/100** on the held-out exact-answer
+  benchmark (v1: 3/100; v2 stage 1: 3–9/100), with 25/28 units and 9/25
+  percentages — tool distillation is working. A server restart cancelled the
+  remaining SFT steps, so training continued from this checkpoint straight
+  into the thinking/code/everyday stage.
+- `everyday_life_extra.json` (parallel subagent): **215 new** practical Q&A
+  entries (645 unique phrasings, zero duplicates) across cooking, cleaning,
+  health basics, finance, study, work, travel, digital safety, gardening,
+  organization and emergencies — all conservative, red-flag-aware guidance.
+- Baselines on the new multi-domain benchmark (`eval_model.py`): exact 3/100,
+  code 0/40, everyday 5/40 for v1; v2 stage 1: 3/100, 2/40, 8/40; SFT: **34/100
+  exact**. Thinking blocks appear only after the thinking stage trains.
+- `build_final_data.py` assembled `data/v2_final.bin` (27.5M tokens:
+  100,498 thinking docs, 2,580 extra everyday docs, 9,263 verified code docs,
+  12,000 chat docs) for the final low-LR broad-competence pass.
+
 ## Completed Work
 
 ### 1. Reasoning orchestration

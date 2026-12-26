@@ -1,1233 +1,791 @@
-/* ==========================================================================
-   local-gpt — interface controller
-   Wires the offline chatbot API (/api/chat, /api/health, /api/train) to the
-   page: conversations, markdown + highlighted code, a reasoning timeline, a
-   full settings view (theme, accent, density, behaviour), a command palette
-   and the live training widget. No external dependencies.
-   ========================================================================== */
-(function () {
+/* Local-GPT — chat controller */
+(() => {
   "use strict";
 
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var uid = function () { return Math.random().toString(36).slice(2) + Date.now().toString(36); };
-
-  var store = {
-    get: function (k, f) { try { var v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
-    raw: function (k, f) { try { var v = localStorage.getItem(k); return v === null ? f : v; } catch (e) { return f; } },
-    setRaw: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
-    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
-  };
-
-  var darkMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-
-  /* ----------------------------------------------------------- settings -- */
-  var DEFAULTS = {
-    theme: "system", accent: "auto", web: "1", reasoning: "1",
-    mode: "balanced", stream: "1", sendEnter: "1", autoScroll: "1",
-    codeWrap: "0", density: "comfortable", timestamps: "1", motion: "1",
-    bg: "medium", size: "medium"
-  };
-  var KEYS = {
-    theme: "lg_theme_v2", accent: "lg_accent_v2", web: "lg_web_v2",
-    reasoning: "lg_reasoning_v2", mode: "lg_mode_v2", stream: "lg_stream_v2",
-    sendEnter: "lg_sendenter_v2", autoScroll: "lg_autoscroll_v2",
-    codeWrap: "lg_codewrap_v2", density: "lg_density_v2",
-    timestamps: "lg_timestamps_v2", motion: "lg_motion_v2",
-    bg: "lg_bg_v2", size: "lg_size_v2"
-  };
-  var MODE_ORDER = ["precise", "balanced", "creative"];
-  var MODE_LABEL = { precise: "Precise", balanced: "Balanced", creative: "Creative" };
-  var DENSITIES = ["comfortable", "compact"];
-  var BGS = ["off", "subtle", "medium", "vivid"];
-  var SIZES = ["small", "medium", "large"];
-
-  var ACCENTS = {
-    auto:       { name: "Auto",       light: ["#6d28d9", "#9b6bf5", "rgba(109,40,217,.12)", "rgba(109,40,217,.30)"], dark: ["#f08a3c", "#f7b06a", "rgba(240,138,60,.16)", "rgba(240,138,60,.32)"] },
-    terracotta: { name: "Terracotta", light: ["#c15f3c", "#e79b72", "rgba(193,95,60,.12)", "rgba(193,95,60,.30)"], dark: ["#e0825d", "#f0a880", "rgba(224,130,93,.16)", "rgba(224,130,93,.32)"] },
-    indigo:     { name: "Indigo",     light: ["#4f5bd5", "#7c86ee", "rgba(79,91,213,.12)", "rgba(79,91,213,.30)"], dark: ["#8b93f0", "#a6acef", "rgba(139,147,240,.16)", "rgba(139,147,240,.34)"] },
-    emerald:    { name: "Emerald",    light: ["#0f8a63", "#3fbb91", "rgba(15,138,99,.12)", "rgba(15,138,99,.30)"], dark: ["#34c493", "#6fd3b0", "rgba(52,196,147,.16)", "rgba(52,196,147,.34)"] },
-    violet:     { name: "Violet",     light: ["#7c3aed", "#a678f5", "rgba(124,58,237,.12)", "rgba(124,58,237,.30)"], dark: ["#a78bfa", "#c4b0fb", "rgba(167,139,250,.16)", "rgba(167,139,250,.34)"] }
-  };
-
-  var SET = {};
-  Object.keys(KEYS).forEach(function (k) { SET[k] = store.raw(KEYS[k], DEFAULTS[k]); });
-  if (["system", "light", "dark"].indexOf(SET.theme) < 0) SET.theme = "system";
-  if (!ACCENTS[SET.accent]) SET.accent = "auto";
-  if (MODE_ORDER.indexOf(SET.mode) < 0) SET.mode = "balanced";
-  if (DENSITIES.indexOf(SET.density) < 0) SET.density = "comfortable";
-  if (BGS.indexOf(SET.bg) < 0) SET.bg = "medium";
-  if (SIZES.indexOf(SET.size) < 0) SET.size = "medium";
-
-  var on = function (k) { return SET[k] === "1"; };
-  function setSetting(k, v) { SET[k] = v; store.setRaw(KEYS[k], v); }
-  function setBool(k, v) { setSetting(k, v ? "1" : "0"); }
-
-  /* Fail loudly but never freeze: surface uncaught UI errors (e.g. a missing
-     DOM node) as a toast instead of silently breaking the page. */
-  var _lastUiError = 0;
-  window.addEventListener("error", function (e) {
-    var now = Date.now();
-    if (now - _lastUiError < 4000) return;
-    _lastUiError = now;
-    try { toast("UI hiccup: " + (e.message || "unexpected error").slice(0, 90), "#i-info"); } catch (_) {}
-  });
-
-  /* ------------------------------------------------------------ refs -- */
-  var app = $("#app");
-  var backdrop = $("#backdrop");
-  var mainEl = $("#main");
-  var thread = $("#thread");
-  var stream = $("#stream");
-  var box = $("#messageInput");
-  var form = $("#composer");
-  var sendBtn = $("#sendBtn");
-  var attachBtn = $("#attachBtn");
-  var attachInput = $("#fileInput");
-  var attachList = $("#attachmentsList");
-  var convsEl = $("#conversationsList");
-  var titleEl = $("#title");
-  var subEl = $("#subtitle");
-  var scrollBtn = $("#scrollBtn");
-  var searchIn = $("#searchInput");
-  var searchClr = $("#searchClear");
-  var onlineDot = $("#onlineDot");
-  var statusTxt = $("#statusText");
-  var trainingWidget = $("#trainingWidget");
-  var trainingPct = $("#trainingPct");
-  var trainingFill = $("#trainingFill");
-  var trainingSub = $("#trainingSub");
-  var palettePanel = $("#palettePanel");
-  var paletteScrim = $("#paletteScrim");
-  var paletteIn = $("#paletteInput");
-  var paletteResults = $("#paletteResults");
-  var toastsEl = $("#toasts");
-  var settingsView = $("#settingsView");
-  var setNav = $("#setNav");
-  var webToggle = $("#webToggle");
-  var webSwitch = $("#webSwitch");
-  var webDesc = $("#webDesc");
-  var reasonToggle = $("#reasonToggle");
-  var reasonSwitch = $("#reasonSwitch");
-  var streamSwitch = $("#streamSwitch");
-  var sendEnterSwitch = $("#sendEnterSwitch");
-  var autoScrollSwitch = $("#autoScrollSwitch");
-  var codeWrapSwitch = $("#codeWrapSwitch");
-  var timestampsSwitch = $("#timestampsSwitch");
-  var motionSwitch = $("#motionSwitch");
-  var accentSwatches = $("#accentSwatches");
-  var aboutLayers = $("#aboutLayers");
-  var exportDesc = $("#exportDesc");
-  var exportZipBtn = $("#exportZipBtn");
-  var modeChip = $("#modeChip");
-  var modeChipText = $("#modeChipText");
-  var webChip = $("#webChip");
-  var webChipText = $("#webChipText");
-  var reasonBtn = $("#reasonBtn");
-  var webBtn = $("#webBtn");
-  var skillsList = $("#skillsList");
-  var pluginsList = $("#pluginsList");
-  var composerHints = $("#composerHints");
-
-  /* ---------------------------------------------------------------- state -- */
-  var convos = store.get("lg_convos_v2", []);
-  if (!Array.isArray(convos)) convos = [];
-  convos = convos.filter(function (c) { return c && c.msgs && c.msgs.length; });
-  var current = null;
-  var busy = false;
-  var searchTerm = "";
-  var webAvailable = false;
-  var attachments = [];   // {file, name, size} picked for the next message
-  var inflight = null;    // AbortController for the request in flight
-
-  var _saveWarned = false;
-  function save() {
-    try {
-      localStorage.setItem("lg_convos_v2", JSON.stringify(convos));
-      _saveWarned = false;
-      return true;
-    } catch (e) {
-      // Quota exceeded (or storage disabled): say so once instead of losing
-      // conversations silently.
-      if (!_saveWarned) { _saveWarned = true; toast("Could not save: browser storage is full", "#i-trash"); }
-      return false;
-    }
-  }
-  function reduceMotion() {
-    return on("motion") === false || !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }
-
-  /* -------------------------------------------------------------- markdown -- */
-  function escHtml(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function inline(s) {
-    var h = escHtml(s);
-    h = h.replace(/`([^`]+)`/g, "<code>$1</code>");
-    h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    h = h.replace(/(^|[^*\w])\*([^*\n]+)\*/g, "$1<em>$2</em>");
-    h = h.replace(/~~([^~]+)~~/g, "<s>$1</s>");
-    h = h.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-    // A bare URL becomes a link too (but not the URL inside the markdown link
-    // just produced: that one is preceded by a quote, not whitespace).
-    h = h.replace(/(^|\s)(https?:\/\/[^\s<)"']+?)([.,;:!?]?)(?=\s|$)/g,
-      function (_, before, url, tail) {
-        return before + '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + "</a>" + tail;
-      });
-    return h;
-  }
-
-  var HL_KW = {
-    python: "def class return if elif else for while import from as with try except finally raise pass break continue in is not and or None True False lambda yield global nonlocal assert del async await match case",
-    javascript: "function return if else for while var let const import from export default class new this try catch finally throw async await yield typeof instanceof in of null undefined true false do switch case break continue delete void",
-    typescript: "function return if else for while var let const import from export default class new this try catch finally throw async await yield typeof instanceof in of null undefined true false interface type enum public private readonly implements extends",
-    java: "public private protected class interface extends implements static final void int long double float boolean char String if else for while do switch case break continue return new this super try catch finally throw throws import package null true false abstract enum",
-    cpp: "int long double float char bool void class struct public private protected const static return if else for while do switch case break continue new delete try catch throw using namespace std vector string auto nullptr true false template typename include",
-    bash: "if then else elif fi for while do done case esac function echo return export local in read exit sudo set",
-    sql: "select from where group by order having join inner left right outer on insert into values update set delete create table primary key foreign references not null and or as distinct limit offset union all index",
-    default: ""
-  };
-  var HL_COMMENT = { python: "#", bash: "#", javascript: "//", java: "//", cpp: "//", sql: "--", css: "" };
-  var LANG_LABEL = { py: "Python", python: "Python", js: "JavaScript", javascript: "JavaScript", ts: "TypeScript", typescript: "TypeScript", html: "HTML", css: "CSS", bash: "Bash", sh: "Shell", shell: "Shell", sql: "SQL", json: "JSON", java: "Java", cpp: "C++", "c++": "C++", text: "Text", "": "Text" };
-  var _kwCache = {};
-  function kwSet(lang) {
-    if (_kwCache[lang]) return _kwCache[lang];
-    var s = {};
-    (HL_KW[lang] || HL_KW.default).split(" ").forEach(function (w) { if (w) s[w] = 1; });
-    _kwCache[lang] = s; return s;
-  }
-  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
-  function highlight(raw, lang) {
-    var l = String(lang || "").toLowerCase();
-    if (/c\+\+/.test(l)) l = "cpp";
-    var kw = kwSet(l), lc = HL_COMMENT[l] || "";
-    var str = "&quot;[^\\n]*?&quot;|'[^'\\n]*'|`[^`]*`";
-    var block = "\\/\\*[\\s\\S]*?\\*\\/";
-    var com = lc ? escRe(lc) + "[^\\n]*" : "";
-    var num = "\\b\\d+(?:\\.\\d+)?\\b";
-    var word = "\\b[A-Za-z_][A-Za-z0-9_]*\\b";
-    var alt = [str, block, com, num, word].filter(Boolean).join("|");
-    return escHtml(raw).replace(new RegExp("(?:" + alt + ")", "g"), function (m) {
-      if (m.charAt(0) === "&" || m.charAt(0) === "'" || m.charAt(0) === "`") return '<span class="tok-str">' + m + "</span>";
-      if (m.indexOf("/*") === 0 || (lc && m.indexOf(lc) === 0)) return '<span class="tok-com">' + m + "</span>";
-      if (m.charCodeAt(0) >= 48 && m.charCodeAt(0) <= 57) return '<span class="tok-num">' + m + "</span>";
-      if (kw[m]) return '<span class="tok-kw">' + m + "</span>";
-      return m;
-    });
-  }
-  function codeBlock(code, lang) {
-    var label = LANG_LABEL[String(lang || "").toLowerCase()] || (lang || "Text");
-    return '<div class="code-wrap"><div class="code-head"><span class="code-lang">' + escHtml(label) +
-      '</span><span class="code-tools">' +
-      '<button class="wrap-btn" type="button" title="Toggle line wrapping"><svg><use href="#i-ruler"/></svg><span>Wrap</span></button>' +
-      '<button class="copy-btn" type="button" data-copy><svg><use href="#i-copy"/></svg><span>Copy</span></button>' +
-      '</span></div><pre><code>' + highlight(code, lang) + "</code></pre></div>";
-  }
-  function splitRow(s) { return s.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map(function (x) { return x.trim(); }); }
-  function markdown(src) {
-    var lines = String(src == null ? "" : src).replace(/\r\n?/g, "\n").split("\n");
-    var out = [], list = null, i = 0;
-    function closeList() { if (list) { out.push("</" + list + ">"); list = null; } }
-    while (i < lines.length) {
-      var line = lines[i];
-      var fence = line.match(/^\s*```(\S*)\s*$/);
-      if (fence) {
-        closeList(); var body = []; i++;
-        while (i < lines.length && !/^\s*```\s*$/.test(lines[i])) { body.push(lines[i]); i++; }
-        i++; out.push(codeBlock(body.join("\n"), fence[1])); continue;
-      }
-      if (/^\s*$/.test(line)) { closeList(); i++; continue; }
-      if (/^\s*(?:---|\*\*\*|___)\s*$/.test(line)) { closeList(); out.push("<hr>"); i++; continue; }
-
-      /* blockquote */
-      if (/^\s*>\s?/.test(line)) {
-        closeList(); var q = [];
-        while (i < lines.length && /^\s*>\s?/.test(lines[i])) { q.push(lines[i].replace(/^\s*>\s?/, "")); i++; }
-        out.push("<blockquote>" + inline(q.join("\n")).replace(/\n/g, "<br>") + "</blockquote>"); continue;
-      }
-
-      /* table */
-      if (line.indexOf("|") >= 0 && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1]) && /-/.test(lines[i + 1])) {
-        closeList();
-        var header = splitRow(line); i += 2; var rows = [];
-        while (i < lines.length && lines[i].indexOf("|") >= 0 && !/^\s*$/.test(lines[i])) { rows.push(splitRow(lines[i])); i++; }
-        var html = "<table><thead><tr>" + header.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
-        rows.forEach(function (r) {
-          html += "<tr>" + header.map(function (_, k) { return "<td>" + inline(r[k] || "") + "</td>"; }).join("") + "</tr>";
-        });
-        out.push(html + "</tbody></table>"); continue;
-      }
-
-      var ul = line.match(/^\s*[-*+]\s+(.*)$/);
-      var ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
-      if (ul) {
-        if (list !== "ul") { closeList(); out.push("<ul>"); list = "ul"; }
-        var item = ul[1], task = item.match(/^\[( |x|X)\]\s+(.*)$/);
-        if (task) out.push('<li class="task"><input type="checkbox" disabled' + (task[1].toLowerCase() === "x" ? " checked" : "") + ">" + inline(task[2]) + "</li>");
-        else out.push("<li>" + inline(item) + "</li>");
-        i++; continue;
-      }
-      if (ol) { if (list !== "ol") { closeList(); out.push("<ol>"); list = "ol"; } out.push("<li>" + inline(ol[1]) + "</li>"); i++; continue; }
-      var hd = line.match(/^(#{1,6})\s+(.*)$/);
-      if (hd) { closeList(); var n = hd[1].length; out.push("<h" + n + ">" + inline(hd[2]) + "</h" + n + ">"); i++; continue; }
-      var para = [line]; i++;
-      while (i < lines.length && !/^\s*$/.test(lines[i]) && !/^\s*```/.test(lines[i]) && !/^\s*[-*+]\s+/.test(lines[i]) &&
-             !/^\s*\d+[.)]\s+/.test(lines[i]) && !/^#{1,4}\s/.test(lines[i]) && !/^\s*>\s?/.test(lines[i]) &&
-             !/^\s*(?:---|\*\*\*|___)\s*$/.test(lines[i]) && lines[i].indexOf("|") < 0) {
-        para.push(lines[i]); i++;
-      }
-      out.push("<p>" + inline(para.join("\n")).replace(/\n/g, "<br>") + "</p>");
-    }
-    closeList();
-    return out.join("");
-  }
-
-  function decorateSources(root) {
-    Array.prototype.forEach.call(root.querySelectorAll ? root.querySelectorAll("p") : [], function (p) {
-      if (!/^\s*sources?\s*:?\s*$/i.test(p.textContent || "")) return;
-      var list = p.nextElementSibling;
-      if (!list || list.tagName !== "UL") return;
-      var wrap = document.createElement("div"); wrap.className = "sources";
-      var label = document.createElement("span"); label.className = "sources-label";
-      label.innerHTML = '<svg><use href="#i-globe"/></svg>Sources';
-      var chips = document.createElement("span"); chips.className = "source-chips";
-      Array.prototype.forEach.call(list.querySelectorAll("a"), function (a) {
-        var chip = document.createElement("a"); chip.className = "source-chip";
-        chip.href = a.getAttribute("href") || "#"; chip.target = "_blank"; chip.rel = "noopener noreferrer";
-        var host = ""; try { host = new URL(chip.href).hostname.replace(/^www\./, ""); } catch (e) {}
-        var t = document.createElement("span"); t.className = "sc-title"; t.textContent = a.textContent || host; chip.appendChild(t);
-        if (host) { var h = document.createElement("span"); h.className = "sc-host"; h.textContent = host; chip.appendChild(h); }
-        chips.appendChild(chip);
-      });
-      wrap.appendChild(label); wrap.appendChild(chips);
-      p.parentNode.replaceChild(wrap, p);
-      list.parentNode.removeChild(list);
-    });
-  }
-
-  function sourceKind(src) {
-    var s = String(src || "").toLowerCase();
-    if (!s) return "brain";
-    if (s.indexOf("error") >= 0) return "error";
-    if (s.indexOf("no-match") >= 0 || s.indexOf("no answer") >= 0) return "muted";
-    if (s.indexOf("skill") >= 0) return "skill";
-    if (s.indexOf("plugin") >= 0) return "plugin";
-    if (s.indexOf("web") >= 0) return "web";
-    if (s.indexOf("code") >= 0) return "code";
-    if (s.indexOf("math") >= 0 || s.indexOf("calc") >= 0) return "math";
-    if (s.indexOf("retriev") >= 0 || s.indexOf("science") >= 0 || s.indexOf("phrase") >= 0) return "retrieval";
-    if (s.indexOf("model") >= 0 || s.indexOf("gpt") >= 0 || s.indexOf("language") >= 0 || s.indexOf("llm") >= 0 || s.indexOf("generated") >= 0) return "model";
-    return "brain";
-  }
-
-  function sourceLabel(src) {
-    var s = String(src || "");
-    var m = s.match(/^web\s*\(([^)]+)\)/);
-    if (m) return "web · " + m[1];
-    if (/^no-match/.test(s)) return "no answer";
-    if (/^retrieval\s*\(/.test(s)) return "retrieval";
-    var pl = s.match(/^brain\/plugin:([^/]+)/);
-    if (pl) return "plugin · " + pl[1];
-    if (/^brain\/skill/.test(s)) return "skill";
-    if (/^brain\/plugin/.test(s)) return "plugin";
-    if (/^brain\//.test(s)) return "brain · " + s.split("/")[1];
-    return s || "model";
-  }
-
-  function fmtTime(ts) { if (!ts) return ""; try { return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
-  function fmtInt(n) { return (n || 0).toLocaleString(); }
-  function timeSpan(ts) { var t = document.createElement("span"); t.className = "t"; t.textContent = fmtTime(ts); return t; }
-  function iconBtn(cls, icon, title) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "act-btn " + cls; b.title = title;
-    b.innerHTML = '<svg><use href="#' + icon + '"/></svg>'; return b;
-  }
-
-  /* -------------------------------------------------------------- rendering -- */
-  function typewrite(el, text, done) {
-    var t = String(text == null ? "" : text);
-    var finished = false;
-    function complete() {
-      if (finished) return; finished = true;
-      el.innerHTML = markdown(t); decorateSources(el);
-      if (done) done();
-    }
-    if (!on("stream") || reduceMotion() || !t) { complete(); return; }
-    var caret = document.createElement("span"); caret.className = "caret";
-    el.textContent = ""; el.appendChild(caret);
-    var total = t.length, dur = Math.min(1100, Math.max(280, total * 4.5)), start = Date.now();
-    // Timers (not rAF) so the reply always resolves, even in a background tab.
-    var timer = setInterval(function () {
-      if (finished) { clearInterval(timer); return; }
-      var p = Math.min(1, (Date.now() - start) / dur);
-      var n = Math.max(1, Math.floor(total * p));
-      el.textContent = t.slice(0, n); el.appendChild(caret);
-      scrollDown(false);
-      if (p >= 1) { clearInterval(timer); complete(); }
-    }, 16);
-    setTimeout(function () { clearInterval(timer); complete(); }, dur + 600);
-  }
-
-  function reasoningEl(steps) {
-    var d = document.createElement("details"); d.className = "reasoning";
-    if (!on("reasoning")) d.style.display = "none";
-    d.innerHTML = '<summary><svg><use href="#i-brain"/></svg><span class="r-text">Reasoning</span>' +
-      '<span class="r-count">' + steps.length + '</span><span class="r-chev"><svg><use href="#i-chevron"/></svg></span></summary>' +
-      '<div class="timeline"></div>';
-    var tl = $(".timeline", d);
-    steps.forEach(function (step, i) {
-      var st = document.createElement("div"); st.className = "step";
-      st.style.animationDelay = (i * 55) + "ms"; st.textContent = step; tl.appendChild(st);
-    });
-    return d;
-  }
-
-  function rateButtons(m) {
-    var frag = document.createDocumentFragment();
-    [["up", 1, "Good answer"], ["down", -1, "Bad answer"]].forEach(function (spec) {
-      var b = iconBtn("act-" + spec[0], "i-thumb-" + spec[0], spec[2]);
-      if (m.rating === spec[1]) b.classList.add("on");
-      b.addEventListener("click", function () {
-        m.rating = (m.rating === spec[1]) ? 0 : spec[1];
-        var row = b.closest(".msg");
-        var up = row && row.querySelector(".act-up"), dn = row && row.querySelector(".act-down");
-        if (up) up.classList.toggle("on", m.rating === 1);
-        if (dn) dn.classList.toggle("on", m.rating === -1);
-        save();
-        toast(m.rating === 1 ? "Marked as helpful" : m.rating === -1 ? "Marked as not helpful" : "Feedback cleared",
-          m.rating === 1 ? "#i-thumb-up" : m.rating === -1 ? "#i-thumb-down" : "#i-check");
-      });
-      frag.appendChild(b);
-    });
-    return frag;
-  }
-
-  function messageEl(m, animate, idx) {
-    var row = document.createElement("div");
-    row.className = "msg " + (m.role === "user" ? "user" : "bot");
-    if (typeof idx === "number") row.setAttribute("data-idx", String(idx));
-
-    if (m.role === "user") {
-      var ub = document.createElement("div"); ub.className = "bubble"; ub.textContent = m.text; row.appendChild(ub);
-      if (m.attachments && m.attachments.length) {
-        var ab = document.createElement("div"); ab.className = "att-list";
-        var label = document.createElement("div"); label.className = "att-label"; label.textContent = "Attached";
-        var chips = document.createElement("div"); chips.className = "att-chips";
-        m.attachments.forEach(function (a) {
-          var c = document.createElement("div"); c.className = "attachment-chip";
-          c.innerHTML = '<span class="att-name">' + escHtml(a.name) + '</span>' +
-            '<span class="att-size">' + formatSize(a.size) + '</span>';
-          chips.appendChild(c);
-        });
-        ab.appendChild(label); ab.appendChild(chips); row.appendChild(ab);
-      }
-      var um = document.createElement("div"); um.className = "meta";
-      if (on("timestamps")) um.appendChild(timeSpan(m.ts));
-      um.appendChild(iconBtn("copy-msg", "i-copy", "Copy"));
-      um.appendChild(iconBtn("edit-msg", "i-pencil", "Edit and resend"));
-      um.appendChild(iconBtn("del-msg", "i-trash", "Delete from here"));
-      row.appendChild(um);
-      return row;
-    }
-
-    var head = document.createElement("div"); head.className = "bot-head";
-    head.innerHTML = '<span class="model-avatar"><svg viewBox="0 0 24 24"><use href="#i-mark"/></svg></span>' +
-      '<span class="model-name">local-gpt</span>';
-    if (m.source) {
-      var badge = document.createElement("span"); badge.className = "badge";
-      badge.setAttribute("data-kind", sourceKind(m.source)); badge.textContent = sourceLabel(m.source);
-      head.appendChild(badge);
-    }
-    if (on("timestamps")) head.appendChild(timeSpan(m.ts));
-    row.appendChild(head);
-
-    if (m.thinking && m.thinking.length) row.appendChild(reasoningEl(m.thinking));
-
-    var answer = document.createElement("div"); answer.className = "answer"; row.appendChild(answer);
-
-    var actions = document.createElement("div"); actions.className = "actions";
-    actions.appendChild(iconBtn("copy-msg", "i-copy", "Copy"));
-    actions.appendChild(iconBtn("regen-msg", "i-refresh", "Regenerate"));
-    actions.appendChild(iconBtn("del-msg", "i-trash", "Delete from here"));
-    actions.appendChild(rateButtons(m));
-    row.appendChild(actions);
-
-    if (animate && on("stream") && !reduceMotion()) {
-      typewrite(answer, m.text, function () {});
-    } else {
-      answer.innerHTML = markdown(m.text); decorateSources(answer);
-    }
-    return row;
-  }
-
-  function typingEl() {
-    var row = document.createElement("div"); row.className = "msg bot";
-    var head = document.createElement("div"); head.className = "bot-head";
-    head.innerHTML = '<span class="model-avatar"><svg viewBox="0 0 24 24"><use href="#i-mark"/></svg></span><span class="model-name">local-gpt</span>';
-    row.appendChild(head);
-    var a = document.createElement("div"); a.className = "answer";
-    a.innerHTML = '<div class="typing"><i></i><i></i><i></i></div>';
-    row.appendChild(a); return row;
-  }
-
-  var CARDS = [
-    { icon: "#i-calc", title: "Do the math", prompt: "What is 17 times 24?" },
-    { icon: "#i-brain", title: "Reason it out", prompt: "Is a whale a fish?" },
-    { icon: "#i-code", title: "Generate code", prompt: "Write a Python function to reverse a string" },
-    { icon: "#i-dice", title: "Roll the dice", prompt: "Roll 2d6" },
-    { icon: "#i-clock", title: "Plan deep work", prompt: "Pomodoro for 90 minutes" },
-    { icon: "#i-flask", title: "Cook something", prompt: "How do I cook pasta?" },
-    { icon: "#i-heart", title: "Take a breath", prompt: "Help me calm down" },
-    { icon: "#i-ruler", title: "Convert units", prompt: "Convert 5 km to miles" },
-    { icon: "#i-spark", title: "Remember something", prompt: "Remember that I like tea" }
+  const $ = (id) => document.getElementById(id);
+  const STORE = { settings: "lg.term.settings", sessions: "lg.term.sessions" };
+  const COMMANDS = [
+    ["/help", "list commands"],
+    ["/new", "start a new chat"],
+    ["/clear", "clear this chat"],
+    ["/mode precise|balanced|creative", "set generation profile"],
+    ["/web on|off", "toggle last-resort web lookup"],
+    ["/theme dark|light", "switch color scheme"],
+    ["/accent green|amber|cyan|violet", "switch accent color"],
+    ["/trace on|off", "toggle reasoning trace"],
+    ["/think on|off", "toggle model thinking display"],
+    ["/type on|off", "toggle animated output"],
+    ["/skills", "list loaded skills and plugins"],
+    ["/status", "show server status and active model"],
+    ["/train", "open the training report"],
+    ["/export", "download this chat as a ZIP"],
+    ["/settings", "open settings"],
   ];
-  function welcomeEl() {
-    var w = document.createElement("div"); w.className = "welcome";
-    w.innerHTML = '<div class="welcome-mark"><svg viewBox="0 0 24 24"><use href="#i-mark"/></svg></div>' +
-      "<h1>What can I help you with?</h1>" +
-      "<p>An offline assistant with memory, a calculator, a knowledge graph, a code library, skills, plugins and a small model trained from scratch on this machine.</p>" +
-      '<div class="cards"></div>';
-    var cards = $(".cards", w);
-    CARDS.forEach(function (c, i) {
-      var b = document.createElement("button"); b.type = "button"; b.className = "card";
-      b.style.animationDelay = (i * 45) + "ms";
-      b.innerHTML = '<span class="c-ico"><svg><use href="' + c.icon + '"/></svg></span>' +
-        '<span class="c-title"></span><span class="c-desc"></span><span class="c-go"><svg><use href="#i-chevron"/></svg></span>';
-      $(".c-title", b).textContent = c.title; $(".c-desc", b).textContent = c.prompt;
-      b.addEventListener("click", function () { box.value = c.prompt; autoGrow(); ask(); });
-      cards.appendChild(b);
-    });
-    return w;
-  }
 
-  /* -------------------------------------------------------------- sidebar -- */
-  function renderSidebar() {
-    convsEl.innerHTML = "";
-    var term = searchTerm.trim().toLowerCase();
-    var list = convos.filter(function (c) { return !term || (c.title || "").toLowerCase().indexOf(term) >= 0; });
-    if (!list.length) {
-      var e = document.createElement("div"); e.className = "empty";
-      e.textContent = term ? "No matching chats" : "No conversations yet";
-      convsEl.appendChild(e); return;
-    }
-    list.forEach(function (c, i) {
-      var b = document.createElement("div");
-      b.className = "conv" + (current && c.id === current.id ? " active" : "");
-      b.setAttribute("role", "button"); b.tabIndex = 0;
-      b.style.animationDelay = Math.min(i * 22, 200) + "ms";
-      b.innerHTML = '<svg class="c-ico"><use href="#i-chat"/></svg><span class="txt"></span>' +
-        '<button class="del" type="button" title="Delete"><svg><use href="#i-trash"/></svg></button>';
-      $(".txt", b).textContent = c.title || "New chat";
-      b.addEventListener("click", function (ev) { if (ev.target.closest(".del")) return; openChat(c.id); });
-      b.addEventListener("keydown", function (ev) { if (ev.key === "Enter") openChat(c.id); });
-      $(".del", b).addEventListener("click", function (ev) { ev.stopPropagation(); deleteChat(c.id); });
-      convsEl.appendChild(b);
-    });
-  }
+  const defaults = {
+    theme: "dark", accent: "green", trace: true, think: true, type: false,
+    scan: false, web: true, mode: "balanced",
+  };
 
-  function newChat() {
-    current = { id: uid(), session: uid(), title: "New chat", msgs: [], ts: Date.now() };
-    renderSidebar(); renderThread(); closeSettings(); document.body.classList.remove("nav");
-    closePalette(); box.focus();
-  }
-  function openChat(id) {
-    var f = null;
-    for (var i = 0; i < convos.length; i++) if (convos[i].id === id) { f = convos[i]; break; }
-    if (!f) return;
-    current = f; renderSidebar(); renderThread(); closeSettings();
-    document.body.classList.remove("nav"); closePalette(); box.focus();
-  }
-  function resetSession(id) {
-    // The server keeps each chat's history (and attachments) in memory under
-    // the session id; deleting a chat in the browser should drop it there too.
-    if (!id) return;
+  let settings = load(STORE.settings, defaults);
+  let sessions = load(STORE.sessions, []);
+  let active = sessions[0] || "default";
+  let health = {};
+  let extensions = { skills: [], plugins: [] };
+  let busy = false;
+  let activeController = null;
+  let activeStop = null;
+  let inputHistory = [];
+  let histPos = -1;
+  let attachments = [];
+  let paletteRows = [];
+  let paletteSel = 0;
+
+  function load(key, fallback) {
     try {
-      fetch("/api/reset", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session: id })
-      }).catch(function () {});
-    } catch (e) {}
+      const raw = localStorage.getItem(key);
+      if (raw === null) return Array.isArray(fallback) ? fallback.slice() : Object.assign({}, fallback);
+      const v = JSON.parse(raw);
+      if (Array.isArray(fallback)) return Array.isArray(v) ? v.slice() : fallback.slice();
+      return v && typeof v === "object" && !Array.isArray(v)
+        ? Object.assign({}, fallback, v) : Object.assign({}, fallback);
+    } catch (_) { return Array.isArray(fallback) ? fallback.slice() : Object.assign({}, fallback); }
   }
-  function deleteChat(id) {
-    var gone = null;
-    for (var i = 0; i < convos.length; i++) if (convos[i].id === id) { gone = convos[i]; break; }
-    convos = convos.filter(function (c) { return c.id !== id; });
-    save();
-    if (gone) resetSession(gone.session);
-    if (current && current.id === id) {
-      if (convos.length) current = convos[0]; else { newChat(); toast("Conversation deleted", "#i-trash"); return; }
-    }
-    renderSidebar(); renderThread(); toast("Conversation deleted", "#i-trash");
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
   }
-  function clearCurrent() {
-    if (!current) return;
-    resetSession(current.session);
-    current.msgs = []; current.title = "New chat"; save();
-    renderSidebar(); renderThread(); toast("Conversation cleared", "#i-trash");
+  function esc(text) {
+    return String(text ?? "").replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function time() {
+    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   }
 
-  function renderThread() {
-    stream.innerHTML = "";
-    titleEl.textContent = (current && current.title) || "New chat";
-    if (current && current.msgs.length) {
-      var n = current.msgs.length;
-      subEl.textContent = n + (n === 1 ? " message" : " messages") + " · " + (on("web") && webAvailable ? "web on" : "offline");
-    } else { subEl.textContent = "offline · private · on your machine"; }
-    if (!current || !current.msgs.length) { stream.appendChild(welcomeEl()); return; }
-    current.msgs.forEach(function (m, i) { stream.appendChild(messageEl(m, false, i)); });
-    scrollDown(false);
+  /* ----------------------------------------------------------- settings */
+  function applySettings() {
+    const root = document.documentElement;
+    root.dataset.theme = settings.theme;
+    root.dataset.accent = settings.accent;
+    root.dataset.scan = settings.scan ? "1" : "0";
+    $("btn-web").textContent = "Web: " + (settings.web ? "on" : "off");
+    $("btn-web").setAttribute("aria-pressed", String(settings.web));
+    $("btn-mode").textContent = settings.mode.charAt(0).toUpperCase() + settings.mode.slice(1);
+    $("btn-think").textContent = "Thinking: " + (settings.think ? "on" : "off");
+    $("btn-think").setAttribute("aria-pressed", String(settings.think));
+    $("set-theme").value = settings.theme;
+    $("set-accent").value = settings.accent;
+    $("set-mode").value = settings.mode;
+    $("set-trace").checked = !!settings.trace;
+    $("set-think").checked = !!settings.think;
+    $("set-type").checked = !!settings.type;
+    $("set-scan").checked = !!settings.scan;
+    $("set-web").checked = !!settings.web;
+    $("session-badge").textContent = "chat: " + active;
+    save(STORE.settings, settings);
   }
-  function scrollDown(smooth, force) {
-    if (!thread) return;
-    if (!force && !on("autoScroll")) return;
-    var top = thread.scrollHeight;
-    if (smooth && !reduceMotion() && thread.scrollTo) thread.scrollTo({ top: top, behavior: "smooth" });
-    else thread.scrollTop = top;
-  }
-
-  /* ---------------------------------------------------------------- misc -- */
-  function toast(msg, icon) {
-    var t = document.createElement("div"); t.className = "toast";
-    t.innerHTML = '<svg><use href="' + (icon || "#i-check") + '"/></svg><span></span>';
-    $("span", t).textContent = msg; toastsEl.appendChild(t);
-    setTimeout(function () { t.classList.add("out"); setTimeout(function () { t.remove(); }, 320); }, 1900);
-  }
-  function copyText(text, onDone) {
-    var done = onDone || function () {};
-    function fallback() {
-      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
-      ta.style.position = "fixed"; ta.style.top = "-1000px"; document.body.appendChild(ta);
-      ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done();
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
-    else fallback();
-  }
-  function flashCopied(btn, isCode) {
-    if (isCode) {
-      var span = btn.querySelector("span");
-      if (span) { span.textContent = "Copied"; btn.classList.add("done"); setTimeout(function () { span.textContent = "Copy"; btn.classList.remove("done"); }, 1400); }
-    } else {
-      btn.innerHTML = '<svg><use href="#i-check"/></svg>';
-      setTimeout(function () { btn.innerHTML = '<svg><use href="#i-copy"/></svg>'; }, 1400);
-    }
-    toast("Copied to clipboard");
-  }
-  function autoGrow() { box.style.height = "auto"; box.style.height = Math.min(box.scrollHeight, 220) + "px"; }
-
-  /* ----------------------------------------------------------- attachments -- */
-  function formatSize(bytes) {
-    if (bytes == null) return "";
-    if (bytes < 1024) return bytes + " B";
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
-  }
-  function renderAttachments() {
-    attachList.textContent = "";
-    if (!attachments.length) { attachList.hidden = true; return; }
-    attachList.hidden = false;
-    attachments.forEach(function (a, i) {
-      var chip = document.createElement("div");
-      chip.className = "attachment-chip";
-      chip.innerHTML =
-        '<span class="att-name">' + escHtml(a.name) + '</span>' +
-        '<span class="att-size">' + formatSize(a.size) + '</span>' +
-        '<button class="att-remove" type="button" title="Remove"><svg><use href="#i-x"/></svg></button>';
-      $(".att-remove", chip).addEventListener("click", function (ev) {
-        ev.stopPropagation(); removeAttachment(i);
-      });
-      attachList.appendChild(chip);
-    });
-  }
-  function addAttachment(file) {
-    if (attachments.length >= 5) {
-      toast("Up to 5 files per message", "#i-paperclip"); return;
-    }
-    attachments.push({ file: file, name: file.name, size: file.size || 0 });
-    renderAttachments();
-    toast("Attached " + escHtml(file.name), "#i-paperclip");
-  }
-  function removeAttachment(i) {
-    attachments.splice(i, 1);
-    renderAttachments();
-  }
-  function clearAttachments() {
-    attachments = [];
-    renderAttachments();
+  function setSetting(key, value) {
+    settings[key] = value;
+    applySettings();
   }
 
-  /* --------------------------------------------------------------- theme -- */
-  function effectiveTheme() {
-    return SET.theme === "system" ? ((darkMedia && darkMedia.matches) ? "dark" : "light") : SET.theme;
-  }
-  function applyAccent() {
-    var a = ACCENTS[SET.accent] || ACCENTS.auto;
-    var v = a[effectiveTheme() === "dark" ? "dark" : "light"];
-    var s = document.documentElement.style;
-    s.setProperty("--accent", v[0]);
-    s.setProperty("--accent-2", v[1]);
-    s.setProperty("--accent-soft", v[2]);
-    s.setProperty("--accent-ring", v[3]);
-  }
-  function applyTheme() {
-    var t = effectiveTheme();
-    document.documentElement.setAttribute("data-theme", t);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#121211" : "#f8f7f4");
-    applyAccent();
-    updateSettingsUI();
-  }
-  function applyChrome() {
-    document.body.setAttribute("data-density", SET.density);
-    document.body.setAttribute("data-codewrap", on("codeWrap") ? "1" : "0");
-    document.body.setAttribute("data-motion", on("motion") ? "on" : "off");
-    document.body.setAttribute("data-bg", SET.bg);
-    document.body.setAttribute("data-size", SET.size);
-    document.body.classList.toggle("reasoning-on", on("reasoning"));
-  }
-  function setTheme(p) {
-    SET.theme = ["system", "light", "dark"].indexOf(p) >= 0 ? p : "system";
-    store.setRaw(KEYS.theme, SET.theme); applyTheme();
-  }
-  function setAccent(name) {
-    if (!ACCENTS[name]) name = "auto";
-    setSetting("accent", name); applyAccent(); updateSettingsUI();
-  }
-  function cycleTheme() {
-    var order = ["system", "light", "dark"];
-    setTheme(order[(order.indexOf(SET.theme) + 1) % order.length]);
-    toast("Theme: " + SET.theme, SET.theme === "dark" ? "#i-moon" : SET.theme === "light" ? "#i-sun" : "#i-monitor");
-  }
-  if (darkMedia) {
-    var onScheme = function () { if (SET.theme === "system") applyTheme(); };
-    if (darkMedia.addEventListener) darkMedia.addEventListener("change", onScheme);
-    else if (darkMedia.addListener) darkMedia.addListener(onScheme);
-  }
-
-  function setReasoning(v) {
-    setBool("reasoning", v);
-    document.body.classList.toggle("reasoning-on", on("reasoning"));
-    $$(".reasoning").forEach(function (d) { d.style.display = on("reasoning") ? "" : "none"; });
-    updateSettingsUI();
-  }
-  function setWeb(v) {
-    if (v && !webAvailable) { toast("Web search is unavailable on this server (started with --no-web)", "#i-globe"); return; }
-    setBool("web", v);
-    renderThreadSubtitle(); updateChips(); updateSettingsUI();
-  }
-  function setMode(name) { setSetting("mode", MODE_ORDER.indexOf(name) < 0 ? "balanced" : name); updateChips(); updateSettingsUI(); }
-  function cycleMode() { setMode(MODE_ORDER[(MODE_ORDER.indexOf(SET.mode) + 1) % MODE_ORDER.length]); }
-  function setDensity(d) { setSetting("density", DENSITIES.indexOf(d) < 0 ? "comfortable" : d); applyChrome(); updateSettingsUI(); }
-  function setBg(v) { setSetting("bg", BGS.indexOf(v) < 0 ? "medium" : v); applyChrome(); updateSettingsUI(); }
-  function setSize(v) { setSetting("size", SIZES.indexOf(v) < 0 ? "medium" : v); applyChrome(); updateSettingsUI(); }
-  function renderThreadSubtitle() {
-    if (!current || !current.msgs.length) return;
-    var n = current.msgs.length;
-    subEl.textContent = n + (n === 1 ? " message" : " messages") + " · " + (on("web") && webAvailable ? "web on" : "offline");
-  }
-  function updateChips() {
-    if (modeChip) { modeChip.classList.toggle("on", SET.mode !== "balanced"); if (modeChipText) modeChipText.textContent = MODE_LABEL[SET.mode]; }
-    if (webChip) { webChip.classList.toggle("on", on("web")); webChip.classList.toggle("disabled", !webAvailable); if (webChipText) webChipText.textContent = on("web") ? "Web" : "Offline"; }
-    if (webBtn) { webBtn.classList.toggle("on", on("web")); webBtn.classList.toggle("disabled", !webAvailable); }
-  }
-  function updateSettingsUI() {
-    if (webToggle) webToggle.setAttribute("aria-checked", (webAvailable && on("web")) ? "true" : "false");
-    if (webSwitch) webSwitch.classList.toggle("on", webAvailable && on("web"));
-    if (webDesc) webDesc.textContent = !webAvailable
-      ? "Unavailable on this server (restart webchat.py without --no-web)."
-      : (on("web") ? "On by default — the web is only reached when local knowledge runs out."
-                    : "Off — the assistant stays entirely offline.");
-    if (reasonToggle) reasonToggle.setAttribute("aria-checked", on("reasoning") ? "true" : "false");
-    if (reasonSwitch) reasonSwitch.classList.toggle("on", on("reasoning"));
-    if (reasonBtn) reasonBtn.classList.toggle("on", on("reasoning"));
-    if (streamSwitch) streamSwitch.classList.toggle("on", on("stream"));
-    if (sendEnterSwitch) sendEnterSwitch.classList.toggle("on", on("sendEnter"));
-    if (autoScrollSwitch) autoScrollSwitch.classList.toggle("on", on("autoScroll"));
-    if (codeWrapSwitch) codeWrapSwitch.classList.toggle("on", on("codeWrap"));
-    if (timestampsSwitch) timestampsSwitch.classList.toggle("on", on("timestamps"));
-    if (motionSwitch) motionSwitch.classList.toggle("on", on("motion"));
-    if (composerHints) {
-      composerHints.innerHTML = on("sendEnter")
-        ? "<kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line"
-        : "<kbd>Enter</kbd> for a new line";
-    }
-    if (exportDesc) exportDesc.textContent = "Download " + convos.length + (convos.length === 1 ? " chat" : " chats") + " as a JSON file.";
-    $$(".seg-btn").forEach(function (b) {
-      var tv = b.getAttribute("data-theme-value"), mv = b.getAttribute("data-mode-value"),
-          dv = b.getAttribute("data-density-value"), bv = b.getAttribute("data-bg-value"),
-          sv = b.getAttribute("data-size-value");
-      b.classList.toggle("on", (tv && tv === SET.theme) || (mv && mv === SET.mode) ||
-        (dv && dv === SET.density) || (bv && bv === SET.bg) || (sv && sv === SET.size));
-    });
-    if (accentSwatches) $$(".swatch", accentSwatches).forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-accent") === SET.accent); });
-    updateChips();
-  }
-
-  /* ------------------------------------------------------- settings view -- */
-  function setTab(name) {
-    $$(".set-nav-item", setNav).forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === name); });
-    $$(".set-pane", $("#setPanes")).forEach(function (p) { p.classList.toggle("on", p.getAttribute("data-pane") === name); });
-    if (name === "skills") renderExtensions();
-  }
-  function openSettings() {
-    mainEl.classList.add("settings-open");
-    settingsView.setAttribute("aria-hidden", "false");
-    updateSettingsUI();
-    renderExtensions();
-    document.body.classList.remove("nav");
-  }
-  function closeSettings() {
-    mainEl.classList.remove("settings-open");
-    settingsView.setAttribute("aria-hidden", "true");
-  }
-
-  /* ------------------------------------------- skills & plugins (settings) -- */
-  function extItem(icon, name, desc) {
-    var el = document.createElement("div"); el.className = "ext-item";
-    el.innerHTML = '<span class="ext-ico"><svg><use href="' + icon + '"/></svg></span>' +
-      '<span class="ext-text"><span class="ext-name"></span><span class="ext-desc"></span></span>';
-    $(".ext-name", el).textContent = name;
-    var d = $(".ext-desc", el);
-    if (desc) d.textContent = desc; else d.remove();
-    return el;
-  }
-  function extEmpty(text) {
-    var e = document.createElement("div"); e.className = "ext-empty"; e.textContent = text; return e;
-  }
-  var extensionsRequested = false;
-  function renderExtensions() {
-    if (!skillsList || !pluginsList) return;
-    var fill = function (list, items, kind) {
-      list.textContent = "";
-      if (!items.length) { list.appendChild(extEmpty("No " + kind + " loaded.")); return; }
-      items.forEach(function (it) {
-        var name = it.name || it.id || "unnamed";
-        list.appendChild(extItem(kind === "skills" ? "#i-flask" : "#i-puzzle", name, it.description));
-      });
-    };
-    if (extensionsRequested) return;
-    extensionsRequested = true;
-    fetch("/api/extensions").then(function (r) { return r.json(); }).then(function (d) {
-      extensionsRequested = false;
-      fill(skillsList, (d && d.skills) || [], "skills");
-      fill(pluginsList, (d && d.plugins) || [], "plugins");
-    }).catch(function () {
-      extensionsRequested = false;
-      skillsList.textContent = ""; pluginsList.textContent = "";
-      skillsList.appendChild(extEmpty("Could not reach the local server."));
-      pluginsList.appendChild(extEmpty("Could not reach the local server."));
-    });
-  }
-
-  function exportConversations() {
-    var data = { app: "local-gpt", exported: new Date().toISOString(), conversations: convos };
-    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a"); a.href = url; a.download = "local-gpt-conversations.json";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    toast("Conversations exported", "#i-download");
-  }
-  function exportCurrentChat() {
-    if (!current) { toast("Nothing to export", "#i-download"); return; }
-    var url = "/api/export?session=" + encodeURIComponent(current.session) + "&format=zip";
-    fetch(url).then(function (r) {
-      if (!r.ok) {
-        throw new Error(r.status === 404
-          ? "this chat is no longer held by the server (it is lost when the server restarts)"
-          : "server said " + r.status);
+  /* ------------------------------------------------------------ sessions */
+  function normalizeSessions(list) {
+    // Migrate old random ids ("s…") and duplicate / malformed entries to
+    // stable human-readable names: CHAT 01, CHAT 02, ... in their existing order.
+    const out = [];
+    let n = 1;
+    for (const raw of Array.isArray(list) ? list : []) {
+      let name = String(raw ?? "").trim();
+      if (!name) continue;
+      if (!/^CHAT \d{2,}$/.test(name)) {
+        while (out.includes("CHAT " + String(n).padStart(2, "0"))) n++;
+        name = "CHAT " + String(n).padStart(2, "0");
       }
-      return r.blob();
-    }).then(function (blob) {
-      var downloadUrl = URL.createObjectURL(blob);
-      var a = document.createElement("a"); a.href = downloadUrl;
-      a.download = "local-gpt-" + current.session + ".zip";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 1000);
-      toast("Chat exported as ZIP", "#i-download");
-    }).catch(function (err) {
-      toast("Export failed: " + err, "#i-download");
-    });
-  }
-  function clearAll() {
-    if (!convos.length) { toast("Nothing to delete", "#i-trash"); return; }
-    if (!window.confirm("Delete all " + convos.length + " conversations? This cannot be undone.")) return;
-    convos.forEach(function (c) { resetSession(c.session); });
-    convos = []; save(); newChat(); renderSidebar(); toast("All conversations deleted", "#i-trash");
-  }
-  function resetSettings() {
-    if (!window.confirm("Reset every setting to its default?")) return;
-    Object.keys(KEYS).forEach(function (k) { store.del(KEYS[k]); SET[k] = DEFAULTS[k]; });
-    applyTheme(); applyChrome(); renderThread(); updateSettingsUI();
-    toast("Settings reset", "#i-refresh");
-  }
-
-  /* ----------------------------------------------------- command palette -- */
-  var paletteItems = [], paletteSel = 0;
-  function commands() {
-    var list = [
-      { label: "New chat", icon: "#i-plus", sub: "command", run: newChat },
-      { label: "Open settings", icon: "#i-gear", sub: "command", run: openSettings },
-      { label: "Open skills & plugins", icon: "#i-puzzle", sub: "command", run: function () { openSettings(); setTab("skills"); } },
-      { label: "Cycle theme (" + SET.theme + ")", icon: "#i-sun", sub: "command", run: cycleTheme },
-      { label: (on("reasoning") ? "Hide" : "Show") + " reasoning timeline", icon: "#i-brain", sub: "command", run: function () { setReasoning(!on("reasoning")); } },
-      { label: (on("web") ? "Disable" : "Enable") + " web search", icon: "#i-globe", sub: "command", run: function () { setWeb(!on("web")); } },
-      { label: "Cycle generation mode (" + MODE_LABEL[SET.mode] + ")", icon: "#i-spark", sub: "command", run: cycleMode },
-      { label: "Open training progress", icon: "#i-chart", sub: "link", run: function () { window.open("/progress", "_blank"); } },
-      { label: "Export conversations", icon: "#i-download", sub: "command", run: exportConversations },
-      { label: "Export current chat as ZIP", icon: "#i-download", sub: "command", run: exportCurrentChat },
-      { label: "Clear this conversation", icon: "#i-trash", sub: "command", run: clearCurrent },
-      { label: "Toggle sidebar", icon: "#i-panel", sub: "command", run: toggleCollapse }
-    ];
-    return list;
-  }
-  function addPaletteItem(label, icon, sub, run) {
-    var el = document.createElement("div"); el.className = "p-item";
-    el.innerHTML = '<span class="p-ico"><svg><use href="' + icon + '"/></svg></span><span class="p-label"></span><span class="p-sub"></span>';
-    $(".p-label", el).textContent = label; $(".p-sub", el).textContent = sub;
-    el.addEventListener("click", function () { closePalette(); run(); });
-    paletteItems.push({ el: el, run: run }); paletteResults.appendChild(el);
-  }
-  function selectPalette(i) {
-    if (!paletteItems.length) return;
-    paletteSel = (i + paletteItems.length) % paletteItems.length;
-    paletteItems.forEach(function (it, k) { it.el.classList.toggle("sel", k === paletteSel); });
-    var el = paletteItems[paletteSel].el; if (el.scrollIntoView) el.scrollIntoView({ block: "nearest" });
-  }
-  function renderPalette(q) {
-    paletteResults.textContent = ""; paletteItems = []; paletteSel = 0;
-    var term = (q || "").trim().toLowerCase();
-    commands().forEach(function (c) { if (!term || c.label.toLowerCase().indexOf(term) >= 0) addPaletteItem(c.label, c.icon, c.sub, c.run); });
-    if (term) convos.forEach(function (c) { if (paletteItems.length >= 20) return; if ((c.title || "").toLowerCase().indexOf(term) >= 0) addPaletteItem(c.title, "#i-chat", "chat", function () { openChat(c.id); }); });
-    if (!paletteItems.length) { var e = document.createElement("div"); e.className = "p-empty"; e.textContent = "No matches"; paletteResults.appendChild(e); return; }
-    selectPalette(0);
-  }
-  function openPalette() {
-    palettePanel.classList.add("open"); palettePanel.setAttribute("aria-hidden", "false");
-    paletteIn.value = ""; renderPalette(""); setTimeout(function () { paletteIn.focus(); }, 30);
-  }
-  function closePalette() { palettePanel.classList.remove("open"); palettePanel.setAttribute("aria-hidden", "true"); }
-  function toggleCollapse() {
-    if (window.innerWidth <= 760) document.body.classList.toggle("nav");
-    else document.body.classList.toggle("collapsed");
-  }
-
-  /* ---------------------------------------------------------------- polls -- */
-  function pollTrain() {
-    fetch("/api/train").then(function (r) { return r.json(); }).then(function (d) {
-      if (!d || !d.total) { trainingWidget.hidden = true; return; }
-      trainingWidget.hidden = false;
-      trainingFill.style.width = Math.min(100, d.pct) + "%";
-      trainingPct.textContent = d.pct.toFixed(1) + "%";
-      var right = d.eta ? "ETA " + d.eta : (d.rate ? d.rate.toFixed(2) + " st/s" : "");
-      trainingSub.innerHTML = "<span>step " + fmtInt(d.step) + " / " + fmtInt(d.total) + "</span><span>" + right + "</span>";
-    }).catch(function () { trainingWidget.hidden = true; });
-  }
-  function pollHealth() {
-    fetch("/api/health").then(function (r) { return r.json(); }).then(function (d) {
-      var ok = d && d.ok;
-      onlineDot.className = "dot " + (ok ? "on" : "off");
-      statusTxt.textContent = ok ? "online" : "offline";
-      webAvailable = !!(d && d.web);
-      if (!webAvailable && on("web")) setBool("web", false);
-      if (aboutLayers) aboutLayers.textContent = d && d.layers ? d.layers : "code · brain · retrieval · model";
-      renderThreadSubtitle(); updateSettingsUI();
-    }).catch(function () {
-      onlineDot.className = "dot off"; statusTxt.textContent = "offline"; webAvailable = false;
-      if (on("web")) setBool("web", false);
-      if (aboutLayers) aboutLayers.textContent = "local server not reachable";
-      updateSettingsUI();
-    });
-  }
-
-  /* ------------------------------------------------------------- send/ask -- */
-  function ask() {
-    var text = box.value.trim();
-    if (!text || busy) return;
-    if (!current) current = { id: uid(), session: uid(), title: "New chat", msgs: [], ts: Date.now() };
-    // Capture the conversation this request belongs to: the user can open
-    // another chat while the reply is in flight, and the reply must not be
-    // appended to whichever chat happens to be `current` when it arrives.
-    var conv = current;
-    var first = conv.msgs.length === 0;
-    if (first) {
-      conv.title = text.slice(0, 48); conv.ts = Date.now();
-      if (!convos.some(function (c) { return c.id === conv.id; })) convos.unshift(conv);
-      titleEl.textContent = conv.title;
+      if (!out.includes(name)) out.push(name);
     }
-    var userMsg = { role: "user", text: text, ts: Date.now() };
-    if (attachments.length) {
-      userMsg.attachments = attachments.map(function (a) {
-        return { name: a.name, size: a.size };
-      });
+    if (!out.length) out.push("CHAT 01");
+    return out;
+  }
+  function ensureSession(name) {
+    if (!sessions.includes(name)) {
+      sessions.unshift(name);
+      if (sessions.length > 64) sessions.length = 64;
+      save(STORE.sessions, sessions);
     }
-    conv.msgs.push(userMsg); save();
-    if (first) { stream.innerHTML = ""; stream.appendChild(messageEl(userMsg, false, conv.msgs.length - 1)); }
-    else { stream.appendChild(messageEl(userMsg, true, conv.msgs.length - 1)); }
-    renderSidebar(); scrollDown(true, true);
-    box.value = ""; autoGrow();
-
-    busy = true; form.classList.add("sending"); sendBtn.title = "Stop";
-    inflight = window.AbortController ? new AbortController() : null;
-    var signal = inflight ? inflight.signal : undefined;
-    var pending = typingEl(); stream.appendChild(pending); scrollDown(true, true);
-
-    var promise;
-    if (attachments.length) {
-      var fd = new FormData();
-      fd.append("message", text);
-      fd.append("session", conv.session);
-      fd.append("web", on("web") ? "1" : "0");
-      fd.append("mode", SET.mode);
-      attachments.forEach(function (a) { fd.append("files[]", a.file); });
-      promise = fetch("/api/chat", { method: "POST", body: fd, signal: signal });
-    } else {
-      promise = fetch("/api/chat", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        signal: signal,
-        body: JSON.stringify({ message: text, session: conv.session, web: on("web"), mode: SET.mode })
+    active = name;
+    $("scrollback").innerHTML = "";
+    $("banner").hidden = false;
+    $("session-badge").textContent = "chat: " + active;
+    renderSessions();
+  }
+  function renderSessions() {
+    const list = $("session-list");
+    list.innerHTML = "";
+    for (const name of sessions) {
+      const item = document.createElement("div");
+      item.className = "session-item" + (name === active ? " active" : "");
+      item.innerHTML = `<span class="sid">❯</span><span class="stitle">${esc(name)}</span>
+        <button class="sdel" title="Delete session" aria-label="Delete ${esc(name)}">✕</button>`;
+      item.addEventListener("click", (e) => {
+        if (e.target.classList.contains("sdel")) {
+          e.stopPropagation();
+          deleteSession(name);
+        } else if (name !== active) {
+          sessions = sessions.filter((s) => s !== name);
+          sessions.unshift(name);
+          save(STORE.sessions, sessions);
+          ensureSession(name);
+          $("scrollback").innerHTML = "";
+          showWelcome();
+        }
       });
+      list.appendChild(item);
     }
-    promise.then(function (r) { return r.json(); })
-      .then(function (data) {
-        finish(data && data.reply ? data.reply : "(no reply)", (data && data.source) || "model", (data && data.thinking) || [], true);
-      })
-      .catch(function (err) {
-        if (err && err.name === "AbortError") { finish("Stopped.", "stopped", [], false); return; }
-        finish("I couldn't reach the local server (" + err + ").", "error", [], false);
-      });
+  }
+  function deleteSession(name) {
+    api("/api/reset", { session: name }, () => {});
+    sessions = sessions.filter((s) => s !== name);
+    save(STORE.sessions, sessions);
+    if (name === active) {
+      active = sessions[0] || "CHAT 01";
+      ensureSession(active);
+      $("scrollback").innerHTML = "";
+      showWelcome();
+    }
+    renderSessions();
+  }
+  function newSession() {
+    // First unused CHAT NN so deleting a middle session never produces
+    // collisions or "-2" suffixes.
+    let n = 1;
+    while (sessions.includes("CHAT " + String(n).padStart(2, "0"))) n++;
+    const name = "CHAT " + String(n).padStart(2, "0");
+    sessions.unshift(name);
+    if (sessions.length > 64) sessions.length = 64;
+    save(STORE.sessions, sessions);
+    api("/api/reset", { session: name }, () => {});
+    ensureSession(name);
+    $("scrollback").innerHTML = "";
+    showWelcome();
+    $("input").focus();
+  }
+  function showWelcome() {
+    $("banner").hidden = false;
+    addSystem([
+      ["Local-GPT", "ready — ask me anything"],
+      ["Stack", health.layers || "code · brain · retrieval · model"],
+      ["Web", settings.web ? "lookups enabled as a last resort" : "offline only"],
+    ]);
+  }
 
-    function finish(reply, source, thinking, ok) {
-      // A failed request keeps the picked files, so the user can simply retry.
-      if (ok !== false) clearAttachments();
-      var msg = { role: "bot", text: reply, source: source, thinking: thinking, ts: Date.now() };
-      conv.msgs.push(msg); save();
-      pending.remove();
-      if (current === conv) {
-        stream.appendChild(messageEl(msg, true, conv.msgs.length - 1));
-        renderThreadSubtitle(); scrollDown(true, true);
+  /* --------------------------------------------------------------- API */
+  async function api(path, payload, onDone, files, signal) {
+    try {
+      let opts;
+      if (files && files.length) {
+        const form = new FormData();
+        for (const [k, v] of Object.entries(payload)) form.append(k, String(v ?? ""));
+        for (const f of files) form.append("files", f, f.name);
+        opts = { method: "POST", body: form };
+      } else {
+        opts = {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        };
       }
-      renderSidebar();
-      busy = false; inflight = null; sendBtn.title = "Send";
-      form.classList.remove("sending"); box.focus();
+      if (signal) opts.signal = signal;
+      const res = await fetch(path, opts);
+      const data = await res.json().catch(() => ({}));
+      onDone(data, res.ok);
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+      onDone({ reply: "connection lost: " + err.message, source: "error", thinking: [] }, false);
     }
   }
-
-  function regenerate(row) {
-    if (busy || !current) return;
-    var idx = parseInt(row.getAttribute("data-idx"), 10);
-    if (isNaN(idx) || idx < 0 || idx >= current.msgs.length) return;
-    var j = idx; while (j >= 0 && current.msgs[j].role !== "user") j--;
-    if (j < 0) return;
-    var text = current.msgs[j].text;
-    current.msgs = current.msgs.slice(0, j); save(); renderThread();
-    box.value = text; autoGrow(); ask();
-  }
-
-  function trimFrom(idx) {
-    if (!current) return false;
-    current.msgs = current.msgs.slice(0, idx);
-    save();
-    // The server keeps its own copy of the conversation; reset it so the next
-    // reply does not continue from messages the user just removed.
-    resetSession(current.session);
-    renderThread(); renderSidebar();
-    return true;
-  }
-  function deleteFrom(idx) {
-    if (busy) { toast("Wait for the reply first", "#i-info"); return; }
-    if (trimFrom(idx)) toast("Messages deleted", "#i-trash");
-  }
-  function editFrom(idx) {
-    if (busy) { toast("Wait for the reply first", "#i-info"); return; }
-    var msg = current && current.msgs[idx];
-    if (!msg || msg.role !== "user") return;
-    var text = msg.text;
-    if (trimFrom(idx)) { box.value = text; autoGrow(); box.focus(); }
-  }
-
-  /* ----------------------------------------------------------------- init -- */
-  function buildSwatches() {
-    if (!accentSwatches) return;
-    Object.keys(ACCENTS).forEach(function (key) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "swatch"; b.setAttribute("data-accent", key);
-      b.title = key === "auto"
-        ? "Auto accent — purple in light mode, orange in dark mode"
-        : ACCENTS[key].name;
-      b.style.background = key === "auto"
-        ? "linear-gradient(140deg, #f08a3c, #6d28d9)"
-        : "linear-gradient(140deg, " + ACCENTS[key].light[1] + ", " + ACCENTS[key].light[0] + ")";
-      b.addEventListener("click", function () { setAccent(key); toast(ACCENTS[key].name + " accent", "#i-paint"); });
-      accentSwatches.appendChild(b);
-    });
-  }
-
-  function init() {
-    buildSwatches();
-    applyTheme(); applyChrome();
-    if (store.raw("lg_collapsed_v2", "0") === "1" && window.innerWidth > 760) document.body.classList.add("collapsed");
-    if (convos.length) current = convos[0];
-    renderSidebar(); renderThread();
-
-    form.addEventListener("submit", function (e) { e.preventDefault(); ask(); });
-    sendBtn.addEventListener("click", function (e) {
-      // While a reply is pending the same button stops it.
-      if (busy && inflight) { e.preventDefault(); inflight.abort(); }
-    });
-    titleEl.addEventListener("dblclick", function () {
-      if (!current) return;
-      var name = window.prompt("Rename this chat", current.title || "New chat");
-      if (name === null) return;
-      current.title = name.trim().slice(0, 80) || "New chat";
-      save(); titleEl.textContent = current.title; renderSidebar();
-    });
-    box.addEventListener("input", autoGrow);
-    attachBtn.addEventListener("click", function () { attachInput.click(); });
-    attachInput.addEventListener("change", function () {
-      Array.prototype.forEach.call(attachInput.files || [], addAttachment);
-      attachInput.value = "";   // allow re-selecting the same file again
-    });
-    box.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && !e.shiftKey && on("sendEnter")) { e.preventDefault(); ask(); }
-    });
-
-    $("#newChatBtn").addEventListener("click", newChat);
-    $("#brandBtn").addEventListener("click", newChat);
-    $("#menuBtn").addEventListener("click", function () { document.body.classList.toggle("nav"); });
-    $("#closeNavBtn").addEventListener("click", function () { document.body.classList.remove("nav"); });
-    $("#collapseBtn").addEventListener("click", function () {
-      var collapsed = !document.body.classList.contains("collapsed");
-      document.body.classList.toggle("collapsed");
-      store.setRaw("lg_collapsed_v2", collapsed ? "1" : "0");
-    });
-    if (backdrop) backdrop.addEventListener("click", function () { document.body.classList.remove("nav"); });
-
-    $("#settingsBtn").addEventListener("click", openSettings);
-    $("#settingsBtnTop").addEventListener("click", openSettings);
-    $("#settingsBack").addEventListener("click", closeSettings);
-    $("#clearChatBtn").addEventListener("click", clearCurrent);
-    setNav.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest(".set-nav-item") : null;
-      if (b) setTab(b.getAttribute("data-tab"));
-    });
-
-    reasonBtn.addEventListener("click", function () { setReasoning(!on("reasoning")); });
-    webBtn.addEventListener("click", function () { if (!webAvailable) { toast("Web search is unavailable", "#i-globe"); return; } setWeb(!on("web")); toast(on("web") ? "Web search on" : "Offline mode", "#i-globe"); });
-
-    webToggle.addEventListener("click", function () { setWeb(!on("web")); });
-    reasonToggle.addEventListener("click", function () { setReasoning(!on("reasoning")); });
-    $("#streamToggle").addEventListener("click", function () { setBool("stream", !on("stream")); updateSettingsUI(); });
-    $("#sendEnterToggle").addEventListener("click", function () { setBool("sendEnter", !on("sendEnter")); updateSettingsUI(); });
-    $("#autoScrollToggle").addEventListener("click", function () { setBool("autoScroll", !on("autoScroll")); updateSettingsUI(); });
-    $("#codeWrapToggle").addEventListener("click", function () { setBool("codeWrap", !on("codeWrap")); applyChrome(); updateSettingsUI(); });
-    $("#timestampsToggle").addEventListener("click", function () { setBool("timestamps", !on("timestamps")); updateSettingsUI(); renderThread(); });
-    $("#motionToggle").addEventListener("click", function () { setBool("motion", !on("motion")); applyChrome(); updateSettingsUI(); });
-    $("#exportBtn").addEventListener("click", exportConversations);
-    $("#exportZipBtn").addEventListener("click", exportCurrentChat);
-    $("#clearAllBtn").addEventListener("click", clearAll);
-    $("#resetBtn").addEventListener("click", resetSettings);
-    $("#aboutTrainBtn").addEventListener("click", function () { window.open("/progress", "_blank"); });
-
-    $$(".seg-btn").forEach(function (b) {
-      b.addEventListener("click", function () {
-        if (b.getAttribute("data-theme-value")) setTheme(b.getAttribute("data-theme-value"));
-        else if (b.getAttribute("data-mode-value")) setMode(b.getAttribute("data-mode-value"));
-        else if (b.getAttribute("data-density-value")) setDensity(b.getAttribute("data-density-value"));
-        else if (b.getAttribute("data-bg-value")) setBg(b.getAttribute("data-bg-value"));
-        else if (b.getAttribute("data-size-value")) setSize(b.getAttribute("data-size-value"));
+  async function streamChat(payload, signal, onChunk, onFinal) {
+    // POST /api/stream returns newline-delimited JSON: chunk events while the
+    // model writes, then one final event with the verified reply + trace.
+    try {
+      const res = await fetch("/api/stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal,
       });
-    });
-
-    modeChip.addEventListener("click", cycleMode);
-    webChip.addEventListener("click", function () { setWeb(!on("web")); });
-
-    thread.addEventListener("scroll", function () {
-      var far = thread.scrollHeight - (thread.scrollTop + thread.clientHeight);
-      scrollBtn.classList.toggle("show", far > 240);
-    });
-    scrollBtn.addEventListener("click", function () { scrollDown(true, true); });
-
-
-    searchIn.addEventListener("input", function () {
-      searchTerm = searchIn.value || "";
-      if (searchClr) searchClr.hidden = !searchTerm;
-      renderSidebar();
-    });
-    searchClr.addEventListener("click", function () {
-      searchIn.value = ""; searchTerm = "";
-      searchClr.hidden = true;
-      renderSidebar(); box.focus();
-    });
-
-    stream.addEventListener("click", function (e) {
-      var copyBtn = e.target.closest(".copy-msg");
-      if (copyBtn) {
-        var grow = copyBtn.closest(".msg");
-        var idx = parseInt(grow && grow.getAttribute("data-idx"), 10);
-        var m = (current && !isNaN(idx) && current.msgs[idx]) ? current.msgs[idx] : null;
-        copyText(m ? m.text : "", function () { flashCopied(copyBtn, false); });
-      }
-      var delBtn = e.target.closest(".del-msg");
-      if (delBtn) {
-        var drow = delBtn.closest(".msg");
-        var didx = parseInt(drow && drow.getAttribute("data-idx"), 10);
-        if (!isNaN(didx)) deleteFrom(didx);
+      if (!res.ok || !res.body) {
+        const data = await res.json().catch(() => ({}));
+        onFinal(data, false);
         return;
       }
-      var editBtn = e.target.closest(".edit-msg");
-      if (editBtn) {
-        var erow = editBtn.closest(".msg");
-        var eidx = parseInt(erow && erow.getAttribute("data-idx"), 10);
-        if (!isNaN(eidx)) editFrom(eidx);
-        return;
-      }
-      // The buttons inside every code block (they used to have no handler).
-      var codeBtn = e.target.closest(".code-wrap .copy-btn, .code-wrap .wrap-btn");
-      if (codeBtn) {
-        var codeWrap = codeBtn.closest(".code-wrap");
-        if (codeBtn.classList.contains("wrap-btn")) {
-          var wrapped = codeWrap.classList.toggle("wrapped");
-          var label = codeBtn.querySelector("span");
-          if (label) label.textContent = wrapped ? "Unwrap" : "Wrap";
-        } else {
-          var codeEl = codeWrap.querySelector("pre code");
-          copyText(codeEl ? codeEl.textContent : "", function () { flashCopied(codeBtn, true); });
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "", final = null;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        let nl;
+        while ((nl = buffer.indexOf("\n")) >= 0) {
+          const line = buffer.slice(0, nl).trim();
+          buffer = buffer.slice(nl + 1);
+          if (!line) continue;
+          let ev;
+          try { ev = JSON.parse(line); } catch (_) { continue; }
+          if (ev.type === "chunk") onChunk(ev.text || "");
+          else if (ev.type === "final") final = ev;
         }
       }
-      var regenBtn = e.target.closest(".regen-msg");
-      if (regenBtn) { var grow = regenBtn.closest(".msg"); if (grow) regenerate(grow); }
-    });
-
-    paletteScrim.addEventListener("click", closePalette);
-    paletteIn.addEventListener("input", function () { renderPalette(paletteIn.value); });
-    paletteIn.addEventListener("keydown", function (e) {
-      if (!paletteItems.length) return;
-      if (e.key === "ArrowDown") { e.preventDefault(); selectPalette(paletteSel + 1); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); selectPalette(paletteSel - 1); }
-      else if (e.key === "Enter") {
-        e.preventDefault(); var it = paletteItems[paletteSel];
-        if (it) { closePalette(); it.run(); }
+      if (final) onFinal(final, final.source !== "error");
+      else onFinal({ reply: "(no reply)", source: "error", thinking: [] }, false);
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+      onFinal({ reply: "connection lost: " + err.message, source: "error", thinking: [] }, false);
+    }
+  }
+  async function pollHealth() {
+    try {
+      const res = await fetch("/api/health");
+      health = await res.json();
+      if (!health._webSynced && typeof health.web === "boolean") {
+        settings.web = health.web;
+        health._webSynced = true;
+        applySettings();
       }
-      else if (e.key === "Escape") closePalette();
-    });
-
-    document.addEventListener("keydown", function (e) {
-      var k = (e.key || "").toLowerCase();
-      if ((e.ctrlKey || e.metaKey) && k === "k") {
-        e.preventDefault(); document.body.classList.remove("nav");
-        if (palettePanel.classList.contains("open")) closePalette(); else openPalette();
-      } else if ((e.ctrlKey || e.metaKey) && k === ",") {
-        e.preventDefault(); openSettings();
-      } else if (e.key === "Escape") {
-        if (palettePanel.classList.contains("open")) closePalette();
-      }
-    });
-
-    pollHealth(); pollTrain();
-    setInterval(pollHealth, 8000);
-    setInterval(pollTrain, 5000);
+      $("led").classList.remove("off");
+      $("health-state").textContent = "ONLINE";
+      $("health-model").textContent = health.model || "—";
+      $("health-layers").textContent = health.layers || "—";
+      $("set-model").textContent = "Model: " + (health.model || "—");
+      $("set-extensions").textContent = "Skills: " + (health.skills || 0) +
+        " · Plugins: " + (health.plugins || 0);
+      $("banner-meta").textContent = (health.model || "local model") +
+        " · " + (health.skills || 0) + " skills · " + (health.plugins || 0) +
+        " plugins · from scratch";
+      if (!extensions._loaded) refreshExtensions();
+    } catch (_) {
+      $("led").classList.add("off");
+      $("health-state").textContent = "OFFLINE";
+    }
+  }
+  async function pollTrain() {
+    try {
+      const res = await fetch("/api/train");
+      const d = await res.json();
+      if (!d || !d.total) return;
+      $("train-state").textContent = d.pct >= 100 ? "done" : "running";
+      $("train-bar").style.width = Math.min(100, d.pct || 0) + "%";
+      $("train-step").textContent = "step " + (d.step || 0) + "/" + d.total;
+      $("train-eta").textContent = d.eta ? "eta " + d.eta : "";
+      $("train-loss").textContent = d.loss != null ? "loss " + Number(d.loss).toFixed(3) : "loss —";
+    } catch (_) {}
+  }
+  async function refreshExtensions() {
+    try {
+      extensions = await (await fetch("/api/extensions")).json();
+      extensions._loaded = true;
+    } catch (_) {}
   }
 
-  init();
+  /* -------------------------------------------------------- markdown */
+  const KEYWORDS = /\b(def|class|return|import|from|as|if|elif|else|for|while|in|not|and|or|try|except|finally|with|yield|lambda|async|await|const|let|var|function|export|default|new|public|private|static|void|int|float|str|bool|None|True|False|true|false|null|SELECT|FROM|WHERE|JOIN|GROUP|ORDER|BY|INSERT|UPDATE|DELETE|CREATE|TABLE)\b/g;
+
+  function highlight(code) {
+    // Tokenise on comments, strings, numbers, keywords; escape each piece once.
+    const pattern = /("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|#[^\n]*|\/\/[^\n]*|\b\d+(?:\.\d+)?\b|\b[A-Za-z_][A-Za-z0-9_]*\b)/g;
+    let out = "", last = 0, m;
+    while ((m = pattern.exec(code)) !== null) {
+      out += esc(code.slice(last, m.index));
+      const tok = m[0];
+      let cls = "";
+      if (tok.startsWith("#") || tok.startsWith("//")) cls = "tok-cmt";
+      else if (/^["'`]/.test(tok)) cls = "tok-str";
+      else if (/^\d/.test(tok)) cls = "tok-num";
+      else if (/^(def|class|return|import|from|as|if|elif|else|for|while|in|not|and|or|try|except|finally|with|yield|lambda|async|await|const|let|var|function|export|default|new|public|private|static|void|int|float|str|bool|None|True|False|true|false|null|SELECT|FROM|WHERE|JOIN|GROUP|ORDER|BY|INSERT|UPDATE|DELETE|CREATE|TABLE)$/.test(tok)) cls = "tok-kw";
+      out += cls ? `<span class="${cls}">${esc(tok)}</span>` : esc(tok);
+      last = pattern.lastIndex;
+    }
+    out += esc(code.slice(last));
+    return out;
+  }
+
+  function markdown(text) {
+    const blocks = [];
+    let s = String(text || "");
+    // Fenced code blocks first, so their contents are never parsed as markdown.
+    s = s.replace(/```([A-Za-z0-9_+-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+      const id = blocks.length;
+      blocks.push(`<div class="codeblock"><div class="code-head"><span>${esc(lang || "code")}</span>
+        <span class="code-act"><button data-act="wrap" title="Toggle wrapping">wrap</button>
+        <button data-act="copy" title="Copy code">copy</button></span></div>
+        <pre><code>${highlight(code.replace(/\n$/, ""))}</code></pre></div>`);
+      return `\u0000CODE${id}\u0000`;
+    });
+    s = esc(s);
+    // Inline formatting
+    s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    // Italic only when the asterisks hug non-space text, so "15 * 0.01 * 240"
+    // keeps its multiplication signs instead of turning into emphasis.
+    s = s.replace(/(^|[^\w*])\*([^\s*][^*\n]*?[^\s*]|\S)\*(?![\w*])/g, "$1<em>$2</em>");
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    // Tables
+    s = s.replace(/(?:^\|.+\|\n)+/gm, (block) => {
+      const rows = block.trim().split("\n").filter(Boolean);
+      if (rows.length < 2 || !/^\|[\s:|-]+\|$/.test(rows[1])) return block;
+      const cells = (row) => row.slice(1, -1).split("|").map((c) => c.trim());
+      if (!/^[\s:|-]+$/.test(rows[1].slice(1, -1).replace(/\|/g, ""))) return block;
+      const head = cells(rows[0]).map((c) => `<th>${c}</th>`).join("");
+      const body = rows.slice(2).map((r) => "<tr>" + cells(r).map((c) => `<td>${c}</td>`).join("") + "</tr>").join("");
+      return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>\n`;
+    });
+    const lines = s.split("\n");
+    let html = "", list = null;
+    const closeList = () => { if (list) { html += `</${list}>`; list = null; } };
+    for (const line of lines) {
+      const t = line.trim();
+      if (/^#{1,3}\s/.test(t)) { closeList(); html += `<h${t.match(/^#+/)[0].length}>${t.replace(/^#+\s*/, "")}</h${t.match(/^#+/)[0].length}>\n`; }
+      else if (/^[-*_]{3,}$/.test(t)) { closeList(); html += "<hr>\n"; }
+      else if (/^>\s?/.test(t)) { closeList(); html += `<blockquote>${t.replace(/^>\s?/, "")}</blockquote>\n`; }
+      else if (/^[-*]\s/.test(t)) { if (list !== "ul") { closeList(); html += "<ul>"; list = "ul"; } html += `<li>${t.slice(2)}</li>`; }
+      else if (/^\d+\.\s/.test(t)) { if (list !== "ol") { closeList(); html += "<ol>"; list = "ol"; } html += `<li>${t.replace(/^\d+\.\s/, "")}</li>`; }
+      else if (!t) { closeList(); }
+      else { closeList(); html += `<p>${t}</p>\n`; }
+    }
+    closeList();
+    return html.replace(/\u0000CODE(\d+)\u0000/g, (_, i) => blocks[+i]);
+  }
+
+  /* ----------------------------------------------------------- entries */
+  function scroll() {
+    const box = $("scrollback");
+    box.scrollTop = box.scrollHeight;
+  }
+  function addSystem(pairs) {
+    const e = document.createElement("div");
+    e.className = "entry entry-bot";
+    const rows = pairs.map(([k, v]) => `<div><span class="badge alt">${esc(k)}</span> ${esc(v)}</div>`).join("");
+    e.innerHTML = `<span class="bot-glyph">::</span><div class="content">${rows}</div>`;
+    $("scrollback").appendChild(e);
+    scroll();
+  }
+  function addUser(text) {
+    $("banner").hidden = true;
+    const e = document.createElement("div");
+    e.className = "entry entry-user";
+    const chips = attachments.map((f) => `<span class="attach-chip">⤒ ${esc(f.name)}</span>`).join("");
+    e.innerHTML = `<span class="sigil">❯</span><div class="body">${chips}${esc(text)}</div>`;
+    $("scrollback").appendChild(e);
+    scroll();
+  }
+  function prettySource(source) {
+    const s = String(source || "reply");
+    if (s === "no-match") return "no local match";
+    if (s === "no-match (web)") return "no local match · web";
+    return s;
+  }
+  function addBot(reply, source, thinking, animate) {
+    $("banner").hidden = true;
+    const e = document.createElement("div");
+    e.className = "entry entry-bot";
+    const isErr = source === "error" || String(source).startsWith("safety");
+    const badge = `<span class="badge ${isErr ? "err" : ""}">${esc(prettySource(source))}</span>`;
+    const trace = settings.trace && thinking && thinking.length
+      ? `<details class="trace" open><summary>Reasoning trace (${thinking.length})</summary><ul>${thinking.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>`
+      : "";
+    e.innerHTML = `<span class="bot-glyph">◆</span><div class="content">
+      <div class="entry-meta">${badge}<span class="entry-time">${time()}</span>
+        <span class="entry-actions"><button data-act="copy">copy</button><button data-act="redo">redo</button></span>
+      </div>${trace}<div class="think-slot"></div><div class="md"></div></div>`;
+    $("scrollback").appendChild(e);
+    const slot = e.querySelector(".think-slot");
+    const body = e.querySelector(".md");
+    const closeRe = /<\/think(?:\s*>|(?=[,.;:!?\s]|$))/;
+    const renderText = (text) => {
+      const raw = String(text);
+      const open = raw.indexOf("<think>");
+      if (open >= 0) {
+        const rest = raw.slice(open + 7);
+        const hit = rest.match(closeRe);
+        const thought = hit ? rest.slice(0, hit.index) : rest;
+        const tail = hit ? rest.slice(hit.index).replace(/^<\/think(?:\s*>|[,.;:!?\s]*)/, "") : "";
+        slot.innerHTML = (settings.trace && settings.think)
+          ? `<details class="trace think" open><summary>Model thinking${hit ? "" : " (incomplete)"}</summary><div class="think-body">${esc(thought.trim())}</div></details>`
+          : "";
+        return markdown((raw.slice(0, open) + " " + tail).trim());
+      }
+      slot.innerHTML = "";
+      return markdown(raw);
+    };
+    if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let i = 0;
+      const step = () => {
+        i = Math.min(reply.length, i + 9);
+        body.innerHTML = renderText(reply.slice(0, i));
+        scroll();
+        if (i < reply.length) setTimeout(step, 14);
+      };
+      step();
+    } else {
+      body.innerHTML = renderText(reply);
+    }
+    scroll();
+    return e;
+  }
+  function renderStreaming(pending, text) {
+    const slot = pending.querySelector(".think-slot");
+    const body = pending.querySelector(".md");
+    if (!slot || !body) return;
+    const raw = String(text || "");
+    const closeRe = /<\/think(?:\s*>|(?=[,.;:!?\s]|$))/;
+    const open = raw.indexOf("<think>");
+    if (open >= 0) {
+      const rest = raw.slice(open + 7);
+      const hit = rest.match(closeRe);
+      const thought = hit ? rest.slice(0, hit.index) : rest;
+      const tail = hit ? rest.slice(hit.index).replace(/^<\/think(?:\s*>|[,.;:!?\s]*)/, "") : "";
+      slot.innerHTML = (settings.trace && settings.think)
+        ? `<details class="trace think" open><summary>Model thinking${hit ? "" : " (streaming…)"}</summary><div class="think-body">${esc(thought.trim())}</div></details>`
+        : "";
+      body.innerHTML = markdown(hit ? (raw.slice(0, open) + " " + tail).trim() : raw.slice(0, open).trim());
+      return;
+    }
+    slot.innerHTML = "";
+    body.innerHTML = markdown(raw);
+  }
+  $("scrollback").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    const act = btn.dataset.act;
+    if (act === "copy") {
+      const code = btn.closest(".codeblock");
+      const text = (code ? code.querySelector("pre") : btn.closest(".entry").querySelector(".md")).innerText;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      const old = btn.textContent;
+      btn.textContent = "copied";
+      setTimeout(() => { btn.textContent = old; }, 900);
+    } else if (act === "wrap") {
+      btn.closest(".codeblock").classList.toggle("wrap");
+    } else if (act === "redo") {
+      const entry = btn.closest(".entry").previousElementSibling;
+      if (entry) send(entry.querySelector(".body").innerText);
+    }
+  });
+
+  /* ---------------------------------------------------------- commands */
+  function send(raw) {
+    const text = String(raw || "").trim();
+    if (!text && !attachments.length) return;
+    if (busy) return;
+    if (text && !text.startsWith("/")) {
+      inputHistory.push(text);
+      if (inputHistory.length > 100) inputHistory.shift();
+      histPos = -1;
+    }
+    addUser(text || "read the attached files");
+    const files = attachments.slice();
+    attachments = [];
+    renderAttachments();
+
+    if (text.startsWith("/")) { runCommand(text); return; }
+    busy = true;
+    $("btn-send").disabled = false;
+    $("btn-send").textContent = "Stop";
+    const pending = addBot("", "working…", [], false);
+    pending.classList.add("cursor-blink");
+    let stopped = false;
+    const controller = new AbortController();
+    const finishTurn = () => {
+      busy = false;
+      activeController = null;
+      activeStop = null;
+      $("btn-send").disabled = false;
+      $("btn-send").textContent = "Send";
+    };
+    activeController = controller;
+    activeStop = () => {
+      if (stopped) return;
+      stopped = true;
+      controller.abort();
+      fetch("/api/stop", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session: active }),
+      }).catch(() => {});
+      pending.remove();
+      finishTurn();
+      addBot("Stopped — generation cancelled.", "stopped", [], false);
+      $("input").focus();
+    };
+    if (files.length) {
+      api("/api/chat", {
+        message: text, session: active, web: settings.web, mode: settings.mode,
+      }, (data, ok) => {
+        if (stopped) return;
+        pending.remove();
+        finishTurn();
+        addBot(data.reply || "(no reply)", ok ? (data.source || "reply") : "error",
+               data.thinking || [], settings.type);
+        pollHealth();
+      }, files, controller.signal);
+      return;
+    }
+    streamChat({
+      message: text, session: active, web: settings.web, mode: settings.mode,
+    }, controller.signal, (chunk) => {
+      if (stopped) return;
+      pending.classList.remove("cursor-blink");
+      pending.querySelector(".entry-meta .badge").textContent = "streaming…";
+      renderStreaming(pending, chunk);
+      scroll();
+    }, (data, ok) => {
+      if (stopped) return;
+      pending.remove();
+      finishTurn();
+      addBot(data.reply || "(no reply)", ok ? (data.source || "reply") : "error",
+             data.thinking || [], settings.type);
+      pollHealth();
+    });
+  }
+
+  function runCommand(line) {
+    const [cmd, ...rest] = line.slice(1).trim().split(/\s+/);
+    const arg = rest.join(" ").trim().toLowerCase();
+    const info = (text) => addBot(text, "system", [], false);
+    switch ((cmd || "").toLowerCase()) {
+      case "help":
+        info(COMMANDS.map(([c, d]) => `- \`${c}\` — ${d}`).join("\n") +
+             "\n\nPlain messages go through: code library → brain → retrieval → model → web.");
+        break;
+      case "new": newSession(); info("Started session `" + active + "`."); break;
+      case "clear":
+        api("/api/reset", { session: active }, () => {});
+        $("scrollback").innerHTML = "";
+        showWelcome();
+        break;
+      case "mode":
+        if (["precise", "balanced", "creative"].includes(arg)) {
+          setSetting("mode", arg); info("Mode set to `" + arg + "`.");
+        } else info("Usage: `/mode precise|balanced|creative` (current: " + settings.mode + ")");
+        break;
+      case "web":
+        if (["on", "off", "true", "false"].includes(arg)) {
+          setSetting("web", ["on", "true"].includes(arg));
+          info("Web lookups " + (settings.web ? "enabled" : "disabled") + ".");
+        } else info("Usage: `/web on|off` (current: " + (settings.web ? "on" : "off") + ")");
+        break;
+      case "theme":
+        if (["dark", "light"].includes(arg)) { setSetting("theme", arg); info("Theme: " + arg); }
+        else info("Usage: `/theme dark|light`");
+        break;
+      case "accent":
+        if (["green", "amber", "cyan", "violet"].includes(arg)) { setSetting("accent", arg); info("Accent: " + arg); }
+        else info("Usage: `/accent green|amber|cyan|violet`");
+        break;
+      case "trace": case "think": case "type": case "scan":
+        if (["on", "off", "true", "false"].includes(arg)) {
+          setSetting(cmd, ["on", "true"].includes(arg)); info(cmd + " " + (settings[cmd] ? "on" : "off"));
+        } else info("Usage: `/" + cmd + " on|off`");
+        break;
+      case "skills":
+        info("**Skills:** " + ((extensions.skills || []).map((s) => s.name || s.id).join(", ") || "none") +
+             "\n\n**Plugins:** " + ((extensions.plugins || []).map((p) => p.name).join(", ") || "none"));
+        break;
+      case "status":
+        pollHealth();
+        info("Model: `" + (health.model || "—") + "`\nStack: " + (health.layers || "—") +
+             "\nMode: `" + settings.mode + "` · Web: " + (settings.web ? "on" : "off") +
+             "\nSession: `" + active + "`");
+        break;
+      case "train": window.open("/progress", "_blank", "noopener"); info("Opened training report."); break;
+      case "export": exportSession(); break;
+      case "settings": openSettings(); break;
+      default: info("Unknown command `/" + esc(cmd) + "`. Type `/help` for the list.");
+    }
+  }
+
+  function exportSession() {
+    window.location.href = "/api/export?session=" + encodeURIComponent(active) + "&format=zip";
+  }
+
+  /* --------------------------------------------------------- attachments */
+  function renderAttachments() {
+    const row = $("attach-row");
+    row.innerHTML = "";
+    row.hidden = attachments.length === 0;
+    for (let i = 0; i < attachments.length; i++) {
+      const f = attachments[i];
+      const chip = document.createElement("span");
+      chip.className = "attach-chip";
+      chip.innerHTML = `⤒ ${esc(f.name)} <button title="Remove">✕</button>`;
+      chip.querySelector("button").addEventListener("click", () => {
+        attachments.splice(i, 1);
+        renderAttachments();
+      });
+      row.appendChild(chip);
+    }
+  }
+  function pickFiles(list) {
+    for (const f of Array.from(list || [])) {
+      if (f.size > 4 * 1024 * 1024) continue;
+      attachments.push(f);
+      if (attachments.length >= 5) break;
+    }
+    renderAttachments();
+  }
+
+  /* ----------------------------------------------------- palette/modal */
+  function openPalette() {
+    $("palette-overlay").hidden = false;
+    $("palette-input").value = "";
+    renderPalette("");
+    $("palette-input").focus();
+  }
+  function closeOverlays() {
+    $("palette-overlay").hidden = true;
+    $("settings-overlay").hidden = true;
+    $("input").focus();
+  }
+  function renderPalette(query) {
+    const q = query.trim().toLowerCase();
+    const rows = COMMANDS.map(([c, d]) => ({ label: c, desc: d, run: () => send(c) }));
+    for (const s of sessions) rows.push({ label: "session: " + s, desc: "switch session", run: () => {
+      sessions = sessions.filter((x) => x !== s);
+      sessions.unshift(s);
+      save(STORE.sessions, sessions);
+      ensureSession(s);
+      $("scrollback").innerHTML = "";
+      showWelcome();
+      if (window.innerWidth <= 860) $("sidebar").classList.add("collapsed");
+    }});
+    paletteRows = rows.filter((r) => !q || (r.label + r.desc).toLowerCase().includes(q));
+    paletteSel = 0;
+    drawPalette();
+  }
+  function drawPalette() {
+    const list = $("palette-list");
+    list.innerHTML = "";
+    paletteRows.forEach((r, i) => {
+      const el = document.createElement("button");
+      el.className = "palette-row" + (i === paletteSel ? " sel" : "");
+      el.innerHTML = `<span class="p-cmd">${esc(r.label)}</span><span class="p-desc">${esc(r.desc)}</span>`;
+      el.addEventListener("click", () => { closeOverlays(); r.run(); });
+      list.appendChild(el);
+    });
+  }
+  function openSettings() {
+    refreshExtensions().then(() => pollHealth());
+    $("settings-overlay").hidden = false;
+  }
+
+  /* ------------------------------------------------------------- wiring */
+  function bind() {
+    $("btn-send").addEventListener("click", () => {
+      if (busy) { if (activeStop) activeStop(); return; }
+      send($("input").value);
+      $("input").value = "";
+      resize();
+    });
+    $("input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        send($("input").value);
+        $("input").value = "";
+        resize();
+      } else if (e.key === "ArrowUp" && !$("input").value) {
+        if (inputHistory.length) {
+          histPos = histPos < 0 ? inputHistory.length - 1 : Math.max(0, histPos - 1);
+          $("input").value = inputHistory[histPos];
+          resize();
+        }
+      } else if (e.key === "ArrowDown" && histPos >= 0) {
+        histPos++;
+        $("input").value = histPos >= inputHistory.length ? "" : inputHistory[histPos];
+        resize();
+      }
+    });
+    $("input").addEventListener("input", resize);
+    $("btn-new").addEventListener("click", newSession);
+    $("btn-web").addEventListener("click", () => setSetting("web", !settings.web));
+    $("btn-mode").addEventListener("click", () => {
+      const modes = ["precise", "balanced", "creative"];
+      setSetting("mode", modes[(modes.indexOf(settings.mode) + 1) % modes.length]);
+    });
+    $("btn-think").addEventListener("click", () => setSetting("think", !settings.think));
+    $("btn-sidebar").addEventListener("click", () => $("sidebar").classList.toggle("collapsed"));
+    $("btn-palette").addEventListener("click", openPalette);
+    $("btn-settings").addEventListener("click", openSettings);
+    $("btn-settings-close").addEventListener("click", closeOverlays);
+    $("btn-attach").addEventListener("click", () => $("file-input").click());
+    $("file-input").addEventListener("change", (e) => { pickFiles(e.target.files); e.target.value = ""; });
+    $("btn-export").addEventListener("click", exportSession);
+    $("btn-wipe").addEventListener("click", () => {
+      if (!confirm("Delete all local conversations and settings?")) return;
+      localStorage.removeItem(STORE.settings);
+      localStorage.removeItem(STORE.sessions);
+      settings = Object.assign({}, defaults);
+      sessions = ["CHAT 01"];
+      applySettings();
+      api("/api/reset", { session: active }, () => {});
+      ensureSession("CHAT 01");
+      $("scrollback").innerHTML = "";
+      showWelcome();
+      closeOverlays();
+    });
+    for (const [id, key] of [["set-theme", "theme"], ["set-accent", "accent"], ["set-mode", "mode"]]) {
+      $(id).addEventListener("change", (e) => setSetting(key, e.target.value));
+    }
+    for (const [id, key] of [["set-trace", "trace"], ["set-think", "think"],
+                             ["set-type", "type"], ["set-scan", "scan"],
+                             ["set-web", "web"]]) {
+      $(id).addEventListener("change", (e) => setSetting(key, e.target.checked));
+    }
+    $("palette-input").addEventListener("input", (e) => renderPalette(e.target.value));
+    $("palette-input").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        paletteSel = Math.max(0, Math.min(paletteRows.length - 1,
+          paletteSel + (e.key === "ArrowDown" ? 1 : -1)));
+        drawPalette();
+      } else if (e.key === "Enter" && paletteRows[paletteSel]) {
+        const run = paletteRows[paletteSel].run;
+        closeOverlays();
+        run();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      const mod = e.ctrlKey || e.metaKey;
+      if (e.key === "Escape") { closeOverlays(); return; }
+      if (mod && e.key.toLowerCase() === "k") { e.preventDefault(); openPalette(); }
+      else if (mod && e.key === ",") { e.preventDefault(); openSettings(); }
+      else if (mod && e.key.toLowerCase() === "b") { e.preventDefault(); $("sidebar").classList.toggle("collapsed"); }
+      else if (mod && e.key.toLowerCase() === "l") { e.preventDefault(); $("scrollback").innerHTML = ""; showWelcome(); }
+    });
+    $("composer").addEventListener("dragover", (e) => { e.preventDefault(); $("composer").style.borderTopColor = "var(--accent)"; });
+    $("composer").addEventListener("dragleave", () => { $("composer").style.borderTopColor = ""; });
+    $("composer").addEventListener("drop", (e) => {
+      e.preventDefault(); $("composer").style.borderTopColor = "";
+      pickFiles(e.dataTransfer.files);
+    });
+  }
+  function resize() {
+    const el = $("input");
+    el.style.height = "auto";
+    el.style.height = Math.min(190, el.scrollHeight) + "px";
+  }
+
+  applySettings();
+  if (window.innerWidth <= 860) $("sidebar").classList.add("collapsed");
+  sessions = normalizeSessions(sessions);
+  if (!sessions.includes(active)) active = sessions[0];
+  save(STORE.sessions, sessions);
+  ensureSession(active);
+  showWelcome();
+  bind();
+  pollHealth();
+  pollTrain();
+  setInterval(pollHealth, 15000);
+  setInterval(pollTrain, 10000);
+  $("input").focus();
 })();

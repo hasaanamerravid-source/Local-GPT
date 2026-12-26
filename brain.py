@@ -1651,11 +1651,24 @@ class Brain:
             if name not in out:
                 out.append(name)
 
-        if self._has(low, "remember") and not self._has(low, "do you remember", "did you remember"):
+        if re.match(
+                r"^\s*(?:please\s+)?(?:remember|note|keep in mind)\b", low):
             add("remember")
         if self._has(low, *self.RECALL_PHRASES):
             add("recall")
-        if self._has(low, "correct", "fix", "is this right", "is this correct", "check grammar"):
+        if (re.match(
+                r"^\s*(?:please\s+)?(?:correct|fix|check|proofread)\s+"
+                r"(?:(?:this|it)\b\s*(?::|$|(?:sentence|text|grammar|phrase|"
+                r"spelling|wording)\b)|"
+                r"(?:the|my)\s+(?:grammar|sentence|text|spelling|wording|"
+                r"english|writing)\b|grammar\b)", low)
+                or self._has(low, "check grammar")
+                or re.match(
+                    r"^\s*is\s+(?:this|the following)\s+"
+                    r"(?:sentence\s+|text\s+|grammar\s+)?"
+                    r"(?:right|correct|grammatical)\b", low)
+                or ("grammar" in low
+                    and self._has(low, "correct", "fix", "check", "right"))):
             add("grammar_correct")
         if self._has(low, "tense", "what tense") and re.search(
                 r"\b(is|are|was|were|has|have|will|\w+ed)\b", low):

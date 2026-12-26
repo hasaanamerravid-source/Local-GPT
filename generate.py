@@ -30,8 +30,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def parse_args():
     default_ckpt = os.path.join(HERE, "ckpt_lm.pt")
-    if not os.path.exists(default_ckpt):
-        default_ckpt = os.path.join(HERE, "ckpt.pt")
+    for candidate in ("ckpt_v2_final.pt.best", "ckpt_v2_final.pt",
+                      "ckpt_v2_think.pt", "ckpt_v2_sft.pt",
+                      "ckpt_v2.pt", "ckpt_lm.pt", "ckpt.pt"):
+        path = os.path.join(HERE, candidate)
+        if os.path.exists(path):
+            default_ckpt = path
+            break
     p = argparse.ArgumentParser(description="Sample text from a trained GPT.")
     p.add_argument("--ckpt", default=default_ckpt)
     p.add_argument("--prompt", default=None, help="starting text; omit for interactive mode")

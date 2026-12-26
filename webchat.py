@@ -57,6 +57,8 @@ BOT = None
 LOCK = threading.Lock()
 LAYERS = "code · brain · retrieval · model"
 WEB_ENABLED = False
+# Sessions whose client pressed STOP while a reply was being generated.
+_CANCELLED_SESSIONS = {}
 
 # tiny cache so the sidebar widget does not parse the log on every keypress
 _TRAIN_CACHE = {"t": 0.0, "data": None}
@@ -239,6 +241,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/health":
             ext = _extensions()
             self._json({"ok": True, "layers": LAYERS,
+                        "model": (os.path.basename(BOT.token_ckpt_path)
+                                  if BOT and BOT.token_ckpt_path else None),
                         "web": (BOT.allow_web if BOT else WEB_ENABLED),
                         "modes": list(Chatbot.MODES.keys()),
                         "mode": BOT.mode if BOT else "balanced",
@@ -286,7 +290,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # ------------------------------------------------------------ POST ----
     def do_POST(self):
-        if self.path not in ("/api/chat", "/api/reset"):
+        if self.path not in ("/api/chat", "/api/stream", "/api/reset", "/api/stop"):
             self._json({"reply": "not found"}, 404)
             return
         # Never trust the client: a garbage or huge Content-Length must not
@@ -343,6 +347,20 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"ok": True})
             return
 
+        if self.path == "/api/stop":
+            # Cooperative stop: mark the session so the in-flight /api/chat
+            # handler returns "(stopped)" instead of the full reply. The brain
+            # and retrieval layers always finish (they are fast and exact);
+            # only long generations are cut short for the client.
+            try:
+                payload = json.loads(body or b"{}")
+                session = str(payload.get("session") or "default")[:256]
+            except Exception:
+                session = "default"
+            _CANCELLED_SESSIONS[session] = True
+            self._json({"ok": True})
+            return
+
         if not message:
             if not attachments:
                 self._json({"reply": "", "source": "", "thinking": []})
@@ -351,7 +369,55 @@ class Handler(BaseHTTPRequestHandler):
             # them when there is no question text.
             message = "read the attached files"
 
+        if self.path == "/api/stream":
+            # Server-sent NDJSON over a normal POST: "chunk" events carry the
+            # growing reply while the model writes, then one "final" event has
+            # the verified reply, source and reasoning trace. STOP works via
+            # /api/stop; should_stop() halts sampling at the next token.
+            self.send_response(200)
+            self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Accel-Buffering", "no")
+            self.end_headers()
+
+            def emit(obj):
+                try:
+                    self.wfile.write((json.dumps(obj) + "\n").encode("utf-8"))
+                    self.wfile.flush()
+                except Exception:
+                    _CANCELLED_SESSIONS[session] = True
+
+            last_sent = [None]
+
+            def on_text(text):
+                text = str(text or "")
+                if text and text != last_sent[0]:
+                    last_sent[0] = text
+                    emit({"type": "chunk", "text": text})
+
+            def should_stop():
+                return bool(_CANCELLED_SESSIONS.get(session))
+
+            _CANCELLED_SESSIONS.pop(session, None)
+            try:
+                with LOCK:
+                    reply, source = BOT.respond(
+                        message, session=session, web=web, mode=mode,
+                        attachments=attachments, on_text=on_text,
+                        should_stop=should_stop)
+                    thinking = list(BOT.last_trace)
+            except Exception as exc:
+                emit({"type": "final", "reply": "server error: %s" % exc,
+                      "source": "error", "thinking": []})
+                return
+            stopped = _CANCELLED_SESSIONS.pop(session, None)
+            emit({"type": "final",
+                  "reply": "(stopped)" if stopped else reply,
+                  "source": source, "thinking": thinking})
+            return
+
         try:
+            _CANCELLED_SESSIONS.pop(session, None)
             with LOCK:                     # the model is not thread-safe
                 reply, source = BOT.respond(
                     message, session=session, web=web, mode=mode,
@@ -360,6 +426,13 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:
             self._json({"reply": "server error: %s" % exc,
                         "source": "error", "thinking": []}, 500)
+            return
+        if _CANCELLED_SESSIONS.pop(session, None):
+            # The client aborted; the answer is still recorded server-side so
+            # the thread of the conversation stays coherent, but the client
+            # asked to stop and gets a short confirmation instead.
+            self._json({"reply": "(stopped)", "source": source,
+                        "thinking": thinking})
             return
         self._json({"reply": reply, "source": source, "thinking": thinking})
 
@@ -382,6 +455,8 @@ def main():
     parser.add_argument("--mode", default="balanced",
                         choices=["precise", "balanced", "creative"],
                         help="default generation preset (the UI can override it)")
+    parser.add_argument("--token-ckpt", default=None,
+                        help="token-level GPT checkpoint (default: v2 if trained, else ckpt_lm.pt)")
     args = parser.parse_args()
 
     layers = ["code", "brain", "retrieval"]
@@ -395,6 +470,7 @@ def main():
     BOT = Chatbot(
         knowledge_path=os.path.join(HERE, "knowledge.json"),
         ckpt_path=os.path.join(HERE, "chat_ckpt.pt"),
+        token_ckpt=args.token_ckpt,
         use_gpt=not args.no_gpt,
         use_brain=True,
         device=args.device,

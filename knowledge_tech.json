@@ -1,0 +1,341 @@
+{
+  "entries": [
+    {
+      "q": ["what is a large language model", "what is an llm", "what are llms", "how do large language models work", "what are large language models used for", "llm explained"],
+      "a": "A large language model (LLM) is a neural network trained on enormous amounts of text to predict what comes next in a sentence, which lets it write, translate, summarise and answer questions. It contains billions of learned numbers (parameters) that encode patterns of language. Notable LLMs include GPT, Claude, Gemini and fully open models like Llama.",
+      "think": "definition, how it is trained, what it can do, examples"
+    },
+    {
+      "q": ["what is chatgpt", "who made chatgpt", "when was chatgpt released", "chatgpt explained"],
+      "a": "ChatGPT is OpenAI's conversational assistant, first released in November 2022, built on its GPT family of large language models. It answers questions and writes text in a chat interface. Its official website is chatgpt.com (previously chat.openai.com)."
+    },
+    {
+      "q": ["what is openai", "who founded openai", "who owns openai", "who made openai", "what company made chatgpt", "openai explained"],
+      "a": "OpenAI is the US AI company behind the GPT models and ChatGPT. It was founded in 2015 as a non-profit by a group including Sam Altman and Elon Musk, later adding a for-profit arm; Altman has been its CEO through the ChatGPT era. Its official website is openai.com.",
+      "think": "definition, founders, structure, ceo, official site"
+    },
+    {
+      "q": ["what is nvidia", "who is the ceo of nvidia", "who founded nvidia", "who owns nvidia", "what does nvidia make", "what is nvidia known for", "jensen huang", "nvidia company"],
+      "a": "Nvidia (officially NVIDIA Corporation) is a US technology company founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem; Huang has been its CEO from the start. It designs GPUs (graphics processing units), which power gaming graphics, and became one of the world's most valuable companies because its chips are central to training and running AI. Its official website is nvidia.com.",
+      "think": "definition, founders, CEO, products, official site"
+    },
+    {
+      "q": ["what is a gpu", "what does a gpu do", "what is a graphics card", "graphics card explained", "what is gpu used for", "gpu vs graphics card"],
+      "a": "A GPU (graphics processing unit) is a processor designed to do thousands of simple calculations in parallel - originally to draw graphics fast, which is why it is called a graphics card when sold on a board. That same parallel design makes GPUs excellent at training AI models and editing video. Nvidia, AMD and Intel are the main makers.",
+      "think": "definition, why parallel, what it is used for, who makes them"
+    },
+    {
+      "q": ["what is a cpu", "what does a cpu do", "cpu explained", "cpu vs processor"],
+      "a": "The CPU (central processing unit) is a computer's main processor: it runs the operating system and programs, making decisions and delegating specialist work (like graphics) to other chips. It is fast at complex tasks done one after another, while a GPU is fast at many simple tasks at once. Intel and AMD make most PC CPUs; Apple designs its own for Macs."
+    },
+    {
+      "q": ["what is ram", "what does ram do", "ram explained", "what is ram used for", "memory vs ram"],
+      "a": "RAM (random-access memory) is the computer's short-term working memory: it holds the programs and data currently in use so the CPU can reach them almost instantly. It is wiped when the power goes off, unlike a disk which keeps things permanently. More RAM lets a computer keep more apps and browser tabs open smoothly at once."
+    },
+    {
+      "q": ["what is microsoft", "who founded microsoft", "who owns microsoft", "bill gates", "who made windows", "what does microsoft make", "microsoft company"],
+      "a": "Microsoft is the US software company founded in 1975 by Bill Gates and Paul Allen, best known for Windows, Office and the Xbox console. Today it is one of the world's largest companies, owns LinkedIn and GitHub, and its Azure platform is a leading cloud service. Its official website is microsoft.com.",
+      "think": "definition, founders, products, official site"
+    },
+    {
+      "q": ["what is apple inc", "who founded apple", "who made the iphone", "steve jobs", "when was apple founded", "apple company", "who owns apple"],
+      "a": "Apple is the US technology company founded in 1976 by Steve Jobs, Steve Wozniak and Ronald Wayne. It makes the iPhone, iPad, Mac computers and Apple Watch, and is one of the world's most valuable companies. Apple designed its own processors (the M-series and A-series chips) for its devices. Its official website is apple.com.",
+      "think": "definition, founders, products, official site"
+    },
+    {
+      "q": ["what is amazon", "who founded amazon", "who owns amazon", "jeff bezos", "what is aws", "amazon company"],
+      "a": "Amazon is the US company founded by Jeff Bezos in 1994 as an online bookstore, which grew into the world's largest online retailer. AWS (Amazon Web Services), its cloud computing arm, rents computing power to most of the internet and provides most of Amazon's profit. Its official website is amazon.com.",
+      "think": "definition, founder, retail + aws, official site"
+    },
+    {
+      "q": ["who founded google", "what is google", "who owns youtube", "what is alphabet", "google company", "who made google"],
+      "a": "Google was founded in 1998 by Larry Page and Sergey Brin as a search engine built on their PageRank algorithm. In 2015 it reorganised under a parent company, Alphabet, which also owns YouTube and Android. Its official website is google.com; for the company overall, abc.xyz.",
+      "think": "founders, search engine, alphabet structure, youtube, official site"
+    },
+    {
+      "q": ["who founded facebook", "what is meta", "mark zuckerberg", "who owns instagram", "who owns whatsapp", "meta company"],
+      "a": "Facebook was founded in 2004 by Mark Zuckerberg and fellow Harvard students. In 2021 the company renamed itself Meta to reflect its focus on social platforms and the metaverse; it owns Facebook, Instagram, WhatsApp and the Quest VR headsets. Its official website is meta.com.",
+      "think": "founder, renaming, owned platforms, official site"
+    },
+    {
+      "q": ["what is tesla", "who owns tesla", "who runs tesla", "elon musk", "who founded tesla", "tesla company"],
+      "a": "Tesla is the US electric-vehicle company led by Elon Musk, who joined the founding team in 2004 as chairman and lead investor and became its CEO in 2008. It makes electric cars (Model 3, Model Y, Cybertruck), battery storage and solar products. Its official website is tesla.com.",
+      "think": "definition, Musk's role, products, official site"
+    },
+    {
+      "q": ["what is spacex", "who founded spacex", "who owns spacex", "what does spacex do"],
+      "a": "SpaceX (Space Exploration Technologies) is the US rocket company founded by Elon Musk in 2002. It launched the first privately funded liquid rocket to orbit, developed reusable Falcon 9 boosters that land themselves, flies astronauts to the ISS for NASA, and is developing the giant Starship rocket. Its official website is spacex.com.",
+      "think": "definition, founder, achievements, official site"
+    },
+    {
+      "q": ["what is climate change", "what is global warming", "what causes climate change", "what causes global warming", "is climate change real", "climate change explained"],
+      "a": "Climate change is the long-term shift in Earth's average weather, and the current warming trend is overwhelmingly caused by human activity: burning coal, oil and gas releases greenhouse gases (mainly CO2 and methane) that trap heat. Effects include rising sea levels, stronger storms, heatwaves and shifting seasons. Main levers to slow it: use less fossil fuel - renewable energy, efficient transport and buildings - and protect forests.",
+      "think": "definition, cause, effects, main mitigations"
+    },
+    {
+      "q": ["what is virtual reality", "what is vr", "what is a vr headset", "vr explained", "what is vr used for"],
+      "a": "Virtual reality (VR) replaces what you see and hear with a computer-generated 3D world, usually through a headset that tracks your head movement so it feels like you are inside the scene. It is used mainly for games, plus training, design and therapy. Examples include Meta Quest and PlayStation VR2."
+    },
+    {
+      "q": ["what is augmented reality", "what is ar", "ar explained", "augmented reality meaning"],
+      "a": "Augmented reality (AR) adds computer images on top of the real world instead of replacing it - think Pok\u00e9mon GO on your phone or glasses that draw navigation arrows on the street. Because you still see your surroundings, AR is often more practical for everyday tasks than fully immersive VR."
+    },
+    {
+      "q": ["what is 3d printing", "how does 3d printing work", "3d printer explained", "what is a 3d printer", "what is 3d printing used for"],
+      "a": "3D printing builds a physical object layer by layer from a digital model, most commonly by melting plastic filament (FDM) or curing resin with light. You design a model in 3D software (or download one), slice it into layers, and the printer stacks them up. It is used for prototypes, spare parts, miniatures and even medical implants.",
+      "think": "definition, main methods, workflow, uses"
+    },
+    {
+      "q": ["what is macos", "what operating system does a mac use", "mac operating system", "what is os x"],
+      "a": "macOS is the operating system that runs on Apple's Mac computers (called Mac OS X, then OS X, before 2016). It is known for its polished interface and tight integration with Apple hardware, especially since Macs moved to Apple's own M-series chips. It descends from the same Unix foundations as Linux, which is why a terminal is built in."
+    },
+    {
+      "q": ["what is ios", "what operating system does the iphone use", "iphone operating system", "ios explained"],
+      "a": "iOS is Apple's operating system for the iPhone (with iPadOS, watchOS and related variants for its other devices). It provides the touchscreen interface and runs apps downloaded from the App Store. iOS is exclusive to Apple hardware, unlike Android which many phone makers use.",
+      "think": "definition, devices, app source, contrast with android"
+    },
+    {
+      "q": ["what is android", "who makes android", "android operating system", "who owns android", "what os does samsung use"],
+      "a": "Android is the mobile operating system based on the Linux kernel, originally created by Andy Rubin's startup and bought by Google in 2005. Google owns and develops it, while phone makers like Samsung adapt it for their devices. It is the world's most widely used phone OS.",
+      "think": "definition, origin, owner, hardware makers"
+    },
+    {
+      "q": ["what is c++", "who made c++", "what is c++ used for", "bjarne stroustrup", "c++ explained", "is c++ still used"],
+      "a": "C++ is a programming language created by Bjarne Stroustrup at Bell Labs in the 1980s as an extension of C, adding classes, objects and other high-level tools while keeping C's speed and control over hardware. It powers games (Unreal Engine), browsers, trading systems and embedded software. It is powerful but demanding - memory and correctness are largely the programmer's responsibility."
+    },
+    {
+      "q": ["what is rust programming language", "who created rust", "rust language explained", "what is rust used for", "rust vs c++"],
+      "a": "Rust is a modern systems programming language that started as a personal project by Graydon Hoare at Mozilla in 2006 (stable release 2015). Its core idea is compile-time memory safety: the 'borrow checker' proves memory is used correctly, preventing whole classes of crashes C and C++ allow - while staying just as fast. It is used by companies like Microsoft, AWS and Discord for infrastructure, and its ownership model is why it keeps topping most-loved-language surveys."
+    },
+    {
+      "q": ["what is golang", "what is go programming language", "who made go", "what is go used for", "golang explained"],
+      "a": "Go (or Golang) is a programming language created at Google in 2007 by Rob Pike, Ken Thompson and Robert Griesemer. It is designed for large networked systems: simple syntax, fast compilation, and first-class support for running many tasks at once (goroutines). Docker, Kubernetes and much of cloud infrastructure are written in Go."
+    },
+    {
+      "q": ["what is typescript", "typescript explained", "what is typescript used for", "who made typescript"],
+      "a": "TypeScript is JavaScript with a type layer, created at Microsoft in 2012. You write code that declares what kind of values variables hold, and the compiler catches mismatches before the code runs, then outputs ordinary JavaScript. It has become the default choice for large web applications for exactly that reason."
+    },
+    {
+      "q": ["what is a neural network", "how do neural networks work", "neural network explained", "what are neural networks"],
+      "a": "A neural network is a program built from many simple units ('neurons') that each compute a small weighted sum and pass it on, arranged in layers. Training adjusts the weights until the network's output matches the desired answers on known examples - that training is where AI 'learning' comes from. Deep learning simply means many layers, letting the network learn patterns of patterns, from edges to shapes to objects."
+    },
+    {
+      "q": ["what is deep learning", "deep learning explained", "what is deep learning used for"],
+      "a": "Deep learning is the branch of machine learning that uses neural networks with many layers, trained on large amounts of data to find patterns automatically instead of being told the rules. It is what makes image recognition, speech assistants, translation and large language models work. The 'deep' refers to the depth of the network, not sophistication of results."
+    },
+    {
+      "q": ["what is training data", "what is training in machine learning", "how is an ai trained", "what does training a model mean"],
+      "a": "Training data is the set of examples an AI model learns from - for a language model, billions of sentences of text. Training means showing the model examples, measuring how wrong its answers are, and nudging its parameters to be less wrong, repeated millions of times until it performs well. Different data (and different quality) produces different models."
+    },
+    {
+      "q": ["what is github", "what is git used for", "github explained", "what is github used for", "who owns github"],
+      "a": "GitHub is the world's largest hosting platform for Git repositories: it stores code online, tracks every change, and layers on collaboration tools like pull requests, issues and code review. Git itself is the free version-control system, created by Linus Torvalds in 2005; GitHub (founded 2008) is the service built around it, owned by Microsoft since 2018. Its official website is github.com.",
+      "think": "what github is, git vs github, owner, official site"
+    },
+    {
+      "q": ["what is an ip address", "ip address explained", "what does ip address mean", "what is my ip used for"],
+      "a": "An IP address is the number that identifies a device on a network - today usually something like 192.168.1.5 (IPv4) or longer hexadecimal values (IPv6). Routers use it to know where to deliver each packet of data, the way a postal address tells a letter where to go. Your router has a public IP visible to the internet, and hands each device at home a private one."
+    },
+    {
+      "q": ["what does a router do", "how does a router work", "router explained", "what is a wifi router"],
+      "a": "A router connects your home network to the internet: it forwards traffic between your devices and your provider, hands out local IP addresses, and usually broadcasts Wi-Fi. It acts as a doorway, deciding which packets go where and blocking unrequested incoming connections as a basic firewall."
+    },
+    {
+      "q": ["what is a firewall", "firewall explained", "what does a firewall do"],
+      "a": "A firewall is a filter that controls what network traffic is allowed in or out, based on rules like which ports and addresses are permitted. Your router has a basic one (it ignores unrequested incoming connections), and operating systems include a software one you can configure. It is the first line of defence, not the only one - strong passwords and updates still matter."
+    },
+    {
+      "q": ["what is phishing", "phishing explained", "what is a phishing email", "how to spot phishing"],
+      "a": "Phishing is a scam where an attacker sends a message pretending to be someone you trust - your bank, a delivery service, IT support - to trick you into clicking a link and entering your password or card details on a fake site. Warning signs: urgency ('act now'), generic greetings, addresses that don't match the real company, and links that lead to lookalike domains. Real companies never ask for your full password over email.",
+      "think": "definition, warning signs, what to do"
+    },
+    {
+      "q": ["what is two factor authentication", "what is 2fa", "two factor explained", "should i use 2fa", "how does 2fa work"],
+      "a": "Two-factor authentication (2FA) means proving who you are with two different things: something you know (a password) plus something you have (a phone code, an app prompt or a hardware key). Even if a scammer steals your password, they still cannot log in without the second factor. Turning it on for email and banking is one of the highest-value security habits there is.",
+      "think": "definition, why it helps, recommendation"
+    },
+    {
+      "q": ["what is a captcha", "captcha explained", "what does captcha stand for", "why do websites use captcha"],
+      "a": "A CAPTCHA is a small challenge websites use to check that a visitor is a human, not an automated bot - historically reading distorted letters, now more often clicking images or the invisible 'prove you're not a robot' check that scores your behaviour. The name is a wry acronym: Completely Automated Public Turing test to tell Computers and Humans Apart."
+    },
+    {
+      "q": ["what is a qr code", "qr code explained", "how do qr codes work", "are qr codes safe"],
+      "a": "A QR code is a square pattern of black-and-white modules that encodes text - most often a web link - readable by a phone camera. Scanning one just opens what is encoded, so the safety rule is the same as for links: scan codes only from trusted sources, because a sticker over a parking meter's code can send you to a fake payment page."
+    },
+    {
+      "q": ["what is an nft", "nft explained", "what does nft stand for", "how do nfts work"],
+      "a": "An NFT (non-fungible token) is a unique entry on a blockchain that points to a digital item - an image, video or music file - and records who owns that entry. Buying an NFT buys the token and its public ownership record, not the copyright of the underlying work. The market boomed in 2021 and later collapsed sharply in value.",
+      "think": "definition, what ownership means, market context"
+    },
+    {
+      "q": ["what is a deepfake", "deepfake explained", "how do deepfakes work", "are deepfakes dangerous"],
+      "a": "A deepfake is media made with AI to make it look or sound like someone did or said something they never did - a swapped face in video, or cloned voice from a short audio sample. They are used for fraud and disinformation, so the practical defence is to be suspicious of surprising clips, check where they came from, and verify with a second trusted source before believing or sharing them."
+    },
+    {
+      "q": ["what is the internet of things", "what is iot", "iot explained", "what is a smart home"],
+      "a": "The Internet of Things (IoT) means everyday objects connected to the internet - lights, speakers, thermostats, doorbells, watches - so they can report data and be controlled remotely. A smart home is a home full of them working together. IoT devices are computers too: they need firmware updates and strong passwords like any other, since a neglected camera can become a door into your network.",
+      "think": "definition, examples, security caveat"
+    },
+    {
+      "q": ["what is 5g", "5g explained", "what does 5g mean", "is 5g faster than 4g", "what is 5g used for"],
+      "a": "5G is the fifth generation of mobile network technology, offering higher speeds (up to multi-gigabit in theory), much lower response times, and the ability to connect far more devices at once. In practice it is usually faster than 4G but the gap varies with coverage and traffic. Its low delay suits live uses like cloud gaming and video calls, not just downloads."
+    },
+    {
+      "q": ["what is bluetooth", "bluetooth explained", "how does bluetooth work", "what is bluetooth used for"],
+      "a": "Bluetooth is a short-range wireless standard for connecting devices a few metres to tens of metres apart - earbuds, keyboards, cars, smartwatches. Devices pair, then communicate over low-power radio on 2.4 GHz. Bluetooth LE (Low Energy) powers fitness trackers and tags that run for months on a coin battery."
+    },
+    {
+      "q": ["what is usb", "usb explained", "what does usb stand for", "usb types explained", "what is usb c"],
+      "a": "USB (Universal Serial Bus) is the standard for wired connection and charging of devices. USB-A is the classic rectangle, micro-USB the older small phone plug, and USB-C the reversible oval now standard on new phones and laptops. The number (USB 2.0, 3.x, 4) is about speed; the shape (type) is about the plug - USB-C is just a connector that can run any of those speeds."
+    },
+    {
+      "q": ["what is an ssd", "ssd vs hdd", "what is a hard drive", "ssd explained", "is an ssd faster than a hard drive"],
+      "a": "An SSD (solid-state drive) stores data on flash memory chips with no moving parts, while an HDD (hard disk drive) writes to spinning magnetic platters with a moving arm. SSDs are far faster (an NVMe SSD can be 10-20+ times quicker), silent, shock-resistant and now standard in laptops; HDDs remain cheaper per gigabyte for bulk storage. Upgrading an old HDD to an SSD is the single most noticeable speed boost an older computer can get.",
+      "think": "contrast the two, key tradeoffs, upgrade advice"
+    },
+    {
+      "q": ["what is an algorithm", "algorithm explained", "what does algorithm mean", "examples of algorithms"],
+      "a": "An algorithm is a precise step-by-step procedure for solving a problem - a recipe is an algorithm, and so is the long division you learned at school. In computing it is any exact list of instructions a machine can follow, from sorting a list to ranking search results. Social media 'the algorithm' is shorthand for the recommendation models deciding what to show you next.",
+      "think": "definition, everyday example, computing meaning"
+    },
+    {
+      "q": ["what is cloud computing", "what is the cloud", "cloud computing explained", "how does cloud computing work", "what is cloud storage"],
+      "a": "Cloud computing means renting computing power and storage that runs in a provider's data centre instead of on your own machine - you use it over the internet and pay for what you use. Files in 'the cloud' live on those servers (synced copies) rather than only on your device. AWS, Microsoft Azure and Google Cloud are the largest providers.",
+      "think": "definition, where files live, examples"
+    },
+    {
+      "q": ["what is streaming", "how does streaming work", "streaming explained", "what does streaming mean"],
+      "a": "Streaming means receiving media over the internet and playing it as it arrives, instead of downloading a whole file first. The player buffers a few seconds ahead so small network hiccups don't interrupt playback, and quality adjusts up or down with your connection. It applies to video (Netflix, YouTube), music (Spotify) and even games (cloud gaming)."
+    },
+    {
+      "q": ["what is youtube", "who made youtube", "who owns youtube", "when was youtube founded", "youtube explained"],
+      "a": "YouTube is the world's largest video-sharing platform, founded in 2005 by former PayPal employees Chad Hurley, Steve Chen and Jawed Karim, and bought by Google in 2006. Anyone can upload, and creators can earn money from ads and memberships. Its official website is youtube.com.",
+      "think": "definition, founders, owner, official site"
+    },
+    {
+      "q": ["what is wikipedia", "who runs wikipedia", "who owns wikipedia", "is wikipedia reliable", "how does wikipedia work"],
+      "a": "Wikipedia is the free multilingual online encyclopedia written collaboratively by volunteers, launched in 2001 by Jimmy Wales and Larry Sanger. It is run by the non-profit Wikimedia Foundation and funded by donations, with no ads. Reliability is good for a crowdsourced work - studies have compared it favourably with traditional encyclopedias - but the smart habit is to check an article's cited sources before relying on it, especially for current or contested topics.",
+      "think": "definition, who runs it, reliability, habit"
+    },
+    {
+      "q": ["what is netflix", "who founded netflix", "how does netflix work", "netflix explained"],
+      "a": "Netflix is a subscription streaming service for films and series, founded in 1997 by Reed Hastings and Marc Randolph as a DVD-by-mail company, which introduced streaming in 2007 and now produces its own originals worldwide. Its official website is netflix.com.",
+      "think": "definition, founders, history, official site"
+    },
+    {
+      "q": ["what is spotify", "who founded spotify", "how does spotify work", "spotify explained", "what is spotify used for"],
+      "a": "Spotify is a music streaming service founded in Sweden in 2006 by Daniel Ek and Martin Lorentzon. It offers a free ad-supported tier and a paid subscription with offline listening, and pays artists per stream. Its official website is spotify.com.",
+      "think": "definition, founders, tiers, official site"
+    },
+    {
+      "q": ["what is tiktok", "who made tiktok", "who owns tiktok", "tiktok explained"],
+      "a": "TikTok is a short-video app owned by the Chinese company ByteDance, which merged it with the similar app Musical.ly in 2018. Its recommendation feed - learned from what you watch and linger on - made it one of the world's most-used apps. Its official website is tiktok.com.",
+      "think": "definition, owner, why it took off, official site"
+    },
+    {
+      "q": ["what is instagram", "who made instagram", "who owns instagram", "instagram explained"],
+      "a": "Instagram is a photo- and video-sharing app launched in 2010 by Kevin Systrom and Mike Krieger, bought by Facebook (now Meta) in 2012. It has since added Stories, Reels and shopping. Its official website is instagram.com.",
+      "think": "definition, founders, owner, official site"
+    },
+    {
+      "q": ["what is whatsapp", "who owns whatsapp", "who made whatsapp", "whatsapp explained", "is whatsapp secure"],
+      "a": "WhatsApp is a messaging app offering text, voice notes, calls and video over the internet, founded in 2009 by Brian Acton and Jan Koum and bought by Facebook (now Meta) in 2014. Its messages use end-to-end encryption, meaning not even WhatsApp can read them - which is why verification codes and scams both arrive there, so treat links in messages with the usual suspicion.",
+      "think": "definition, founders, owner, encryption, caveat"
+    },
+    {
+      "q": ["what is twitter", "what is x social media", "who founded twitter", "who owns twitter", "twitter explained", "who bought twitter"],
+      "a": "Twitter was the short-message social platform founded in 2006 by Jack Dorsey, Biz Stone, Evan Williams and Noah Glass. Elon Musk bought it in 2022 for $44 billion and renamed the service X in 2023. Its official website is x.com.",
+      "think": "definition, founders, purchase, rename, official site"
+    },
+    {
+      "q": ["what is reddit", "who founded reddit", "reddit explained", "how does reddit work"],
+      "a": "Reddit is a community platform organised into topic forums called subreddits, where members post links, questions and stories that others vote up or down. It was founded in 2005 by Steve Huffman and Alexis Ohanian. Because answers come from real people with real experience, Reddit threads often rank high when you search for practical opinions - and the voting shows which replies the community found credible.",
+      "think": "definition, structure, founders, why results are useful"
+    },
+    {
+      "q": ["what is a smartphone", "smartphone explained", "what makes a phone smart"],
+      "a": "A smartphone is a mobile phone built on a full computer operating system (iOS or Android), so it runs apps, browses the real web, takes photos and videos, and handles messaging and payments - not just calls and texts. Its touchscreen, camera and app store are what separate it from the classic phones that came before.",
+      "think": "definition, OS + apps, contrast with old phones"
+    },
+    {
+      "q": ["what is a computer virus", "what is malware", "virus explained", "types of malware", "how do viruses spread"],
+      "a": "Malware is any software written to cause harm; a virus is the classic type that attaches itself to other files and spreads when they are shared. Others include worms (self-spreading over networks), trojans (useful-looking traps), ransomware (locks your files for payment) and spyware (steals data). They arrive mostly through infected downloads, email attachments and fake sites, which is why updates, an ad blocker, and never running unexpected attachments prevent most of it.",
+      "think": "definition, family tree, infection routes, prevention"
+    },
+    {
+      "q": ["what is copyright", "copyright explained", "how does copyright work", "what does copyright protect"],
+      "a": "Copyright is the legal right that automatically belongs to the creator of an original work - text, music, images, films, code - controlling who may copy, distribute or adapt it. It applies from the moment of creation without registration, and typically lasts the author's life plus 70 years. Fair-use style exceptions allow limited quoting, review and parody, but reposting someone's work as your own is infringement.",
+      "think": "definition, automatic nature, duration, exceptions"
+    },
+    {
+      "q": ["what is encryption", "encryption explained", "how does encryption work", "what is end to end encryption"],
+      "a": "Encryption scrambles data with a mathematical key so that only someone holding the matching key can read it - modern forms would take conventional computers longer than the age of the universe to break by brute force. End-to-end encryption means only the communicating endpoints hold the keys, so the service in between (like WhatsApp) cannot read your messages. It is why losing your password and losing your data can be the same thing.",
+      "think": "definition, e2e meaning, everyday consequence"
+    },
+    {
+      "q": ["what is open source software", "is open source safe", "why is open source free", "open source explained"],
+      "a": "Open source software publishes its source code under a licence that lets anyone read, modify and share it - free as in freedom, usually also free of charge. Examples: Linux, Firefox, Blender, Godot, Python. Being publicly inspectable tends to make it more scrutinised, not less safe, and businesses from Google to Microsoft build on it heavily.",
+      "think": "definition, examples, safety point"
+    },
+    {
+      "q": ["what is linux", "what is a linux distro", "what is ubuntu", "who made linux", "who uses linux"],
+      "a": "Linux is a free, open-source operating system kernel created by Linus Torvalds in 1991, combined with GNU tools into complete operating systems called distributions - Ubuntu, Debian, Fedora and hundreds more. It runs most web servers, all of the top 500 supercomputers, Android phones underneath, and offers desktops free of charge. Trying it usually means Ubuntu or Mint in a virtual machine or dual boot.",
+      "think": "definition, distros, where it runs, how to try"
+    },
+    {
+      "q": ["what is an api", "api explained", "what does api stand for", "what is an api key", "how do apis work"],
+      "a": "An API (Application Programming Interface) is the published set of rules one program offers so others can talk to it: send a request in an agreed shape, get an answer in an agreed shape. Weather apps get forecasts this way, and so do 'login with Google' buttons. An API key is a personal password-like token that identifies who is calling, so usage can be measured and limited - which is why keys must be kept secret.",
+      "think": "definition, everyday examples, what a key is"
+    },
+    {
+      "q": ["what is a database", "database explained", "what is a database used for", "what is sql used for"],
+      "a": "A database is an organised store for data designed for fast, reliable retrieval - a filing system that can find one record among billions. Relational databases (PostgreSQL, MySQL, SQLite) keep data in tables and answer questions in SQL, the query language; others (document stores, key-value stores) trade that strictness for flexibility. Apps you use daily - banking, chat history, music libraries - are databases with an interface on top.",
+      "think": "definition, main kinds, everyday examples"
+    },
+    {
+      "q": ["what is a smartwatch", "what does a smartwatch do", "smartwatch explained"],
+      "a": "A smartwatch is a wrist computer that pairs with your phone to show notifications, track fitness (steps, heart rate, sleep, workouts), run apps and often make contactless payments. The Apple Watch and Wear OS watches need a phone nearby; others like Garmin focus on battery life and sport. Health tracking - irregular-heart alerts, fall detection - is the feature most people end up keeping them for.",
+      "think": "definition, core features, main families"
+    },
+    {
+      "q": ["who is ada lovelace", "who was ada lovelace", "first computer programmer", "ada lovelace biography"],
+      "a": "Ada Lovelace (1815-1852) was an English mathematician who, while annotating Charles Babbage's never-built Analytical Engine in the 1840s, wrote what is regarded as the first published algorithm intended for a machine - making her widely considered the first computer programmer. She also saw beyond calculation, predicting machines could one day manipulate symbols and even compose music.",
+      "think": "who, when, what she wrote, why it matters"
+    },
+    {
+      "q": ["who is alan turing", "who was alan turing", "alan turing biography", "father of computer science", "what did alan turing do"],
+      "a": "Alan Turing (1912-1954) was the British mathematician who founded computer science: his 1936 'universal machine' concept defined what computation is, and his WWII codebreaking work at Bletchley Park helped crack the Enigma cipher. His 1950 'Turing test' posed the question of whether machines can think. He was persecuted for being gay, received a royal pardon in 2013, and appears on the UK \u00a350 note today.",
+      "think": "who, computing achievements, war work, legacy"
+    },
+    {
+      "q": ["what is machine learning", "machine learning explained", "what is ml", "how does machine learning work"],
+      "a": "Machine learning is programming by example: instead of writing rules, you show a model many examples with known answers and it tunes itself until it can answer new cases - spam filters learning from flagged mail, recommendations learning from what you watched. It excels where rules are too messy to write (recognising faces, understanding speech), but it is only as good as its data and it can confidently repeat patterns, including unfair ones, from that data.",
+      "think": "definition, contrast with rules, strengths, caveat"
+    },
+    {
+      "q": ["what is an electric car", "how do electric cars work", "ev explained", "are electric cars better for the environment"],
+      "a": "An electric car (EV) runs on a large battery and electric motors instead of an engine, so it has no exhaust, needs no oil changes, and delivers instant torque. Charging at home overnight covers daily driving; long trips use fast chargers that add hundreds of kilometres of range in about half an hour. On the environment, EVs cost more to manufacture (battery mining and energy) but typically repay that within a couple of years of driving, and get cleaner as the electricity grid does.",
+      "think": "how it works, charging, lifecycle argument"
+    },
+    {
+      "q": ["what is a smart tv", "what can a smart tv do", "smart tv explained"],
+      "a": "A smart TV is a television with an operating system and internet connection, so it runs streaming apps (Netflix, YouTube, Disney+) directly without an external box. Most also respond to voice control and can mirror your phone. Since they are networked computers, they need updates like any other device, and older models can lose app support - a cheap streaming stick on a 'dumb' TV works just as well.",
+      "think": "definition, features, practical caveat"
+    },
+    {
+      "q": ["what is a password manager", "are password managers safe", "why use a password manager", "password manager explained"],
+      "a": "A password manager stores all your passwords in one encrypted vault locked by a single strong master password, and can generate random unique passwords for every site. That solves the two big problems - reuse and weak passwords - because one breached site no longer unlocks your other accounts. The vault's encryption means even the provider cannot read it; the one thing you must protect is the master password.",
+      "think": "what it does, why it helps, the one secret"
+    },
+    {
+      "q": ["what is quantum computing", "how does quantum computing work", "what is quantum computing used for", "quantum computing explained"],
+      "a": "Quantum computing is computing with quantum physics instead of classical physics: bits are replaced by qubits that can be in several states at once and can be linked so their results correlate. Algorithms on qubits can explore many possibilities at the same time, which in theory lets them solve some problems faster than any classical computer - notably factoring (breaking encryption) and simulating molecules. Current quantum computers are small and error-prone; useful, practical quantum computers are still future work.",
+      "think": "what it is, qubits and superposition, what it is good at, status"
+    },
+    {
+      "q": ["how many planets are in the solar system", "how many planets", "what are the planets", "how many planets are there"],
+      "a": "There are eight planets in our solar system, in order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. Pluto was reclassified as a dwarf planet in 2006, so it is not counted.",
+      "think": "count, the list, the Pluto reclassification"
+    }
+  ]
+}

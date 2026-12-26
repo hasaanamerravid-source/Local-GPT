@@ -163,9 +163,12 @@ def test_search_orchestration():
             raise RuntimeError("blocked")
 
         ws.PROVIDERS = {
+            "duckduckgo_instant": dead,
+            "bing": dead,
+            "wikipedia": lambda q, l, t: [{"title": "Fallback query answer", "url": "https://w/1",
+                                           "snippet": "the fallback query is answered here",
+                                           "provider": "wikipedia"}],
             "duckduckgo": dead,
-            "wikipedia": lambda q, l, t: [{"title": "W", "url": "https://w/1",
-                                           "snippet": "s", "provider": "wikipedia"}],
         }
         res = ws.search("fallback query", provider="auto")
         check("auto falls back to wikipedia", res[0]["provider"], "wikipedia")

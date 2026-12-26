@@ -177,7 +177,7 @@ def make_autocast(precision, device):
     return contextlib.nullcontext
 
 
-def build_optimizer(model, lr, weight_decay):
+def build_optimizer(model, lr, weight_decay, fused=None):
     """AdamW with weight decay on matrices only (not biases or norm weights)."""
     decay, no_decay = [], []
     for _, param in model.named_parameters():
@@ -188,12 +188,23 @@ def build_optimizer(model, lr, weight_decay):
         {"params": decay, "weight_decay": weight_decay},
         {"params": no_decay, "weight_decay": 0.0},
     ]
-    return torch.optim.AdamW(groups, lr=lr, betas=(0.9, 0.95))
+    kwargs = {}
+    if fused is not None and torch.cuda.is_available():
+        # Fused AdamW is supported on CUDA; a fresh optimizer may create the
+        # state on CPU, so only enable it for CUDA parameters.
+        kwargs["fused"] = bool(fused)
+    return torch.optim.AdamW(groups, lr=lr, betas=(0.9, 0.95), **kwargs)
 
 
 def main():
     parser = argparse.ArgumentParser(description="Resumable, time-boxed LM training.")
     parser.add_argument("--data-dir", default=DATA)
+    parser.add_argument("--train-bin", default=None,
+                        help="token stream to train on (default: <data-dir>/train.bin)")
+    parser.add_argument("--val-bin", default=None,
+                        help="token stream for validation (default: <data-dir>/val.bin)")
+    parser.add_argument("--fused-adam", action=argparse.BooleanOptionalAction, default=True,
+                        help="use PyTorch's fused AdamW kernel on CUDA (default on)")
     parser.add_argument("--out", default=os.path.join(HERE, "ckpt_lm.pt"))
     parser.add_argument("--minutes", type=float, default=45,
                         help="stop and checkpoint after this many minutes; 0 = no time limit")
@@ -259,14 +270,17 @@ def main():
     # GradScaler is a no-op unless we are in float16, where it prevents the small
     # gradients that occur with a tiny model underflowing to zero.
     scaler_enabled = precision == "fp16" and device == "cuda"
+    # Fused AdamW's multi-tensor kernel cannot consume a scaler's grad_scale /
+    # found_inf arguments, so fall back to the standard kernel under GradScaler.
+    use_fused_adam = bool(args.fused_adam and not scaler_enabled)
     try:
         scaler = torch.amp.GradScaler("cuda", enabled=scaler_enabled)
     except (AttributeError, TypeError):      # older PyTorch
         scaler = torch.cuda.amp.GradScaler(enabled=scaler_enabled)
     pin = device.startswith("cuda")
 
-    train_data = load_tokens(os.path.join(args.data_dir, "train.bin"))
-    val_data = load_tokens(os.path.join(args.data_dir, "val.bin"))
+    train_data = load_tokens(args.train_bin or os.path.join(args.data_dir, "train.bin"))
+    val_data = load_tokens(args.val_bin or os.path.join(args.data_dir, "val.bin"))
     splits = {"train": train_data, "val": val_data}
 
     tokenizer_path = os.path.join(args.data_dir, "tokenizer.json")
@@ -354,7 +368,8 @@ def main():
         return
 
     raw_model = GPT(config).to(device)
-    optimizer = build_optimizer(raw_model, args.lr, args.weight_decay)
+    optimizer = build_optimizer(raw_model, args.lr, args.weight_decay,
+                                fused=use_fused_adam)
 
     model = raw_model
     if args.compile:
@@ -374,7 +389,8 @@ def main():
             # before decay grouping). Keep the weights and warm-start the
             # optimizer instead of refusing to resume.
             print(f"(optimizer state could not be restored: {exc}; starting it fresh)")
-            optimizer = build_optimizer(raw_model, args.lr, args.weight_decay)
+            optimizer = build_optimizer(raw_model, args.lr, args.weight_decay,
+                                        fused=use_fused_adam)
         step = ckpt["step"]
         tokens_seen = ckpt["tokens"]
         best_val = ckpt.get("best_val", float("inf"))
@@ -449,8 +465,12 @@ def main():
 
     def save(reason, path=None):
         # Save the unwrapped model so the state_dict keys never gain a
-        # torch.compile "_orig_mod." prefix and stay resumable.
-        torch.save({
+        # torch.compile "_orig_mod." prefix and stay resumable. Write a temp
+        # file and atomically replace: a server restart mid-save must never
+        # leave a truncated .pt at the real checkpoint path.
+        target = path or args.out
+        tmp = target + ".tmp"
+        payload = {
             "model": raw_model.state_dict(),
             "optimizer": optimizer.state_dict(),
             "step": step,
@@ -464,7 +484,17 @@ def main():
             "rng_state_cuda": (torch.cuda.get_rng_state_all()
                                if torch.cuda.is_available() else None),
             "reason": reason,
-        }, path or args.out)
+        }
+        try:
+            torch.save(payload, tmp)
+            os.replace(tmp, target)
+        except Exception:
+            try:
+                if os.path.exists(tmp):
+                    os.remove(tmp)
+            except OSError:
+                pass
+            raise
         print(f"  checkpoint saved ({reason}) at step {step}", flush=True)
 
     budget = args.minutes * 60 if args.minutes > 0 else float("inf")

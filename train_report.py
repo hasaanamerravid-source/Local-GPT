@@ -45,7 +45,18 @@ _CKPT_CACHE = {}
 _LOG_CACHE = {}
 
 
-def read_checkpoint(path=DEFAULT_CKPT):
+def active_ckpt():
+    """The checkpoint the assistant loads: final.best > final > think > SFT > v2."""
+    for name in ("ckpt_v2_final.pt.best", "ckpt_v2_final.pt",
+                 "ckpt_v2_think.pt", "ckpt_v2_sft.pt", "ckpt_v2.pt"):
+        path = os.path.join(HERE, name)
+        if os.path.exists(path):
+            return path
+    return DEFAULT_CKPT
+
+
+def read_checkpoint(path=None):
+    path = path or active_ckpt()
     try:
         stat = os.stat(path)
     except OSError:
@@ -148,7 +159,7 @@ def _human_time(seconds):
     return f"{s}s"
 
 
-def collect(ckpt_path=DEFAULT_CKPT, log_path=DEFAULT_LOG):
+def collect(ckpt_path=None, log_path=DEFAULT_LOG):
     ck = read_checkpoint(ckpt_path)
     log = parse_log(log_path)
 
@@ -378,7 +389,8 @@ def _cards(s):
     return "".join(_card(k, v) for k, v in rows)
 
 
-def render(ckpt_path=DEFAULT_CKPT, log_path=DEFAULT_LOG, refresh=10):
+def render(ckpt_path=None, log_path=DEFAULT_LOG, refresh=10):
+    ckpt_path = ckpt_path or active_ckpt()
     s = collect(ckpt_path, log_path)
     total = s["schedule_steps"] or 1
     pct = min(100.0, 100.0 * s["step"] / total)
@@ -538,7 +550,7 @@ def render(ckpt_path=DEFAULT_CKPT, log_path=DEFAULT_LOG, refresh=10):
 def main():
     import argparse
     ap = argparse.ArgumentParser(description="Render the live training dashboard.")
-    ap.add_argument("--ckpt", default=DEFAULT_CKPT)
+    ap.add_argument("--ckpt", default=None, help="checkpoint (default: active v2 or v1)")
     ap.add_argument("--log", default=DEFAULT_LOG)
     ap.add_argument("--out", default=os.path.join(HERE, "training_progress.html"))
     ap.add_argument("--no-refresh", action="store_true")

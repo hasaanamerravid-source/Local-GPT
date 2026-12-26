@@ -4,8 +4,8 @@ name: calm
 description: a two-minute guided breathing exercise
 triggers:
   - breathing exercise
-  - (help me )?(feel )?(calm|anxious|stress)
-  - calm down
+  - (help me )?(calm down|feel calm|feel anxious|feel stressed)
+  - (i|we) (feel|am|are) (calm|anxious|stressed|stress)
   - deep breath
   - anxiety
 ---

@@ -54,7 +54,7 @@
     "who are you",
     "what are you"
    ],
-   "a": "I am a small local assistant, built from scratch and running offline."
+   "a": "I'm a small local assistant built from scratch - my knowledge, memory and model all run on your own computer. I answer from a local knowledge base, and if web lookups are switched on I can also search the internet and cite sources."
   },
   {
    "q": [
@@ -63,7 +63,7 @@
     "what do you do",
     "your capabilities"
    ],
-   "a": "I can answer questions from my local knowledge base and chat in simple sentences."
+   "a": "I answer questions from a local knowledge base (facts, definitions, everyday guides), do math and unit conversions, remember things you teach me, write snippets of code, and - when web lookups are on - search the internet and cite my sources."
   },
   {
    "q": [
@@ -139,7 +139,7 @@
     "whats the weather",
     "is it raining"
    ],
-   "a": "I cannot see outside, so I do not know the weather. I run entirely offline."
+   "a": "I can't sense the weather myself. With web lookups on, ask 'what's the weather in <city>' and I'll fetch live conditions and cite the forecast service; fully offline, tell me the conditions and I'll remember them."
   },
   {
    "q": [
@@ -600,7 +600,7 @@
     "can you access the internet",
     "are you offline"
    ],
-   "a": "No, I never use the internet. I run completely offline on your computer."
+   "a": "Only if you allow it. Everything core to me - knowledge, memory, the model itself - runs locally on your computer. Web lookups are an optional extra: on by default, easy to switch off in the UI, and gone entirely with --no-web."
   },
   {
    "q": [
@@ -1628,7 +1628,7 @@
     "current president",
     "who is the prime minister"
    ],
-   "a": "I'm an offline model, so I don't have live news or a live clock — my world-knowledge snapshot is a few years old and leaders change. If you tell me the current one (say 'remember that the president is ...'), I'll store it and recall it in later chats."
+   "a": "My local knowledge has no live news feed, and leaders change - my snapshot is a few years old. If web lookups are on I can check online; or tell me the current one (say 'remember that the president is ...') and I'll store it and recall it in later chats."
   },
   {
    "q": [
@@ -1781,6 +1781,17 @@
     "cheer me up"
    ],
    "a": "You're the kind of person who keeps pushing on a hard project instead of giving up — and that is exactly the trait that builds real things. I'm glad you're the one training me."
+  },
+  {
+   "q": [
+    "what is orange",
+    "what is an orange",
+    "what does orange mean",
+    "what color is orange",
+    "orange color meaning",
+    "tell me about orange"
+   ],
+   "a": "Orange is a warm color between red and yellow. It is made by mixing red and yellow light or paint. An orange is also a citrus fruit; it can be sweet or tart and is rich in vitamin C."
   }
  ]
 }

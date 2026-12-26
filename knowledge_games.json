@@ -1,0 +1,139 @@
+{
+  "entries": [
+    {
+      "q": ["what is a game engine", "define game engine", "what are game engines", "game engine meaning", "what is a game engine used for", "what does a game engine do", "why do game developers use engines", "game engine explained", "what is a game engine in game development"],
+      "a": "A game engine is a software framework that provides the systems nearly every video game needs - rendering graphics, physics, sound, input handling, scripting and asset management - so developers can build the game itself instead of writing those parts from scratch. Well-known engines include Godot, Unity and Unreal Engine. Some studios build their own engines, but for most teams using an existing one saves years of work.",
+      "think": "definition -> what it is, what it contains, examples"
+    },
+    {
+      "q": ["what is godot", "what is godot engine", "godot game engine", "what is godot used for", "is godot free", "is godot open source", "who made godot", "who created godot", "godot explained"],
+      "a": "Godot is a free and open-source game engine (MIT licence) for 2D and 3D games, first released publicly in 2014 by Juan Linietsky and Ariel Manzur. Its built-in scripting language is GDScript, which looks like Python, and it also supports C# and C++. Godot's official website is godotengine.org, where the engine can be downloaded at no cost.",
+      "think": "definition, licence, creators, languages, official site"
+    },
+    {
+      "q": ["what is unity game engine", "what is unity", "unity engine", "what is unity used for", "who made unity", "who owns unity", "what language does unity use", "unity c sharp"],
+      "a": "Unity is a cross-platform game engine developed by Unity Technologies, used for everything from small indie games to large 3D titles. Games are built in the Unity editor and scripted mainly in C#. Unity's official website is unity.com; a free personal tier is available for hobbyists and small studios.",
+      "think": "definition, company, language, official site"
+    },
+    {
+      "q": ["what is unreal engine", "unreal engine", "what is unreal engine 5", "who made unreal engine", "who owns unreal engine", "what is ue5", "unreal blueprints", "what language is unreal engine written in"],
+      "a": "Unreal Engine is a game engine created by Epic Games, first showcased in the 1998 game Unreal. It is known for high-fidelity 3D graphics and powers games such as Fortnite; it is free to develop with and Epic takes royalties only after a game earns significant revenue. Games can be scripted visually with Blueprints or in C++. Its official website is unrealengine.com.",
+      "think": "definition, maker, royalty model, scripting, official site"
+    },
+    {
+      "q": ["godot vs unity", "unity vs godot", "which game engine should i learn", "best game engine for beginners", "unity or godot", "godot or unity", "which game engine is best for beginners"],
+      "a": "For a beginner, Godot is free, lightweight and its GDScript is very approachable; Unity has a bigger industry job market, more asset-store content and C# as its language; Unreal suits teams aiming at high-end 3D graphics. All three can ship real games, so the practical advice is: pick one, build a very small game with it, and switch later only if you hit a wall.",
+      "think": "compare on cost, language, use case; recommend starting small"
+    },
+    {
+      "q": ["what is game development", "how to make a video game", "how do i make a game", "how to become a game developer", "game dev beginner guide", "steps to make a video game", "how to get into game development"],
+      "a": "Game development means designing and building a game: programming the rules, creating or sourcing art and sound, and testing until it plays well. A practical first path: pick a beginner-friendly engine (Godot or Unity), follow its official tutorials, then make a very small complete game - a Pong, a platformer or a clicker - and finish it. Small finished games teach more than big abandoned ones, and they become portfolio pieces.",
+      "think": "define, then a concrete beginner path: engine -> tutorials -> tiny finished game"
+    },
+    {
+      "q": ["what is a video game", "define video game", "what are video games"],
+      "a": "A video game is an interactive electronic game played on a screen - a computer, console, phone or arcade machine - where the player controls what happens using inputs like buttons, a keyboard, a mouse or touch. Video games span many genres, from action and puzzle games to simulations and sports titles."
+    },
+    {
+      "q": ["what is an indie game", "indie game meaning", "what does indie game mean", "indie games explained"],
+      "a": "An indie game is one made by an individual or a small team without the financial backing of a large publisher, which usually means a small budget but full creative control. Examples include Minecraft (originally), Stardew Valley, Hollow Knight and Celeste - many began as small projects and became hugely popular."
+    },
+    {
+      "q": ["what is a game jam", "game jam explained", "what is ludum dare", "game jam meaning"],
+      "a": "A game jam is an event, usually lasting a weekend or a week like Ludum Dare, where people make a complete small game around a announced theme in a very short time. Jams are popular with beginners because the deadline forces scope down and finishing a tiny game teaches more than planning a big one. Most jams let anyone participate, and unfinished results are completely normal."
+    },
+    {
+      "q": ["what is minecraft", "who made minecraft", "who created minecraft", "mojang", "when did minecraft come out", "what company made minecraft", "is minecraft free"],
+      "a": "Minecraft is a sandbox video game about placing blocks and going on adventures in an infinite procedurally generated world, first released in 2009 and completed in 2011 by Markus 'Notch' Persson and his studio Mojang. Microsoft bought Mojang in 2014 for $2.5 billion, so Minecraft is now a Microsoft property. Minecraft's official website is minecraft.net; it is a paid game with a large modding community."
+    },
+    {
+      "q": ["what is roblox", "who made roblox", "who created roblox", "what is roblox studio", "is roblox free", "roblox explained"],
+      "a": "Roblox is an online platform where users create and play games made with its free tool Roblox Studio, scripted in the Lua-based Luau language. It was released in 2006 by David Baszucki's company Roblox Corporation. Roblox itself is free to play; creators can earn money from the games they build. Its official website is roblox.com."
+    },
+    {
+      "q": ["what is steam", "what is steam gaming", "who made steam", "what company runs steam", "valve steam", "steam gaming platform"],
+      "a": "Steam is the largest digital store and launcher for PC games, launched in 2003 by Valve (the company behind Half-Life). It sells games, manages your library, provides community features, reviews and workshops for mods. Its official website is store.steampowered.com."
+    },
+    {
+      "q": ["what is a game console", "what is a console", "who makes playstation", "who makes xbox", "what is the nintendo switch", "playstation vs xbox", "game console meaning"],
+      "a": "A game console is a dedicated computer designed mainly for playing video games on a TV or built-in screen. The main families today are Sony's PlayStation, Microsoft's Xbox and Nintendo's Switch (a hybrid that works docked to a TV and as a handheld). Consoles are standardised hardware, so every game made for a console runs the same way on every unit."
+    },
+    {
+      "q": ["what is esports", "esports meaning", "what are esports", "professional gaming"],
+      "a": "Esports is organised competitive gaming: professional players and teams compete in tournaments of games like League of Legends, Counter-Strike or Dota 2, often for large prize pools and watched by millions online. Top esports players train full time, much like traditional athletes."
+    },
+    {
+      "q": ["what is a physics engine", "physics engine games", "what does a physics engine do"],
+      "a": "A physics engine is the part of a game engine that simulates movement, collisions, gravity, friction and bouncing so objects behave believably. Engines like Godot, Unity and Unreal each include one, which is why crates tumble and characters fall the way they do without the developer writing that math by hand."
+    },
+    {
+      "q": ["what is rendering in games", "what is a renderer", "what does rendering mean", "game rendering explained"],
+      "a": "Rendering is the process a game engine uses to turn 3D models, textures and lights into the final image on screen, many times per second. It is usually done by the GPU, which is why graphics cards matter so much for game performance. Techniques like ray tracing simulate light more accurately but cost much more computing power."
+    },
+    {
+      "q": ["what does fps mean", "what is fps in games", "frames per second meaning", "what is a good fps"],
+      "a": "FPS stands for frames per second - how many images the computer draws each second. 30 FPS is playable, 60 FPS is the common smooth standard, and 120+ feels even more responsive on high refresh-rate screens. 'FPS game' can also mean first-person shooter, where you see through the character's eyes."
+    },
+    {
+      "q": ["what is dlc", "dlc meaning", "what does dlc stand for in games"],
+      "a": "DLC stands for downloadable content - extra material added to a game after release, such as new levels, characters or story chapters. Some DLC is free, some is paid, and expansions are larger DLC that can add many hours of gameplay."
+    },
+    {
+      "q": ["what is an rpg game", "rpg games meaning", "what does rpg mean", "role playing game meaning"],
+      "a": "RPG stands for role-playing game: a genre where you control characters that grow over time, gaining experience, levels and abilities while following a story. Classic examples include the Final Fantasy series, The Elder Scrolls and Baldur's Gate. Action RPGs mix this progression with real-time combat."
+    },
+    {
+      "q": ["what is modding", "what is a game mod", "what are mods in games", "modding meaning"],
+      "a": "A mod is a modification: player-made change to a game that can add content, fix bugs or reshape how it plays, from new items to total conversions that feel like a different game. Games like Minecraft, Skyrim and Cities: Skylines are famous for huge modding communities, and many developers officially support mods with tools and workshops."
+    },
+    {
+      "q": ["what is a game loop", "game loop explained", "what is the main loop of a game"],
+      "a": "The game loop is the heart of every game engine: a cycle that runs many times per second and each tick reads player input, updates the world (physics, AI, rules) and draws the new frame. Everything a game does sits inside this loop, which is why engines are built around it."
+    },
+    {
+      "q": ["what is gdscript", "godot gdscript", "what language does godot use", "godot programming language", "is gdscript like python"],
+      "a": "GDScript is Godot's built-in scripting language, designed specifically for the engine. Its syntax closely resembles Python, which makes it a friendly first language: indentation-based blocks, simple reading and writing. Godot also supports C# and C++ for heavier projects, and GDScript code runs inside the engine's game loop and node system."
+    },
+    {
+      "q": ["what is a sprite", "sprite game dev", "what is a sprite sheet", "sprites explained"],
+      "a": "A sprite is a small 2D image used in games for characters, items and effects - the player, a coin, an explosion. Older consoles moved sprites in hardware; today 'sprite' usually means any 2D graphic drawn to the screen. A sprite sheet is one image file containing many frames side by side so the game can cut out animation frames quickly."
+    },
+    {
+      "q": ["what is pixel art", "pixel art meaning", "pixel art games"],
+      "a": "Pixel art is digital art drawn deliberately at a small resolution, one pixel at a time, in the style of early computer and console games. Each pixel is placed on purpose, which is why good pixel art looks crisp rather than just low-resolution. Famous modern examples include Celeste, Undertale and Stardew Valley."
+    },
+    {
+      "q": ["what is 3d modeling", "what is 3d modelling", "3d modeling explained", "what is a 3d mesh"],
+      "a": "3D modeling is the craft of building a three-dimensional object out of vertices, edges and faces - a mesh - then colouring it with textures so it can be rendered or 3D printed. It is used in games, films, engineering and product design. Common tools include Blender (free), Maya and 3ds Max."
+    },
+    {
+      "q": ["what is blender", "blender software", "who makes blender", "is blender free", "what is blender used for", "blender 3d"],
+      "a": "Blender is a free and open-source 3D creation suite used for modeling, sculpting, animation, rendering, video editing and even simple games. It is developed by the Blender Foundation and funded by donations. Blender's official website is blender.org, and its licence lets anyone use it commercially at no cost.",
+      "think": "definition, licence, maker, official site"
+    },
+    {
+      "q": ["what is level design", "what does a level designer do", "level design meaning"],
+      "a": "Level design is arranging the space of a game - the rooms, routes, obstacles and enemy placement - so it plays well and guides the player naturally. A level designer builds the layout and pacing in engine tools, then iterates by watching playtesters get lost or breeze through."
+    },
+    {
+      "q": ["what does a game designer do", "game designer job", "what is game design", "game designer vs game developer"],
+      "a": "A game designer decides how a game should play: its rules, systems, levels and balance. A game developer (or programmer) builds what the designer specifies in code. On small teams the same people do both. Designers spend much of their time prototyping an idea fast and testing whether it is actually fun."
+    },
+    {
+      "q": ["what are game assets", "what is an asset in game development", "game assets meaning"],
+      "a": "Game assets are the pieces a game is assembled from: 2D art and sprites, 3D models, textures, sounds, music and levels. Engines import assets into the project and the game code pulls them in as needed. Many free asset packs (like Kenney's) exist so beginners can build games before making their own art."
+    },
+    {
+      "q": ["what is a game developer salary", "how much do game developers make", "game dev career"],
+      "a": "Salaries vary a lot by country, studio and experience. In the United States a junior game programmer commonly earns on the order of $60,000-90,000 a year, mid-level around $90,000-130,000, and senior or specialist roles higher; indie and small-studio pay is often lower, and games are famously a passion-driven industry. Reliable current figures are best checked on sites like Glassdoor or in industry salary surveys, since numbers move with the market."
+    },
+    {
+      "q": ["what is the history of video games", "when were video games invented", "first video game", "history of gaming"],
+      "a": "Video games began in academic labs: Tennis for Two (1958) and Spacewar! (1962) ran on research machines. The commercial industry took off in the 1970s with Atari's Pong arcade game and the home console market, crashed in 1983, revived in 1985 with the Nintendo Entertainment System, and grew through console generations, PC gaming and mobile into today's biggest entertainment medium."
+    },
+    {
+      "q": ["what is cloud gaming", "game streaming service", "how does cloud gaming work"],
+      "a": "Cloud gaming runs the game on a server far away and streams the video to your device while your button presses travel back - so a weak laptop can 'play' a heavy game. It needs a fast, stable internet connection and adds a little input delay. Examples include GeForce NOW and Xbox Cloud Gaming."
+    }
+  ]
+}

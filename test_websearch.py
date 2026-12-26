@@ -268,29 +268,54 @@ def test_provider_order():
         return fn
     ws.clear_cache()
     ws.PROVIDERS = {
+        "duckduckgo_instant": recorder("duckduckgo_instant"),
+        "bing": recorder("bing"),
         "duckduckgo": recorder("duckduckgo"),
-        "google": recorder("google", {"title": "G", "url": "https://g.example/1",
-                                      "snippet": "s", "provider": "google"}),
-        "wikipedia": recorder("wikipedia", {"title": "W", "url": "https://w.example/1",
-                                            "snippet": "s", "provider": "wikipedia"}),
+        "google": recorder("google", {"title": "Best pizza recipes", "url": "https://g.example/1",
+                                      "snippet": "best pizza recipes from scratch", "provider": "google"}),
+        "wikipedia": recorder("wikipedia", {"title": "Pizza", "url": "https://w.example/1",
+                                            "snippet": "pizza is an Italian dish", "provider": "wikipedia"}),
     }
     try:
         ws.PROVIDERS = {
+            "duckduckgo_instant": recorder("duckduckgo_instant"),
+            "bing": recorder("bing"),
             "duckduckgo": recorder("duckduckgo"),
-            "google": recorder("google", {"title": "G", "url": "https://g.example/1",
-                                          "snippet": "s", "provider": "google"}),
+            "google": recorder("google", {"title": "Best pizza recipes", "url": "https://g.example/1",
+                                          "snippet": "best pizza recipes from scratch", "provider": "google"}),
             "wikipedia": recorder("wikipedia"),
         }
         res = ws.search("best pizza recipes", provider="auto")
-        check("non-encyclopedic order is ddg -> wikipedia -> google",
-              calls, ["duckduckgo", "wikipedia", "google"])
+        check("non-encyclopedic order is ddg instant -> bing -> wikipedia -> ddg -> google",
+              calls, ["duckduckgo_instant", "bing", "wikipedia", "duckduckgo", "google"])
         check("google result wins (last link in the chain)", res[0]["provider"], "google")
+
+        # A provider that answers with an unrelated page must not win.
+        calls.clear()
+        ws.clear_cache()
+        ws.PROVIDERS = {
+            "duckduckgo_instant": recorder("duckduckgo_instant"),
+            "bing": recorder("bing"),
+            "duckduckgo": recorder("duckduckgo"),
+            "wikipedia": recorder("wikipedia", {"title": "Unrelated topic", "url": "https://w.example/1",
+                                                "snippet": "nothing to do with cooking", "provider": "wikipedia"}),
+            "google": recorder("google", {"title": "Best pizza recipes", "url": "https://g.example/1",
+                                          "snippet": "best pizza recipes from scratch", "provider": "google"}),
+        }
+        res = ws.search("best pizza recipes", provider="auto")
+        check("off-topic provider result is skipped", res[0]["provider"], "google")
 
         calls.clear()
         ws.clear_cache()
-        ws.PROVIDERS["wikipedia"] = recorder(
-            "wikipedia", {"title": "W", "url": "https://w.example/1",
-                          "snippet": "s", "provider": "wikipedia"})
+        ws.PROVIDERS = {
+            "duckduckgo_instant": recorder("duckduckgo_instant"),
+            "bing": recorder("bing"),
+            "duckduckgo": recorder("duckduckgo"),
+            "google": recorder("google"),
+            "wikipedia": recorder(
+                "wikipedia", {"title": "Capital of France", "url": "https://w.example/1",
+                              "snippet": "the capital of France is Paris", "provider": "wikipedia"}),
+        }
         res = ws.search("what is the capital of France", provider="auto")
         check("encyclopedic query tries wikipedia first", calls, ["wikipedia"])
         check("wikipedia result wins", res[0]["provider"], "wikipedia")
@@ -383,10 +408,13 @@ def test_provider_chain_resilience():
         raise RuntimeError("blocked")
 
     ws.PROVIDERS = {
+        "duckduckgo_instant": boom,
+        "bing": boom,
         "duckduckgo": boom,
         "google": boom,
-        "wikipedia": lambda q, l, t: [{"title": "W", "url": "https://w.example/1",
-                                       "snippet": "s", "provider": "wikipedia"}],
+        "wikipedia": lambda q, l, t: [{"title": "Fallback query", "url": "https://w.example/1",
+                                       "snippet": "a fallback query is answered here",
+                                       "provider": "wikipedia"}],
     }
     try:
         res = ws.search("fallback query", provider="auto")

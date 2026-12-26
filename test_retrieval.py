@@ -225,7 +225,7 @@ def test_howto_routing():
     print("how-to routing")
     bot = Chatbot(os.path.join(HERE, "knowledge.json"), use_gpt=False,
                   allow_web=False)
-    reply, source, _trace = bot._answer_core("how do i tie a bow tie", "t", False)
+    reply, source, _trace = bot._answer_core("how do i rewire a kiln", "t", False)
     check_false("no invented advice is presented", source.startswith("generated"))
     check_true("the reply is honest about the limit",
                "beyond me" in (reply or "").lower() or "don't know" in (reply or "").lower())

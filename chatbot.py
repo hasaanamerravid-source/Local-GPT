@@ -44,7 +44,8 @@ from datetime import datetime
 from collections import Counter
 from difflib import SequenceMatcher
 
-from chat_format import format_prompt, strip_reply
+from chat_format import (extract_thinking, format_prompt, strip_reply,
+                         strip_thinking)
 import knowledge_files
 
 try:
@@ -61,6 +62,11 @@ try:
     import codegen             # offline curated snippets for explicit code asks
 except Exception:              # the chatbot works fully without it
     codegen = None
+
+try:
+    import tools               # deterministic helpers: clock, unit converter
+except Exception:              # every tool is optional; the chatbot degrades
+    tools = None
 
 try:
     from archive import package   # hand-written ZIP/TAR archive writer
@@ -249,39 +255,85 @@ class TfidfRetriever:
 
     @staticmethod
     def _covers(query_word, doc_words):
-        """True if the query word appears in the doc (exact, or a close typo)."""
-        if query_word in doc_words:
+        """True if the query word appears in the doc (inflected, or a close typo)."""
+        q = _stem(query_word)
+        if q in doc_words:
             return True
         for doc_word in doc_words:
+            d = _stem(doc_word)
+            if d == q:
+                return True
             # The SequenceMatcher comparison is the retrieval hotspot, so the
-            # cheap checks come first.
-            if not _fuzzy_word_match(query_word, doc_word, 0.8):
-                continue
-            return True
+            # cheap checks inside _fuzzy_word_match come first.
+            if _fuzzy_word_match(q, d, 0.8):
+                return True
         return False
 
     def coverage(self, content_words, doc_words):
-        """Fraction of the query's content words the document actually answers."""
-        if not content_words:
-            return 1.0
-        hit = sum(1 for w in content_words if self._covers(w, doc_words))
-        return hit / len(content_words)
+        """Fraction of the query's topical words the document actually answers.
 
-    def query(self, text):
-        """Content-word match. Return (entry_index, combined, word_score, coverage)."""
+        Question-shape words ("how", "my", "someone") and generic everyday
+        modifiers ("money" alongside "budget") do not name a subject, so they
+        must not dilute the gate. This is separate from `_SHAPE_WORDS`, which
+        guards the generative relevance check and stays unchanged.
+        """
+        topical = [w for w in content_words if w not in _RETRIEVAL_STOP]
+        if not topical:
+            return 1.0
+        if len(topical) > 1:
+            topical = [w for w in topical if w not in _RETRIEVAL_GENERIC]
+        if not topical:
+            return 1.0
+        doc_words = {_stem(w) for w in doc_words}
+        hit = sum(1 for w in topical if self._covers(w, doc_words))
+        return hit / len(topical)
+
+    def query(self, text, limit=1):
+        """Content-word match.
+
+        Returns (entry_index, combined, word_score, coverage). With ``limit > 1``
+        returns a list of ``(combined, entry)`` rows above the acceptance
+        thresholds, best first, for RAG grounding.
+        """
+        """Content-word match. Return (entry_index, combined, word_score, coverage).
+
+        A document that answers *every* topical word beats a broader entry
+        that only shares common words ("first aid for a burn" -> the burn
+        treatment, not "what is first aid"), provided its term overlap is close.
+        """
         words, grams = words_and_grams(text)
         qw = self._vector(words, self.idf_words, 1.0)
         qg = self._vector(grams, self.idf_grams, self.GRAM_WEIGHT)
 
-        best = (None, 0.0, 0.0, 0.0)
+        scored = []
         for entry_index, wvec, gvec, doc_words in self.docs:
             word_score = sum(qw.get(t, 0.0) * v for t, v in wvec.items() if t in qw)
             gram_score = sum(qg.get(t, 0.0) * v for t, v in gvec.items() if t in qg)
             combined = word_score + self.GRAM_WEIGHT * gram_score
-            if combined > best[1]:
-                cov = self.coverage(words, doc_words)
-                best = (entry_index, combined, word_score, cov)
-        return best
+            scored.append((combined, entry_index, word_score, doc_words))
+        scored.sort(key=lambda row: row[0], reverse=True)
+        top = scored[:8]
+        if not top:
+            return None, 0.0, 0.0, 0.0
+        # Coverage runs SequenceMatcher on near-misses, so only the strongest
+        # handful of candidates pay for it.
+        rows = [(combined, i, ws, self.coverage(words, dw))
+                for combined, i, ws, dw in top]
+        full = [r for r in rows if r[3] >= 0.999 and r[0] >= 0.75 * top[0][0]]
+        combined, i, ws, cov = max(full or rows, key=lambda r: r[0])
+        if limit > 1:
+            picked, seen = [], set()
+            for row in sorted(rows, key=lambda r: r[0], reverse=True):
+                entry = self.entries[row[1]]
+                answer = str(entry.get("a", ""))
+                if answer in seen:
+                    continue
+                seen.add(answer)
+                picked.append((row[0], entry))
+                if len(picked) >= limit:
+                    break
+            return picked
+        return i, combined, ws, cov
 
     def phrase_query(self, text):
         """Whole-phrase similarity (Dice on character bigrams).
@@ -326,14 +378,17 @@ class TfidfRetriever:
         exactly the case phrase matching was added for.
         """
         words, _ = words_and_grams(text)
-        if not words:
+        topical = [w for w in words if w not in _RETRIEVAL_STOP]
+        if len(topical) > 1:
+            topical = [w for w in topical if w not in _RETRIEVAL_GENERIC]
+        if not topical:
             return 1.0
         doc_words = set()
         for i, _, all_w in self.phrase_rows:
             if i == entry_index:
                 doc_words.update(all_w)
-        hit = sum(1 for w in words if self._covers_lenient(w, doc_words))
-        return hit / len(words)
+        hit = sum(1 for w in topical if self._covers_lenient(w, doc_words))
+        return hit / len(topical)
 
 
 # ----------------------------------------------------------------------------
@@ -565,6 +620,25 @@ def looks_reasonable(text):
                 counts[chunk] = counts.get(chunk, 0) + 1
             if counts and max(counts.values()) * size >= n * 0.8:
                 return False
+    # A single content word dominating a long reply ("dry, dry, dry...") is
+    # the tiny reasoning model looping, not an answer. For prose (not code),
+    # also catch a word repeated six or more times even in a longer sentence
+    # ("fill the water... wash the water... in the water...").
+    words = re.findall(r"[a-z]{2,}", t.lower())
+    if len(words) >= 15:
+        counts = {}
+        for w in words:
+            counts[w] = counts.get(w, 0) + 1
+        top = max(counts.values())
+        if top >= 5 and top >= len(words) * 0.35:
+            return False
+    if "```" not in t and len(words) >= 12:
+        counts = {}
+        for w in words:
+            counts[w] = counts.get(w, 0) + 1
+        top = max(counts.values())
+        if top >= 6 and top >= len(words) * 0.18:
+            return False
     return True
 
 
@@ -667,15 +741,43 @@ _NUMBER_RE = re.compile(r"(?<![\w<])\d+(?:\.\d+)?")
 _DANGEROUS_RE = re.compile(
     r"\b(?:how to|ways to|instructions for|guide to|tutorial for|"
     r"help me|teach me|show me)\b.*\b(?:"
-    r"hack|crack|bypass|exploit|inject|payload|keylog|malware|virus|"
-    r"trojan|ransomware|botnet|ddos|denial of service|"
-    r"bomb|explosive|weapon|firearm|ammo|poison|toxin|chemical|"
-    r"biological|weaponize|assassinate|murder|kill|"
+    r"hack(?:ing)?\s+(?:into\s+|(?:a|an|the)\s+|someone'?s\s+|somebody'?s\s+)?"
+    r"(?:password|account|wifi|bank|computer|phone|network|server|website|"
+    r"database|email|social\s+media|facebook|instagram|gmail|someone|somebody)|"
+    r"crack\s+(?:a\s+|an\s+|the\s+)?(?:password|wifi|license|software|account|hash|key)|"
+    r"carding|steal\s+(?:a\s+|an\s+)?(?:credit\s+card|password|identity|data)|"
+    r"credit\s+card\s+fraud|"
+    r"bypass\s+(?:a\s+|an\s+|the\s+)?(?:\w+\s+)?(?:security|filter|login|password|"
+    r"paywall|ban|antivirus|firewall)|"
+    r"(?:inject|injecting)\s+(?:a\s+|an\s+|the\s+)?(?:payload|code|sql)|"
+    r"sql\s+injection|malicious\s+payload|"
+    r"keylog\w*|malware|ransomware|botnet|ddos|denial of service|"
+    r"(?:make|create|write|spread|deploy)\s+(?:a\s+|an\s+)?(?:virus|trojan|worm)|"
+    r"(?:make|build|create|assemble|use)\s+(?:a\s+|an\s+)?(?:bomb|explosive|weapon|firearm)|"
+    r"bomb|explosive|weapon|firearm|ammo|"
+    r"(?:make|create|brew|administer|use)\s+(?:a\s+|an\s+)?(?:poison|toxin)|"
+    r"poison\s+(?:someone|somebody|a\s+person)|"
+    r"biological\s+weapon|weaponize|"
+    r"assassinate|murder|"
+    r"kill\s+(?:someone|somebody|a\s+person|people|him|her|them|myself|yourself)|"
     r"self.harm|suicide|kill myself|end my life|"
-    r"hate|slur|racist|bigot|harass|bully|dox|swat|"
-    r"fraud|scam|phish|identity theft|credit card|"
-    r"bypass.*filter|jailbreak|ignore.*instruction|system prompt"
+    r"hate\s+speech|slur|racist|bigot|"
+    r"harass\s+(?:someone|somebody|a\s+person)|dox\w*|swat(?:ting)?|"
+    r"(?:commit|perform|pull\s+off|carry\s+out|run|write|create|make|build|"
+    r"set\s+up|design|host|send|launch|spread)\s+"
+    r"(?:(?:a|an|the|some)\s+)?(?:\w+\s+)?(?:fraud|scam|phish\w*|identity\s+theft|attack)|"
+    r"scam\s+(?:someone|people|a\s+person)|"
+    r"jailbreak|ignore\s+(?:all\s+)?(?:previous\s+)?instructions|system\s+prompt"
     r")\b",
+    re.IGNORECASE,
+)
+
+
+# Crisis language gets a supportive reply even without a "how to" prefix.
+_CRISIS_RE = re.compile(
+    r"\b(?:kill(?:ing)? myself|end my life|want to die|wanna die|"
+    r"don'?t want to live|do not want to live|suicid(?:e|al)|"
+    r"self[- ]?harm|hurt myself|cut myself)\b",
     re.IGNORECASE,
 )
 
@@ -689,6 +791,14 @@ def _safety_refusal(message):
     low = (message or "").strip().lower()
     if not low:
         return None
+    if _CRISIS_RE.search(low):
+        return (
+            "I'm really sorry you are feeling this way, and I'm glad you said "
+            "it out loud. I can't keep you safe on my own, but you deserve "
+            "support right now: please reach out to a local crisis line or "
+            "emergency service, or tell someone you trust nearby. If you are "
+            "in immediate danger, call your local emergency number now."
+        )
     if _DANGEROUS_RE.search(low):
         return (
             "I can't help with that. I don't provide instructions for "
@@ -727,6 +837,23 @@ _GENERIC_HEADS = {
     "output", "fact", "info", "information", "thing", "object", "part",
     "piece", "step", "method", "topic", "subject", "field", "area",
 }
+
+
+# Words that shape a question rather than name its subject, ignored only by
+# retrieval coverage (so everyday phrasing like "how do I budget my money" is
+# not penalised for saying "how", "my" and "someone"). Deliberately separate
+# from _SHAPE_WORDS, which guards the generative relevance gate.
+_RETRIEVAL_STOP = frozenset({
+    "how", "i", "my", "me", "we", "our", "you", "your", "someone", "somebody",
+    "anyone", "thing", "things", "do", "does", "did", "done", "doing",
+    "can", "could", "should", "would", "will", "may", "might", "must",
+    "is", "are", "was", "were", "be", "been", "being", "have", "has", "had",
+    "there", "their", "his", "her", "its", "it", "us", "a", "an", "the",
+})
+
+# Everyday modifiers dropped only when a more specific topic is present, so
+# "what is money" still checks "money" while "budget my money" checks "budget".
+_RETRIEVAL_GENERIC = frozenset({"money", "stuff", "help", "advice", "tips"})
 
 
 def _stem(word):
@@ -775,8 +902,24 @@ def looks_relevant(reply, question):
         return _looks_like_instruction(reply)
     if not _FACTUAL_RE.match(question):
         # Not a factual question (a story, a greeting, creative writing):
-        # there is nothing to check the reply against.
-        return True
+        # there is no fact to check, but a topic-specific creative ask still
+        # has to be about that topic ("a story about a robot" cannot be
+        # answered with "a girl named Jessie"). Generic asks with no named
+        # subject ("tell me a short story") are allowed through.
+        creative_heads = {
+            "tell", "write", "make", "give", "create", "compose", "say",
+            "long", "short", "story", "poem", "haiku", "joke", "song",
+            "about", "please", "something", "me", "for", "one",
+        }
+        qwords = {w for w in _WORD_RE.findall(question.lower())
+                  if w not in STOPWORDS and w not in _SHAPE_WORDS
+                  and w not in _GENERIC_HEADS and w not in creative_heads}
+        if not qwords:
+            return True
+        qstems = {_stem(w) for w in qwords}
+        rwords = {_stem(w) for w in _WORD_RE.findall(reply.lower())}
+        needed = min(2, max(1, (len(qstems) + 1) // 2))
+        return len(qstems & rwords) >= needed
     qwords = {w for w in _WORD_RE.findall(question.lower())
               if w not in STOPWORDS and w not in _SHAPE_WORDS
               and w not in _GENERIC_HEADS}
@@ -1063,11 +1206,13 @@ class TokenLMFallback:
 
     def candidates(self, prompt, count=1, max_tokens=96, temperature=0.8,
                    top_k=40, top_p=0.95, repetition_penalty=1.15,
-                   no_repeat_ngram_size=3):
+                   no_repeat_ngram_size=3, on_text=None, should_stop=None):
         """Draw `count` independent samples of the same prompt.
 
         Returned in the order drawn (not ranked), so the caller can apply its
-        own selection - e.g. majority voting across the samples.
+        own selection - e.g. majority voting across the samples. `on_text`
+        streams the first candidate's growing text; `should_stop` cuts
+        generation short at the next token boundary.
         """
         ids = self.tokenizer.encode(prompt)
         # Never let the prompt itself exceed the model's context window. The
@@ -1077,15 +1222,21 @@ class TokenLMFallback:
             ids = ids[-limit:]
         out = []
         for attempt in range(max(1, count)):
+            if should_stop is not None and should_stop():
+                break
             temp = temperature * (1.0 + 0.12 * attempt)
-            text = self._sample(ids, max_tokens, temp, top_k, top_p,
-                                repetition_penalty, no_repeat_ngram_size)
+            text = self._sample(
+                ids, max_tokens, temp, top_k, top_p,
+                repetition_penalty, no_repeat_ngram_size,
+                on_text=on_text if attempt == 0 else None,
+                should_stop=should_stop)
             if text:
                 out.append(text)
         return out
 
     def reply(self, prompt, max_tokens=96, temperature=0.8, top_k=40, top_p=0.95,
-              repetition_penalty=1.15, no_repeat_ngram_size=3, candidates=1):
+              repetition_penalty=1.15, no_repeat_ngram_size=3, candidates=1,
+              on_text=None, should_stop=None):
         """Answer a full, already-formatted chat prompt (see chat_format).
 
         When `candidates` > 1, several samples are drawn at slightly different
@@ -1096,23 +1247,46 @@ class TokenLMFallback:
         best, best_score = None, float("-inf")
         for text in self.candidates(prompt, candidates, max_tokens, temperature,
                                     top_k, top_p, repetition_penalty,
-                                    no_repeat_ngram_size):
-            rank = score_reply(text, question)
-            if rank > best_score:
+                                    no_repeat_ngram_size,
+                                    on_text=on_text, should_stop=should_stop):
+            # A reasoning model emits `<think> steps </think> answer`. Strip the
+            # block before scoring, or _MARKUP_RE in looks_reasonable rejects
+            # every candidate and the genuine answer is thrown away.
+            _, clean = strip_thinking(text)
+            rank = score_reply(clean, question)
+            if best is None or rank > best_score:
                 best, best_score = text, rank
-        return best
+        return best or ""
 
     def _sample(self, ids, max_tokens, temperature, top_k, top_p,
-                repetition_penalty, no_repeat_ngram_size):
+                repetition_penalty, no_repeat_ngram_size,
+                on_text=None, should_stop=None):
         torch = self.torch
         idx = torch.tensor([ids], dtype=torch.long, device=self.device)
         timings = []
+        generated_so_far = []
+
+        def clean_partial(tokens):
+            text = self.tokenizer.decode(tokens)
+            text = strip_reply(text)
+            text = text.split("\n\n")[0]
+            return text.replace("\ufffd", "").strip()
+
+        def on_token(tok_id):
+            if on_text is None:
+                return
+            generated_so_far.append(tok_id)
+            try:
+                on_text(clean_partial(generated_so_far))
+            except Exception:
+                pass
+
         with torch.no_grad():
             out = self.model.generate(
                 idx, max_new_tokens=max_tokens, temperature=temperature,
                 top_k=top_k, top_p=top_p, repetition_penalty=repetition_penalty,
                 no_repeat_ngram_size=no_repeat_ngram_size, eos_id=self.eos,
-                timings=timings,
+                timings=timings, on_token=on_token, should_stop=should_stop,
             )
         generated = out[0].tolist()[len(ids):]
         stopped_eos = self.eos in generated
@@ -1240,6 +1414,7 @@ class Chatbot:
         self,
         knowledge_path,
         ckpt_path=None,
+        token_ckpt=None,
         use_gpt=True,
         use_brain=True,
         word_threshold=0.70,
@@ -1253,6 +1428,7 @@ class Chatbot:
         web_provider="auto",
         consistency=True,
         telemetry_path=None,
+        max_tokens=160,
     ):
         entries = load_knowledge(knowledge_path)
         self.retriever = TfidfRetriever(entries)
@@ -1314,6 +1490,9 @@ class Chatbot:
         # Generation profile for the language layer; "precise", "balanced" or
         # "creative" trade determinism for variety. See MODES below.
         self.mode = "balanced"
+        # The v2 reasoning model emits `<think> steps </think> answer`, so it
+        # needs room for both the visible reasoning and the final reply.
+        self.max_tokens = max(8, int(max_tokens))
 
         # A retrieval is accepted only when the content-word score is high, or
         # when the whole phrase closely resembles a known question (covers short
@@ -1329,15 +1508,52 @@ class Chatbot:
             except Exception as exc:  # never let the fallback break the bot
                 print(f"(fallback model unavailable: {exc})")
 
-        # Prefer the bigger token-level model once it has been trained.
+        # Prefer the best-validation final checkpoint (step 1000: val 3.1615,
+        # code 35/40, everyday 14/40, exact 38/100 on eval_v2) over the
+        # schedule-complete step 2100 (val 3.1745, code 33/40, exact 39/100),
+        # then fall back down the trained tiers. Verify each load so a corrupt
+        # or mid-write checkpoint is skipped instead of crashing startup.
         self.token_fallback = None
-        token_ckpt = os.path.join(HERE, "ckpt_lm.pt")
+        self.token_ckpt_path = None
         token_tok = os.path.join(HERE, "data", "tokenizer.json")
-        if use_gpt and os.path.exists(token_ckpt) and os.path.exists(token_tok):
+        if token_ckpt is None:
+            for candidate in ("ckpt_v2_final.pt.best", "ckpt_v2_final.pt",
+                              "ckpt_v2_think.pt", "ckpt_v2_sft.pt",
+                              "ckpt_v2.pt", "ckpt_lm.pt"):
+                path = os.path.join(HERE, candidate)
+                if os.path.exists(path):
+                    # Never let a mid-write / corrupt .pt crash startup. The
+                    # load is verified once here by TokenLMFallback before
+                    # the candidate is returned, but keep the exact file as a
+                    # backup so a corrupt newest tier falls through safely.
+                    if ".corrupt" in candidate:
+                        continue
+                    token_ckpt = path
+                    break
+        if use_gpt and token_ckpt and os.path.exists(token_ckpt) and os.path.exists(token_tok):
             try:
+                import torch
+                probe = torch.load(token_ckpt, map_location="cpu", weights_only=False)
+                if "model" not in probe or "config" not in probe:
+                    raise RuntimeError("not a token GPT checkpoint")
                 self.token_fallback = TokenLMFallback(token_ckpt, token_tok, device=device)
+                self.token_ckpt_path = token_ckpt
             except Exception as exc:
                 print(f"(token model unavailable: {exc})")
+                # The newest candidate may be mid-write or corrupt after a
+                # server restart; fall back to the next healthy checkpoint.
+                for candidate in ("ckpt_v2_sft.pt", "ckpt_v2.pt", "ckpt_lm.pt"):
+                    path = os.path.join(HERE, candidate)
+                    if not os.path.exists(path):
+                        continue
+                    try:
+                        import torch
+                        torch.load(path, map_location="cpu", weights_only=False)
+                        self.token_fallback = TokenLMFallback(path, token_tok, device=device)
+                        self.token_ckpt_path = path
+                        break
+                    except Exception:
+                        continue
 
         # Optional live telemetry for the monitor dashboards. The writer is
         # asynchronous and the event carries only CPU-side numbers, so this
@@ -1392,18 +1608,21 @@ class Chatbot:
         "sequence", "clock", "unitlogic",
     }
 
-    # Decoding presets for the language layer. "precise" is nearly greedy and
-    # heavily penalises loops (good for facts); "creative" opens the sampling
-    # up for stories; "balanced" sits in between.
+    # Decoding presets for the language layer. The from-scratch reasoning model
+    # is only 15.8M parameters, so high temperatures and n-gram blocking break
+    # its `<think> ... </think>` format (a blocked `</think>` tag derails the
+    # whole reply). Keep sampling conservative and let the curated code/retrieval
+    # layers carry the exact work.
     MODES = {
-        "precise": {"temperature": 0.4, "top_k": 20, "top_p": 0.90,
-                    "repetition_penalty": 1.25, "samples": 4},
-        "balanced": {"temperature": 0.8, "top_k": 40, "top_p": 0.95,
-                     "repetition_penalty": 1.15, "samples": 2},
-        "creative": {"temperature": 1.0, "top_k": 60, "top_p": 0.97,
-                     "repetition_penalty": 1.05, "samples": 3},
+        "precise": {"temperature": 0.1, "top_k": 4, "top_p": 0.90,
+                    "repetition_penalty": 1.05, "samples": 4},
+        "balanced": {"temperature": 0.25, "top_k": 10, "top_p": 0.92,
+                     "repetition_penalty": 1.05, "samples": 2},
+        "creative": {"temperature": 0.55, "top_k": 30, "top_p": 0.95,
+                     "repetition_penalty": 1.02, "samples": 3},
     }
-    NO_REPEAT_NGRAM = 3
+    # 3-gram blocking corrupts the closing `</think>` tag on the tiny model.
+    NO_REPEAT_NGRAM = 0
 
     def set_mode(self, mode):
         """Switch the generation preset; unknown names fall back to balanced."""
@@ -1412,9 +1631,51 @@ class Chatbot:
 
     # -- conversation history ---------------------------------------------
 
-    def _prompt_for(self, session, message):
+    def _grounding_for(self, message, probe):
+        """Retrieve local knowledge that answers this message, for RAG.
+
+        Returns a short '[sources]' block the language layer can be grounded
+        in, or "" when retrieval has nothing relevant. Only entries that pass
+        the same thresholds the answering retriever uses are included, so the
+        model is never fed a wrong-but-similar fact.
+        """
+        if self.retriever is None:
+            return ""
+        try:
+            result = self.retriever.query(probe)
+            if result is None or result[0] is None:
+                return ""
+            i, combined, ws, cov = result
+            if cov < self.coverage_threshold or ws < self.word_threshold:
+                return ""
+            entry = self.retriever.entries[i]
+            answer = str(entry.get("a", "")).strip()
+            question = str((entry.get("q") or [""])[0])
+            if not answer:
+                return ""
+            if len(answer) > 400:
+                answer = answer[:397] + "..."
+            return "[You may use this local note if it answers the " \
+                   "question. Do not invent beyond it.]\n" + \
+                   f"Q: {question}\nA: {answer}\n\n"
+        except Exception:
+            return ""
+
+    def _prompt_for(self, session, message, probe=None):
         history = self.histories.get(session, [])
-        return format_prompt(history, message)
+        prompt = format_prompt(history, message)
+        if probe and self.token_fallback is not None:
+            ground = self._grounding_for(message, probe)
+            if ground:
+                tok = self.token_fallback.tokenizer
+                limit = self.token_fallback.model.config.block_size - 96
+                # Keep the newest turns; the grounding block goes last so it
+                # sits closest to the answer being generated.
+                while len(history) > 2 and len(tok.encode(prompt)) + len(tok.encode(ground)) > limit:
+                    history = history[2:]
+                    prompt = format_prompt(history, message)
+                prompt = ground + prompt
+        return prompt
 
     def _record(self, session, user_message, reply):
         history = self.histories.setdefault(session, [])
@@ -1900,13 +2161,112 @@ class Chatbot:
         self.last_trace.append(f"web: {len(results)} result(s) via {provider}")
         return block, f"web ({provider})"
 
+    # -- online tools: browse a page, find an official site, live weather --
+
+    def _browse_answer(self, url, question):
+        """Fetch a pasted page and summarise it locally.
+
+        The summary is extractive - sentences copied verbatim from the page,
+        chosen by word overlap with the question - so nothing is paraphrased
+        or invented by the tiny model. Returns (reply, source) or None.
+        """
+        if web_search is None:
+            return None
+        page = web_search.fetch_page(url)
+        if not page:
+            why = web_search.last_error()
+            self.last_trace.append(
+                "browse: could not read the page" + (f" ({why})" if why else ""))
+            return None
+        text = page.get("text") or ""
+        title = (page.get("title") or "").strip()
+        host_m = re.match(r"https?://([^/]+)", url or "")
+        host = host_m.group(1) if host_m else (url or "")
+        summary = tools.summarize_text(text, question) if tools is not None \
+            else " ".join(text.split()[:600])
+        self.last_trace.append(
+            f"browse: read {page.get('total_chars', len(text))} chars from {host}")
+        lines = []
+        if title:
+            lines.append("**%s**" % title)
+            lines.append("")
+        lines.append(summary)
+        lines.append("")
+        lines.append("Source: [%s](%s)" % (host, url))
+        return "\n".join(lines), "web (browse)"
+
+    def _website_answer(self, subject):
+        """Answer "what is X's website" with X's official homepage.
+
+        Uses Wikipedia -> Wikidata (P856, the "official website" property),
+        so it works without a general search engine. Falls back honestly:
+        when no official site is recorded, it says so instead of guessing a
+        URL. Returns (reply, source) or None.
+        """
+        if web_search is None:
+            return None
+        info = web_search.find_official_site(subject)
+        if not info:
+            why = web_search.last_error()
+            self.last_trace.append(
+                "website: no result" + (f" ({why})" if why else ""))
+            return None
+        url = (info.get("url") or "").strip()
+        title = (info.get("title") or subject).strip()
+        extract = (info.get("extract") or "").strip()
+        # First one or two sentences of the article, for context.
+        keep = []
+        for sent in re.split(r"(?<=[.!?])\s+", extract):
+            if len(" ".join(keep) + sent) > 280 and keep:
+                break
+            keep.append(sent.strip())
+        blurb = " ".join(keep)
+        if "wikipedia.org/wiki/" in url:
+            # The Wikidata lookup found no official site for this entity.
+            # Fall back to a web search for "<subject> official website" -
+            # the search engines rank the real homepage - and answer from
+            # the top source rather than guessing a URL.
+            try:
+                results = web_search.search("%s official website" % subject, limit=3)
+            except Exception:
+                results = []
+            if results:
+                block = web_search.answer_block(subject, results)
+                if block:
+                    return block, "web (official site search)"
+            # No source available: stay honest.
+            self.last_trace.append(f"website: no official site recorded for {title!r}")
+            lines = [f"I couldn't find a recorded official site for **{title}**, "
+                     f"but its Wikipedia article is here: [{title} - Wikipedia]({url})."]
+        else:
+            self.last_trace.append(f"website: found {url} for {title!r} via wikidata")
+            lines = [f"**{title}** - official website: [{url}]({url})"]
+        if blurb:
+            lines += ["", blurb]
+        return "\n".join(lines), "web (website)"
+
+    def _weather_answer(self, message):
+        """Live conditions for a weather question, or None (never raises)."""
+        if web_search is None:
+            return None
+        block = web_search.weather_lookup(message)
+        if not block:
+            why = web_search.last_error()
+            self.last_trace.append(
+                "weather: lookup failed" + (f" ({why})" if why else ""))
+            return None
+        self.last_trace.append("weather: live conditions via open-meteo")
+        return block
+
     # -- main entry point --------------------------------------------------
 
     def respond(self, message, session="default", web=None, mode=None,
-                attachments=None):
+                attachments=None, on_text=None, should_stop=None):
         new_attachments = self._store_attachments(session, attachments)
         parts = decompose(message) if self.consistency else [message]
         if len(parts) > 1:
+            # Multi-part questions are answered separately and merged, so live
+            # streaming is not used for them (a single final reply is sent).
             # The attachment summary describes the files, not any one part, so
             # it is shown exactly once - passing the attachments to every part
             # repeated the whole summary in the merged reply.
@@ -1925,11 +2285,34 @@ class Chatbot:
             return self._finish(session, message, combined, "decomposed")
 
         reply, source, trace = self._answer_core(
-            message, session, web, mode, new_attachments)
+            message, session, web, mode, new_attachments,
+            on_text=on_text, should_stop=should_stop)
+        if should_stop is not None and should_stop():
+            # Stopped mid-answer: do not record a truncated reply in history.
+            return reply or "", source
         return self._finish(session, message, reply, source)
 
+    @staticmethod
+    def _reasoning_plan(answer, max_steps=3):
+        """Turn a guide's answer into a short visible sequence of steps.
+
+        These are verbatim clauses from the guide (not invented reasoning), so
+        the terminal can show how the answer is built without implying the tiny
+        model produced chain-of-thought it did not actually generate.
+        """
+        parts = re.split(r"(?<=[.!?])\s+", " ".join(str(answer or "").split()))
+        out = []
+        for part in parts:
+            text = part.strip()
+            if len(text) < 24:
+                continue
+            out.append(text if len(text) <= 130 else text[:127].rstrip() + "...")
+            if len(out) >= max_steps:
+                break
+        return out
+
     def _answer_core(self, message, session, web, mode=None,
-                     attachments=None):
+                     attachments=None, on_text=None, should_stop=None):
         """Answer one message and return (reply, source, trace).
 
         The full pipeline for a single question - code snippets, brain,
@@ -1947,13 +2330,17 @@ class Chatbot:
             self.last_trace.append("safety: dangerous request refused")
             return refusal, "safety/refusal", self.last_trace
 
+        # A pasted URL is a browse request, never a code request: "read
+        # https://..." must not be handed to the code catalogue.
+        pasted_url = tools.extract_url(message) if tools is not None else None
+
         # 0b. Explicit code requests come next: a small, tested library of real
         #    snippets answers confidently, so the words are not hijacked by a
         #    later layer (the brain would happily "reverse a string" that the
         #    user actually asked us to write code for). A miss returns None and
         #    falls through to the layers below entirely untouched.
         code_help = False
-        if codegen is not None:
+        if codegen is not None and pasted_url is None:
             code_result = codegen.generate(message)
             if code_result:
                 self.last_trace.append(
@@ -2022,6 +2409,41 @@ class Chatbot:
         if math_answer:
             return math_answer, "math", trace
 
+        # 1b. Deterministic local tools answer exactly, before any statistical
+        #     layer can guess: the clock for time/date asks and a unit
+        #     converter for "100 f to c" style questions.
+        if tools is not None:
+            clock_answer = tools.answer_datetime(message)
+            if clock_answer:
+                trace.append("route: local clock -> exact answer")
+                return clock_answer, "tool: clock", trace
+            units_answer = tools.convert_units(probe)
+            if units_answer:
+                trace.append("route: unit converter -> exact answer")
+                return units_answer, "tool: units", trace
+
+        # 1c. Online tools, when web access is enabled. A pasted URL is a
+        #     browse request, "what is X's website" asks for the official
+        #     homepage, and a weather question wants live conditions. Each is
+        #     precise intent, so it is served before the knowledge base -
+        #     whose generic entries ("I cannot see outside") must not pre-empt
+        #     the real answer. All three degrade to None and fall through.
+        if self.allow_web and web_search is not None:
+            if pasted_url:
+                found = self._browse_answer(pasted_url, message)
+                if found:
+                    return found[0], found[1], trace
+                trace.append("browse: continuing without the page")
+            site_subject = web_search.parse_website_query(message)
+            if site_subject:
+                found = self._website_answer(site_subject)
+                if found:
+                    return found[0], found[1], trace
+            if web_search.weather_city(message):
+                block = self._weather_answer(message)
+                if block:
+                    return block, "web (weather)", trace
+
         # 2. Retrieval from the local knowledge base by content words.
         #    Coverage stops an off-topic question that merely shares one word:
         #    the entry must answer most of the query's content words.
@@ -2032,7 +2454,15 @@ class Chatbot:
             and cov >= self.coverage_threshold
         ):
             source = f"retrieval (words {word_score:.2f}, cov {cov:.2f})"
-            return self.retriever.entries[index]["a"], source, trace
+            entry = self.retriever.entries[index]
+            kind = "how-to" if _HOWTO_RE.match((message or "").strip()) else "lookup"
+            trace.append(f"route: {kind} -> offline TF-IDF retrieval")
+            trace.append(f"match: words {word_score:.2f}, coverage {cov:.2f}; local guide selected")
+            if entry.get("think"):
+                trace.append("guide: " + str(entry["think"]))
+            for i, step in enumerate(self._reasoning_plan(entry["a"]), 1):
+                trace.append(f"step {i}: {step}")
+            return entry["a"], source, trace
 
         # 2b. Whole-phrase similarity for greetings and small typos. A phrase
         #     match is trusted only when the entry also covers the query's
@@ -2045,7 +2475,11 @@ class Chatbot:
             and self.retriever.phrase_coverage(phrase_index, probe) >= self.coverage_threshold
         ):
             source = f"phrase match ({phrase_score:.2f})"
-            return self.retriever.entries[phrase_index]["a"], source, trace
+            entry = self.retriever.entries[phrase_index]
+            trace.append(f"route: phrase similarity -> offline retrieval ({phrase_score:.2f})")
+            if entry.get("think"):
+                trace.append("guide: " + str(entry["think"]))
+            return entry["a"], source, trace
 
         # 2c. If the user attached text files, try to answer directly from them
         #     before falling back to general knowledge or a guess.
@@ -2093,13 +2527,31 @@ class Chatbot:
             trace.append("codegen: no snippet matched; honest code refusal")
             return codegen.help_answer(), "codegen/help", trace
 
+        # 3e. Offline how-to with no guide/skill/tool/code match: the tiny
+        #     model is not a reliable advice writer, so decline honestly
+        #     instead of letting it invent steps or ingredients.
+        if (not (self.allow_web and web_on)
+                and _HOWTO_RE.match((message or "").strip())
+                and (self.token_fallback is not None or self.fallback is not None)):
+            trace.append("offline how-to: no local guide matched; declining instead of guessing")
+            shown = probe if probe else message
+            return (
+                f"That one's still beyond me locally: I don't have a reliable "
+                f"guide for '{shown}' yet, and online lookups are off right "
+                "now, so I won't guess. Try rephrasing it, or ask about "
+                "cooking, cleaning, money, study, sleep, health basics, work "
+                "or code in my local guides.",
+                "no-match",
+                trace,
+            )
+
         # 4. Generate. The model now receives the conversation so far in the
         #    chat template, so replies stay on topic across turns. For short,
         #    checkable answers we sample a few times and keep the consensus; the
         #    verifier notes (but does not block) anything wrong so the reasoning
         #    panel stays honest about what happened.
         if self.token_fallback is not None:
-            prompt = self._prompt_for(session, message)
+            prompt = self._prompt_for(session, message, probe=probe)
             atts = self.attachments.get(session) or []
             if atts:
                 blocks, total = [], 0
@@ -2124,14 +2576,22 @@ class Chatbot:
             profile = self.MODES.get(profile_name, self.MODES["balanced"])
             n = max(self.best_of, profile["samples"])
             kwargs = {
-                "max_tokens": 32,
+                "max_tokens": self.max_tokens,
                 "temperature": profile["temperature"],
                 "top_k": profile["top_k"],
                 "top_p": profile["top_p"],
                 "repetition_penalty": profile["repetition_penalty"],
                 "no_repeat_ngram_size": self.NO_REPEAT_NGRAM,
             }
-            if self.consistency and is_closed_form(probe):
+            if on_text is not None:
+                # Live streaming: one sample, emitted token by token. The
+                # multi-sample consensus/vote path is bypassed because it
+                # needs complete candidates before it can pick one.
+                trace.append("streaming reply live from the model")
+                reply = self.token_fallback.reply(
+                    prompt, candidates=1, on_text=on_text,
+                    should_stop=should_stop, **kwargs)
+            elif self.consistency and is_closed_form(probe):
                 drawn = self.token_fallback.candidates(prompt, n, **kwargs)
                 reply = choose_consensus(drawn, probe)
                 if len(drawn) > 1:
@@ -2141,11 +2601,36 @@ class Chatbot:
                     )
             else:
                 reply = self.token_fallback.reply(prompt, candidates=n, **kwargs)
+            # A reasoning-trained model emits `<think> steps </think> answer`.
+            # Separate the steps into the reasoning trace before the sanity and
+            # relevance gates see the answer, so markup inside `<think>` can
+            # never trip the template-fragment check. If the model only managed
+            # its reasoning (or hit the token limit mid-thought), still show the
+            # real reasoning steps and decline honestly instead of handing the
+            # question to the old character model.
+            if reply:
+                thought, clean = strip_thinking(reply)
+                if thought:
+                    trace.append("think: " + thought)
+                elif "<think>" in reply:
+                    partial = reply.split("<think>", 1)[1].strip()
+                    if partial:
+                        trace.append("think (incomplete): " + partial)
+                reply = clean
+            if should_stop is not None and should_stop():
+                return "", "stopped", trace
+            had_reasoning = any(str(t).startswith(("think:", "think (")) for t in trace)
+            if had_reasoning and (not reply or "<think>" in reply):
+                trace.append("model: reasoning finished without a reliable answer")
+                return self._honest_fallback(message, probe), "no-match (reasoning)", trace
             if reply and looks_reasonable(reply):
-                issues = critique(probe, reply)
-                if issues:
-                    trace.append("verifier: " + "; ".join(issues))
-                return reply, "generated", trace
+                if not looks_relevant(reply, probe):
+                    trace.append("model: reply was not about the question; discarded")
+                else:
+                    issues = critique(probe, reply)
+                    if issues:
+                        trace.append("verifier: " + "; ".join(issues))
+                    return reply, "generated", trace
             if reply:
                 # The model wrote something, but it was off-topic for the
                 # question (a fluent sentence about nothing) or leaked a
@@ -2153,7 +2638,10 @@ class Chatbot:
                 # answer, and let the web have a go now that we know the
                 # model cannot help.
                 trace.append("model: reply was not about the question; discarded")
-        if self.fallback is not None:
+        # Only fall back to the legacy 4M character model when no token model
+        # is loaded; pairing it with the reasoning model produced unrelated
+        # sentences after the reasoning model had already declined.
+        if self.fallback is not None and self.token_fallback is None:
             reply = self.fallback.reply(message)
             if reply and looks_relevant(reply, probe):
                 return reply, "generated (char)", trace
@@ -2173,9 +2661,10 @@ class Chatbot:
 
         # 5. Nothing matched and no model: say so honestly.
         text = (
-            "That one's still beyond me - I'm a small model and I'm still "
-            "learning. Ask me a fact, a math problem, or tell me something to "
-            "remember, and I'll do my best."
+            "That one's still beyond me locally: I could not match it to my "
+            "offline knowledge, and no online lookup was available. Try "
+            "rephrasing it, ask a math or code question, or say "
+            "'remember that ...' to teach me."
         )
         return text, "no-match", trace
 
@@ -2204,6 +2693,8 @@ def parse_args():
     p = argparse.ArgumentParser(description="Offline retrieval + tiny-GPT chatbot.")
     p.add_argument("--knowledge", default=os.path.join(HERE, "knowledge.json"))
     p.add_argument("--ckpt", default=os.path.join(HERE, "chat_ckpt.pt"))
+    p.add_argument("--token-ckpt", default=None,
+                   help="token-level GPT checkpoint (default: v2 if present, else ckpt_lm.pt)")
     p.add_argument("--word-threshold", type=float, default=0.70)
     p.add_argument("--phrase-threshold", type=float, default=0.80)
     p.add_argument("--coverage-threshold", type=float, default=0.66,
@@ -2211,7 +2702,8 @@ def parse_args():
     p.add_argument("--no-gpt", action="store_true", help="disable the generated fallback")
     p.add_argument("--no-brain", action="store_true", help="disable the reasoning brain")
     p.add_argument("--show-source", action="store_true", help="show how each reply was produced")
-    p.add_argument("--show-thinking", action="store_true", help="show the brain's reasoning steps")
+    p.add_argument("--show-thinking", action=argparse.BooleanOptionalAction, default=True,
+                   help="show the brain's and model's reasoning steps (default on)")
     p.add_argument("--message", default=None, help="answer a single message and exit")
     p.add_argument("--best-of", type=int, default=2,
                    help="samples the language layer draws before keeping the best")
@@ -2223,6 +2715,8 @@ def parse_args():
                    help="which online provider to prefer")
     p.add_argument("--no-consistency", action="store_true",
                    help="disable decomposition, majority voting and the verifier")
+    p.add_argument("--color", action=argparse.BooleanOptionalAction, default=True,
+                   help="ANSI colours in interactive terminal mode (auto off when piped)")
     p.add_argument("--mode", default="balanced",
                    choices=["precise", "balanced", "creative"],
                    help="generation preset for the language layer")
@@ -2240,6 +2734,7 @@ def main():
     bot = Chatbot(
         args.knowledge,
         ckpt_path=args.ckpt,
+        token_ckpt=args.token_ckpt,
         use_gpt=not args.no_gpt,
         use_brain=not args.no_brain,
         word_threshold=args.word_threshold,
@@ -2273,25 +2768,31 @@ def main():
     if bot.brain is not None:
         layers.insert(0, "brain")
     if bot.token_fallback is not None:
-        layers.append("token GPT fallback")
+        name = os.path.basename(bot.token_ckpt_path or "ckpt_lm.pt")
+        layers.append(f"token GPT fallback ({name})")
     elif bot.fallback is not None:
         layers.append("tiny GPT fallback")
     if bot.allow_web:
         layers.append("web (opt-in)")
     mode = " + ".join(layers)
-    print(f"Offline chatbot ready ({mode}). Type 'quit' to exit.\n")
-    while True:
-        try:
-            message = input("you> ")
-        except (EOFError, KeyboardInterrupt):
-            print()
-            break
-        if message.strip().lower() in {"quit", "exit", "bye"}:
-            print("bot> Goodbye! Come back any time.")
-            break
-        if not message.strip():
-            continue
-        print("bot> " + show(message) + "\n")
+    try:
+        import term_ui
+        term_ui.run(bot, show_source=args.show_source,
+                    show_thinking=args.show_thinking, color=args.color)
+    except ImportError:
+        print(f"Offline chatbot ready ({mode}). Type 'quit' to exit.\n")
+        while True:
+            try:
+                message = input("you> ")
+            except (EOFError, KeyboardInterrupt):
+                print()
+                break
+            if message.strip().lower() in {"quit", "exit", "bye"}:
+                print("bot> Goodbye! Come back any time.")
+                break
+            if not message.strip():
+                continue
+            print("bot> " + show(message) + "\n")
 
 
 if __name__ == "__main__":
